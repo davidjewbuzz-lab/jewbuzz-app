@@ -1,9 +1,10 @@
-import { catalogue, httpsUrl, normalized, refresh, fetchArticle } from './data.js?v=edition-2';
-import { dossiers, relatedArticles, deskTitles } from './features.js?v=edition-2';
+import { catalogue, httpsUrl, normalized, refresh, fetchArticle } from './data.js?v=stream-1';
+import { detachPlayer, resumeAt, trackPlayer, unfinished } from './playback.js?v=stream-1';
+import { spotlight, dossiers, relatedArticles, deskTitles } from './features.js?v=stream-1';
 
 const main = document.querySelector('#main');
 const dialog = document.querySelector('#player');
-const tabs = { accueil:'Accueil', videos:'Vidéos', explorer:'Explorer', agenda:'Agenda', plus:'Plus' };
+const tabs = { accueil:'Accueil', videos:'Vidéos', explorer:'Explorer', agenda:'Agenda', news:'News' };
 const formats = ['Interviews','Story Time','Reportages','Micro-trottoir','Chrono','Business','Resto','Humour','Pranks'];
 const collections = [
   { id:'interviews', title:'Les interviews incontournables', tone:'ink', cover:'./assets/lior-portrait.webp', accepts:v => v.format === 'Interviews' },
@@ -11,7 +12,7 @@ const collections = [
   { id:'minute', title:'À voir en 1 minute', tone:'forest', cover:'./assets/popular-DertBG0x5YW.jpg', accepts:v => v.format === 'Chrono' || (v.duration > 0 && v.duration <= 60) }
 ];
 const icons = {
-  accueil:'<path d="m3 10 9-7 9 7v10H15v-6H9v6H3z"/>', videos:'<rect x="3" y="4" width="18" height="16" rx="4"/><path d="m10 8 6 4-6 4z"/>',
+  news:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h4v4H7zm7 0h3m-3 4h3M7 16h10"/>', accueil:'<path d="m3 10 9-7 9 7v10H15v-6H9v6H3z"/>', videos:'<rect x="3" y="4" width="18" height="16" rx="4"/><path d="m10 8 6 4-6 4z"/>',
   explorer:'<circle cx="12" cy="12" r="9"/><path d="m16.5 7.5-2.7 6.3-6.3 2.7 2.7-6.3z"/>', agenda:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/>',
   plus:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>', search:'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
   next:'<path d="m9 5 7 7-7 7"/>', back:'<path d="m15 5-7 7 7 7"/>', play:'<path fill="currentColor" stroke="none" d="M6 3.9a1 1 0 0 1 1.5-.85l13 8.1a1 1 0 0 1 0 1.7l-13 8.1A1 1 0 0 1 6 20z"/>',
@@ -39,6 +40,9 @@ const dateLabel = value => value ? new Date(value.slice(0,10)+'T12:00:00Z').toLo
 const mediaUrl = v => v.yt ? 'https://www.youtube.com/watch?v='+v.yt : 'https://www.instagram.com/reel/'+v.ig+'/';
 let data, videos = [], byKey = new Map(), currentQuery = '', currentBase = '', previousHref = '', lastFocus;
 const scrollPositions = new Map();
+const watchedInSession = new Set();
+let continuousPlay=false;
+try { continuousPlay=localStorage.getItem('jewbuzz.video.continuous')==='true'; } catch {}
 let deferredInstall, toastTimer;
 const displayLimit = 36;
 let shown = displayLimit;
@@ -60,15 +64,15 @@ function poster(v, views=false, eager=false) {
   return '<a class="poster-card'+(rawPhoto?' photo-title':'')+'" href="'+route('video',v.key)+'" aria-label="'+esc(v.title)+'">'+
     '<span class="cover-fallback">'+esc(v.title)+'</span>'+ (source ? img(source,'',v.yt?'data-yt="'+esc(v.yt)+'"':'',eager):'')+
     (rawPhoto?'<span class="poster-title">'+esc(v.title)+'</span>':'')+
-    (views && v.views?'<span class="view-count">'+icon('eye')+number.format(v.views)+' vues</span>':'')+'</a>';
+    (views && v.views?'<span class="view-count">'+icon('eye')+number.format(v.views)+' vues</span>':v.duration?'<span class="poster-duration">'+timecode(v.duration)+'</span>':'')+'</a>';
 }
 function shelf(title,items,target,options={}) {
   if (!items.length) return '';
-  return '<section class="shelf '+(options.cls || '')+'"><div class="section-head"><h2>'+esc(title)+'</h2>'+link(target,'Tout voir '+icon('next'))+'</div>'+
+  return '<section class="shelf '+(options.cls || '')+'"><div class="section-head"><h2>'+esc(title)+'</h2>'+link(target,'Tout voir '+icon('next'))+((items.length>6)?'<div class="rail-steps"><button data-slide="-1" aria-label="Défiler vers la gauche">'+icon('back')+'</button><button data-slide="1" aria-label="Défiler vers la droite">'+icon('next')+'</button></div>':'')+'</div>'+
     (options.description?'<p class="section-description">'+esc(options.description)+'</p>':'')+
     '<div class="rail">'+items.slice(0,options.limit || 10).map((v,i)=>poster(v,options.views,options.cls==='latest' && i<3)).join('')+'</div></section>';
 }
-const latest = () => videos.filter(v=>v.date && v.yt!=='uNe2JYnPclM');
+const latest = () => videos.filter(v=>v.date);
 const popular = () => videos.filter(v=>v.views).sort((a,b)=>b.views-a.views);
 const matchesQuery = (item,q) => {
   const hay = normalized([item.title,item.format,...(item.aliases || []),item.place,item.city].filter(Boolean).join(' '));
@@ -90,8 +94,8 @@ const displayTitle = article => deskTitles[article.id] || article.title;
 const articlePath = a => route('article',a.id);
 function editionSignature() {
   const [page,id]=path();
-  if (page==='accueil') return JSON.stringify([latest().slice(0,8).map(v=>[v.key,v.title,v.cover]),data.articles.slice(0,4).map(a=>[a.id,a.title]),videos.length]);
-  if (page==='dossier' || page==='collection') return JSON.stringify([id,videos.length,data.articles.length]);
+  if (page==='accueil') return JSON.stringify([latest().slice(0,8).map(v=>[v.key,v.title,v.cover]),featureIndex,videos.length]);
+  if (page==='dossier' || page==='playlist' || page==='collection') return JSON.stringify([id,videos.length,data.articles.length]);
   if (page==='article') return JSON.stringify(articleById(id) || null);
   return '';
 }
@@ -100,34 +104,43 @@ const readMinutes = a => Math.max(1,Math.ceil((a.blocks || []).reduce((n,[,body]
 function sectionLabel(title, href, action) {
   return '<div class="section-head"><h2>'+esc(title)+'</h2>'+link(href,esc(action)+' '+icon('next'))+'</div>';
 }
+let featureIndex=0;
 function featureCover() {
-  const film=byKey.get('yt-uNe2JYnPclM');
-  const duration=timecode(film?.duration);
-  return '<section class="cover-story"><img class="hero-photo" src="./assets/lior-portrait.webp" alt="Lior Raz au micro de jewbuzz à Paris" fetchpriority="high"><div class="cover-veil"></div><div class="cover-copy"><img class="cover-logo" src="./assets/jewbuzz-itw-blanc.png" alt="L’interview jewbuzz"><h1>Lior <em>Raz</em></h1><p>À Paris, le cocréateur de <i>Fauda</i> raconte l’arabe de son enfance et la place du 7 octobre dans la série.</p><div class="cover-actions">'+link(route('video','yt-uNe2JYnPclM'),icon('play')+'Regarder'+(duration?'<span class="runtime">'+duration+'</span>':''),'watch')+link(route('article',3142),'Lire l’entretien','cover-read')+'</div></div></section>';
+  const f=spotlight[featureIndex];
+  const duration=timecode(byKey.get(f.key)?.duration);
+  return '<section class="stream-feature tone-'+f.tone+'" aria-label="À l’affiche"><div class="feature-stage">'+
+    '<img class="stage-image hero-photo" src="'+esc(f.image)+'" alt="" fetchpriority="high"><div class="stage-shade"></div>'+
+    '<div class="stage-copy"><p class="stage-format">'+esc(f.format)+'</p><h1>'+esc(f.title)+'</h1><p class="stage-synopsis">'+esc(f.description)+'</p>'+
+    link(route('video',f.key),icon('play')+'Regarder'+(duration?'<span class="runtime">'+duration+'</span>':''),'watch')+
+    '</div></div><div class="feature-picker"><h2>À l’affiche</h2><div class="pick-list">'+spotlight.map((item,i)=>
+      '<button class="feature-pick" data-pick="'+i+'" aria-pressed="'+(i===featureIndex)+'" aria-label="Mettre à l’affiche : '+esc(item.title)+'">'+
+      img(item.thumb,'','',true)+'<span><small>'+esc(item.format)+'</small><strong>'+esc(item.title)+'</strong>'+(item.short?'<b class="pick-short">'+esc(item.short)+'</b>':'')+'</span></button>').join('')+'</div></div></section>';
 }
-function leadJournal() {
-  const top = data.articles.filter(a => a.id!==3142).slice(0,3);
-  return '<section class="lead-journal">'+sectionLabel('Le journal','#journal','Tout lire')+'<div class="journal-briefs">'+top.map(a=>link(articlePath(a),'<div class="brief-text"><span class="byline">'+esc(dateLabel(a.date))+'</span><h3>'+esc(displayTitle(a))+'</h3></div>'+(a.cover?img(a.cover):''),'brief')).join('')+'</div></section>';
+function resumeShelf() {
+  const entries=unfinished().map(([id,state])=>({v:byKey.get(id),state})).filter(x=>x.v);
+  if (!entries.length) return '';
+  return '<section class="shelf resume-shelf"><div class="section-head"><h2>Reprendre la lecture</h2></div><div class="rail">'+entries.map(({v,state})=>
+    '<div class="resume-tile">'+poster(v)+'<span class="progress-track"><span style="width:'+Math.min(100,Math.round(state.at/state.length*100))+'%"></span></span><small>Reprendre à '+timecode(state.at)+'</small></div>').join('')+'</div></section>';
 }
 function dossierTiles() {
-  return '<div class="dossier-tiles">'+dossiers.map(d=>link(route('dossier',d.id),
+  return '<div class="dossier-tiles">'+dossiers.filter(d=>d.entries.every(e=>e.video)).map(d=>link(route('playlist',d.id),
     '<div class="dossier-art">'+img(d.photo,d.alt,'',true)+'</div><div class="dossier-tile-copy"><span>'+esc(d.topic)+'</span><h3>'+esc(d.title)+'</h3></div>'+icon('next'),'dossier-tile tone-'+d.theme)).join('')+'</div>';
 }
 function featuredDossiers() {
-  return '<section class="shelf dossier-shelf"><div class="section-head"><h2>Les dossiers</h2></div>'+dossierTiles()+'</section>';
-}
-function rankShelf() {
-  return '<section class="shelf rank-shelf">'+sectionLabel('Les plus vues',route('videos','populaires'),'Le classement')+'<ol class="rank-list">'+popular().slice(0,3).map((v,i)=>'<li>'+link(route('video',v.key),'<span class="rank-num" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span>'+img(v.cover,'')+'<span class="rank-copy"><small>'+esc(v.format)+'</small><strong>'+esc(v.aliases?.at(-1) || v.title)+'</strong><span>'+number.format(v.views)+' vues</span></span>','rank-link')+'</li>').join('')+'</ol></section>';
+  return '<section class="shelf dossier-shelf"><div class="section-head"><h2>Playlists vidéo</h2></div>'+dossierTiles()+'</section>';
 }
 function home() {
-  return '<div class="front-page">'+featureCover()+leadJournal()+shelf('Ça vient de sortir',latest(),route('videos','nouveautes'),{cls:'latest',limit:8})+'</div>'+
-    featuredDossiers()+rankShelf()+formatGrid()+pictureShelf('Les mèmes jewbuzz',socials(data.memes).map(p=>({...p,share:true})))+
-    shelf('Story Time',videos.filter(v=>v.format==='Story Time'),route('videos','Story Time'),{limit:8})+
-    pictureShelf('Ils se sont mariés grâce à jewbuzz Love',data.love)+pictureShelf('jewbuzz Real Estate',socials(data.estate))+
-    link(route('plus','concours'),'Les concours jewbuzz '+icon('next'),'return-link');
+  const rows=[
+    ['Story Time','Story Time'],['Les interviews jewbuzz','Interviews'],['Micro-trottoir','Micro-trottoir'],
+    ['Chrono','Chrono'],['Les reportages Inside','Reportages'],['Resto jewbuzz','Resto'],['Business','Business'],['Humour','Humour']
+  ];
+  return '<div class="stream-home">'+featureCover()+resumeShelf()+
+    shelf('Ça vient de sortir',latest().filter(v=>v.key!==spotlight[featureIndex].key),route('videos','nouveautes'),{cls:'latest',limit:12})+
+    shelf('Les plus vues',popular(),route('videos','populaires'),{views:true,limit:9})+
+    rows.map(([title,format])=>shelf(title,videos.filter(v=>v.format===format),route('videos',format),{limit:12})).join('')+'</div>';
 }
 function magazineGrid() {
-  return intro('Le journal')+'<div class="journal-grid">'+data.articles.map(a=>link(articlePath(a),
+  return intro('News')+'<div class="journal-grid">'+data.articles.map(a=>link(articlePath(a),
     (a.cover?img(a.cover,''):'')+'<div><span class="byline">'+esc(dateLabel(a.date))+' · '+readMinutes(a)+' min de lecture</span><h2>'+esc(displayTitle(a))+'</h2></div>','journal-card')).join('')+'</div>';
 }
 function playSuggestion(v, label, note) {
@@ -145,13 +158,14 @@ function dossierPage(d) {
       if (a) items.push(link(articlePath(a),'<time class="entry-date" datetime="'+esc(a.date)+'"><b>'+esc(a.date.slice(8,10))+'</b>'+esc(new Date(a.date+'T12:00:00Z').toLocaleDateString('fr-FR',{month:'short'}))+'</time><span><small>Article · '+readMinutes(a)+' min de lecture</small><strong>'+esc(entry.label)+'</strong><span class="entry-note">'+esc(entry.note || '')+'</span></span>'+icon('next'),'entry-item'));
     }
   }
-  return link('#explorer',icon('back')+'Explorer','return-link')+'<article class="dossier-page"><header class="dossier-banner tone-'+d.theme+'">'+img(d.photo,d.alt)+'<div><span class="eyeline">'+esc(d.topic)+'</span><h1>'+esc(d.title)+'</h1><p>'+esc(d.deck)+'</p></div></header><h2 class="subhead">Dans ce dossier</h2><div class="entry-list">'+items.join('')+'</div></article>';
+  const isPlaylist=d.entries.every(e=>e.video);
+  return (isPlaylist?link('#explorer',icon('back')+'Explorer','return-link'):link('#news',icon('back')+'News','return-link'))+'<article class="dossier-page"><header class="dossier-banner tone-'+d.theme+'">'+img(d.photo,d.alt)+'<div><span class="eyeline">'+esc(d.topic)+'</span><h1>'+esc(d.title)+'</h1><p>'+esc(d.deck)+'</p></div></header><h2 class="subhead">'+(d.entries.every(e=>e.video)?'Les épisodes':'Dans ce dossier')+'</h2><div class="entry-list">'+items.join('')+'</div></article>';
 }
 const articleRequests = new Map();
 function readPage(id) {
   const a=articleById(id);
   if (!a) {
-    if (!/^\d+$/.test(id)) return empty('Article introuvable.')+link('#journal','Retour au journal','return-link');
+    if (!/^\d+$/.test(id)) return empty('Article introuvable.')+link('#news','Retour aux News','return-link');
     if (!articleRequests.has(id)) {
       articleRequests.set(id,'loading');
       fetchArticle(id).then(post=>{
@@ -162,28 +176,30 @@ function readPage(id) {
         if (path()[0]==='article' && path()[1]===id) render({keepScroll:true});
       });
     }
-    return link('#journal',icon('back')+'Le journal','return-link')+(articleRequests.get(id)==='unavailable'?empty('Cet article est indisponible dans l’app.')+external('https://jewbuzz.com/?p='+id,'Lire sur jewbuzz.com','return-link'):'<p role="status">Chargement de l’article…</p>');
+    return link('#news',icon('back')+'News','return-link')+(articleRequests.get(id)==='unavailable'?empty('Cet article est indisponible dans l’app.')+external('https://jewbuzz.com/?p='+id,'Lire sur jewbuzz.com','return-link'):'<p role="status">Chargement de l’article…</p>');
   }
   const related=Object.entries(relatedArticles).filter(([,n])=>n===a.id).map(([k])=>byKey.get(k)).filter(Boolean);
-  return link('#journal',icon('back')+'Le journal','return-link')+'<article class="reader"><header><span class="eyeline">Le journal</span><h1>'+esc(a.title)+'</h1><p class="byline">'+esc(dateLabel(a.date))+' · '+readMinutes(a)+' min de lecture</p></header>'+
+  return link('#news',icon('back')+'News','return-link')+'<article class="reader"><header><span class="eyeline">News</span><h1>'+esc(a.title)+'</h1><p class="byline">'+esc(dateLabel(a.date))+' · '+readMinutes(a)+' min de lecture</p></header>'+
     (a.cover?'<figure>'+img(a.cover,'')+'</figure>':'')+'<div class="reader-body">'+(a.blocks||[]).map(([tag,body])=>{
       const el=tag==='h2'||tag==='h3'?'h2':'p';return '<'+el+'>'+esc(body)+'</'+el+'>';
     }).join('')+external(a.url,'Voir la publication originale '+icon('go'),'return-link')+
     (related.length?'<h2>À regarder aussi</h2>'+related.map(v=>playSuggestion(v)).join(''):'')+'</div></article>';
 }
-function relatedPanel(v) {
-  const dossier=dossiers.find(d=>d.entries.some(e=>e.video===v.key));
-  const article=articleById(relatedArticles[v.key]);
-  const sameSeries=videos.filter(other=>other.key!==v.key && other.format===v.format);
-  const related = dossier?dossier.entries.filter(e=>e.video && e.video!==v.key).map(e=>byKey.get(e.video)).filter(Boolean):[];
-  const pick=related[0] || sameSeries[0];
-  if (!dossier && !article && !pick) return '';
-  return '<section class="related-panel"><h3>Pour continuer</h3>'+
-    (article?row(displayTitle(article),'Le journal',articlePath(article)):'')+
-    (dossier?row(dossier.title,'Dossier',route('dossier',dossier.id)):'')+
-    (pick?row(pick.title,pick.format,route('video',pick.key)):'')+'</section>';
+function queueFor(v) {
+  const same=videos.filter(other=>other.format===v.format);
+  const position=same.findIndex(other=>other.key===v.key);
+  const ordered=[...same.slice(position+1),...same.slice(0,position)];
+  const theme=dossiers.find(d=>d.entries.some(e=>e.video===v.key));
+  const others=(theme?.entries || []).map(e=>byKey.get(e.video)).filter(Boolean);
+  const all=[...new Map([...ordered,...others,...videos].filter(x=>x.key!==v.key).map(x=>[x.key,x])).values()];
+  if (!v.yt || !continuousPlay) return all.slice(0,4);
+  const next=all.find(x=>x.yt && !watchedInSession.has(x.key));
+  return (next?[next,...all.filter(x=>x.key!==next.key)]:all).slice(0,4);
 }
-
+function relatedPanel(v) {
+  const toggle=v.yt?'<label class="continuous"><input type="checkbox" data-continuous '+(continuousPlay?'checked':'')+'><span>Lecture en continu</span></label>':'';
+  return '<section class="related-panel stream-queue"><div class="queue-heading"><h3>À suivre</h3>'+toggle+'</div><div class="queue-list">'+queueFor(v).map(next=>playSuggestion(next)).join('')+'</div></section>';
+}
 function grid(list, views=false) {
   if (!list.length) return empty('Aucun contenu dans cette sélection pour le moment.');
   return '<div class="results-grid">'+list.slice(0,shown).map(v=>poster(v,views)).join('')+'</div>'+
@@ -203,15 +219,11 @@ function formatGrid() {
   return '<h2 class="subhead">Les formats</h2><div class="format-grid">'+formats.map((f,i)=>link(route('videos',f),icon(formatIcons[i])+'<span>'+esc(f)+'</span>','format-button')).join('')+'</div>';
 }
 function explore() {
-  return intro('Explorer')+'<div class="search-box">'+icon('search')+'<input id="query" type="search" aria-label="Rechercher dans jewbuzz" placeholder="Une personnalité, un sujet…" autocomplete="off" value="'+esc(currentQuery)+'"><button aria-label="Effacer la recherche" data-clear '+(!currentQuery?'hidden':'')+'>'+icon('close')+'</button></div><div id="search-results"></div><div id="discover" '+(currentQuery?'hidden':'')+'>'+featuredDossiers()+sectionCollections()+formatGrid()+pictureShelf('Les mèmes jewbuzz',socials(data.memes).map(p=>({...p,share:true})))+shelf('Les plus vues',popular(),route('videos','populaires'),{views:true})+pictureShelf('Ils se sont mariés grâce à jewbuzz Love',data.love)+pictureShelf('jewbuzz Real Estate',socials(data.estate))+'</div>';
+  return intro('Explorer')+'<div class="search-box">'+icon('search')+'<input id="query" type="search" aria-label="Rechercher dans jewbuzz" placeholder="Une personnalité, un sujet…" autocomplete="off" value="'+esc(currentQuery)+'"><button aria-label="Effacer la recherche" data-clear '+(!currentQuery?'hidden':'')+'>'+icon('close')+'</button></div><div id="search-results"></div><div id="discover" '+(currentQuery?'hidden':'')+'>'+formatGrid()+featuredDossiers()+sectionCollections()+pictureShelf('Les mèmes jewbuzz',socials(data.memes).map(p=>({...p,share:true})))+shelf('Les plus vues',popular(),route('videos','populaires'),{views:true})+pictureShelf('Ils se sont mariés grâce à jewbuzz Love',data.love)+pictureShelf('jewbuzz Real Estate',socials(data.estate))+'</div>';
 }
 function row(title,meta,href,open=false) {
   const label='<span><strong>'+esc(title)+'</strong><small>'+esc(meta)+'</small></span>'+icon(open?'go':'next');
   return open?external(href,label,'result-row'):link(href,label,'result-row');
-}
-function articlesSection(max) {
-  return '<section class="shelf"><div class="section-head"><h2>Les articles</h2>'+link('#journal','Tout lire '+icon('next'))+'</div><div class="list">'+
-    data.articles.slice(0,max).map(a=>row(displayTitle(a),dateLabel(a.date),articlePath(a))).join('')+'</div></section>';
 }
 function updateSearch() {
   const q = currentQuery.trim(), out = document.querySelector('#search-results');
@@ -223,7 +235,7 @@ function updateSearch() {
     ...videos.filter(v=>matchesQuery(v,q)).map(v=>row(v.title,v.format,route('video',v.key))),
     ...data.events.filter(v=>matchesQuery(v,q)).map(v=>row(v.title,'Agenda · '+dateLabel(v.date),v.url,true)),
     ...data.articles.filter(v=>matchesQuery({...v,aliases:[displayTitle(v)]},q)).map(v=>row(displayTitle(v),'Article',articlePath(v))),
-    ...dossiers.filter(d=>matchesQuery({...d,aliases:[d.deck,d.topic]},q)).map(d=>row(d.title,'Dossier',route('dossier',d.id))),
+    ...dossiers.filter(d=>matchesQuery({...d,aliases:[d.deck,d.topic]},q)).map(d=>d.entries.every(e=>e.video)?row(d.title,'Playlist vidéo',route('playlist',d.id)):row(d.title,'News',route('dossier',d.id))),
     ...[...socials(data.memes).map(v=>({...v,format:'Mème'})),...socials(data.estate).map(v=>({...v,format:'Immobilier'}))].filter(v=>matchesQuery(v,q)).map(v=>row(v.title,v.format,v.url,true))
   ];
   out.innerHTML=results.length?'<p class="grid-count" role="status">'+results.length+' résultat'+(results.length>1?'s':'')+'</p><div class="list">'+results.slice(0,shown).join('')+'</div>'+(results.length>shown?'<button class="more" data-more>Afficher la suite</button>':''):empty('Aucun résultat pour « '+q+' ». Essaie un autre nom ou un autre sujet.');
@@ -248,7 +260,7 @@ function plus(section) {
   if (section==='concours') return link('#plus',icon('back')+'Plus','return-link')+intro('Les concours')+'<div class="archive-card">'+img('./assets/contest.jpg','Concours iPhone avec Olami Levallois')+'<div><p>Concours terminé · 8 novembre 2026</p><h2>Un iPhone 18 Pro avec Olami Levallois</h2>'+external('https://www.instagram.com/p/DfPA7sZxJnZ/','Voir la publication '+icon('go'),'text-button')+'</div></div>'+external('https://www.instagram.com/jewbuzz/','Les dernières publications sur Instagram '+icon('go'),'return-link');
   const links=[['jewbuzz Love','https://jewbuzz.com/love/'],['jewbuzz Shop','https://jewbuzz.shop/'],['jewbuzz Real Estate','https://jewbuzz.com/immo/'],['jewbuzz Impact','https://jewbuzz.com/impact/'],['jewbuzz Comedy Club','https://jewbuzz.com/evenements/'],['Contact','https://jewbuzz.com/contact/']];
   return intro('Plus')+'<div class="hub-grid">'+links.map(([name,url])=>external(url,'<span>'+esc(name)+'</span>'+icon('go'),'hub-card')).join('')+
-    link(route('plus','concours'),'<span>Concours</span>'+icon('next'),'hub-card')+'</div>'+articlesSection(6)+
+    link(route('plus','concours'),'<span>Concours</span>'+icon('next'),'hub-card')+'</div>'+
     '<button data-install class="more">Ajouter l’app à l’écran d’accueil</button><p class="install-help" id="install-help" hidden>Sur iPhone, ouvre le menu Partager de Safari, puis « Sur l’écran d’accueil ». Sur Android, ouvre le menu du navigateur et choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».</p>';
 }
 function calendarFile(event) {
@@ -261,15 +273,36 @@ function calendarFile(event) {
 }
 function openVideo(v) {
   if (!v) return;
-  if (!dialog.open) lastFocus=document.activeElement;
+  detachPlayer();
+  if (!dialog.open) { lastFocus=document.activeElement;watchedInSession.clear(); }
+  watchedInSession.add(v.key);
   const title=v.yt==='uNe2JYnPclM'?'Lior Raz':v.title;
-  const iframe=v.yt?'<iframe title="'+esc(title)+'" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v.yt)+'?playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>':
-    '<a class="reel-preview" href="'+mediaUrl(v)+'" target="_blank" rel="noopener noreferrer">'+(v.cover?img(v.cover,''):'')+'<span>'+icon('play')+'Voir le Reel sur Instagram</span></a>';
+  const at=v.yt?resumeAt(v.key):0;
+  const src=v.yt?'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v.yt)+'?playsinline=1&autoplay=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+(at?'&start='+at:''):
+    'https://www.instagram.com/reel/'+encodeURIComponent(v.ig)+'/embed/';
+  const iframe='<iframe title="'+esc(title)+'" src="'+esc(src)+'" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
   dialog.innerHTML='<div class="dialog-head"><div><p>'+esc(v.format)+'</p><h2 id="video-title">'+esc(title)+'</h2></div><button class="icon-button" data-dismiss aria-label="Fermer la vidéo">'+icon('close')+'</button></div><div class="player-frame '+(v.yt?'':'instagram-frame')+'">'+iframe+'</div><div class="dialog-actions">'+external(mediaUrl(v),'Ouvrir sur '+(v.yt?'YouTube':'Instagram')+' '+icon('go'),'action secondary')+'<button class="action" data-share>'+icon('share')+'Partager</button></div>'+relatedPanel(v);
+  if (v.yt) trackPlayer(dialog.querySelector('iframe'),v.key,()=>{
+    if (!continuousPlay || !dialog.open) return;
+    const next=queueFor(v)[0];
+    if (next?.yt && !watchedInSession.has(next.key)) switchVideo(next);
+  },()=>{
+    if (dialog.querySelector('.playback-error')) return;
+    const status=document.createElement('p');
+    status.className='playback-error';status.setAttribute('role','status');
+    status.textContent='La lecture intégrée est indisponible pour cette vidéo.';
+    dialog.querySelector('.dialog-actions').before(status);
+  });
   dialog.setAttribute('aria-labelledby','video-title');
   if (!dialog.open) dialog.showModal();
   document.body.classList.add('modal-open');
   document.title=title+' · jewbuzz';
+}
+function switchVideo(v) {
+  history.replaceState(null,'',route('video',v.key));
+  openVideo(v);
+  dialog.scrollTop=0;
+  dialog.querySelector('[data-dismiss]')?.focus({preventScroll:true});
 }
 function dismiss() {
   if (previousHref && !previousHref.startsWith('#video/')) history.back();
@@ -277,10 +310,12 @@ function dismiss() {
 }
 function closeVideo() {
   if (!dialog.open) return;
-  dialog.close(); dialog.innerHTML=''; document.body.classList.remove('modal-open');
+  detachPlayer();dialog.close(); dialog.innerHTML=''; document.body.classList.remove('modal-open');
   if (lastFocus?.isConnected) lastFocus.focus({preventScroll:true});
 }
 function navigation(tab) {
+  const more=document.querySelector('.header-tools a[href="#plus"]');
+  if (tab==='plus') more.setAttribute('aria-current','page'); else more.removeAttribute('aria-current');
   for (const nav of document.querySelectorAll('.desktop-nav,.mobile-nav')) {
     if (!nav.children.length) nav.innerHTML=Object.entries(tabs).map(([id,label])=>link(route(id),icon(id)+'<span>'+label+'</span>','nav-item')).join('');
     for (const a of nav.children) {
@@ -296,7 +331,7 @@ function render(options={}) {
     openVideo(byKey.get(detail));return;
   }
   closeVideo();
-  const base=tabs[page]?page:page==='collection'||page==='dossier'?'explorer':page==='journal'||page==='article'?'plus':'accueil';
+  const base=tabs[page]?page:page==='dossier'&&detail==='orlinski'?'news':['collection','dossier','playlist'].includes(page)?'explorer':['journal','article'].includes(page)?'news':page==='plus'?'plus':'accueil';
   const keepScroll=options.keepScroll || false;
   const oldY=window.scrollY;
   const queryFocus=document.activeElement?.id==='query';
@@ -306,10 +341,10 @@ function render(options={}) {
   if (page==='collection') {
     const c=collections.find(c=>c.id===detail);
     main.innerHTML=c?link('#explorer',icon('back')+'Explorer','return-link')+intro(c.title)+grid(videos.filter(c.accepts)):explore();
-  } else if (page==='dossier') {
+  } else if (page==='dossier' || page==='playlist') {
     const d=dossiers.find(item=>item.id===detail);main.innerHTML=d?dossierPage(d):explore();
   } else if (page==='article') main.innerHTML=readPage(detail || '');
-  else if (page==='journal') main.innerHTML=magazineGrid();
+  else if (page==='news' || page==='journal') main.innerHTML=magazineGrid();
   else if (page==='videos') main.innerHTML=videoPage(detail);
   else if (page==='agenda') main.innerHTML=agenda(detail,extra);
   else if (page==='plus') main.innerHTML=plus(detail);
@@ -347,13 +382,37 @@ document.addEventListener('input',e=>{
   updateSearch();
 });
 document.addEventListener('change',e=>{
+  if (e.target.matches('[data-continuous]')) {
+    continuousPlay=e.target.checked;
+    try { localStorage.setItem('jewbuzz.video.continuous',String(continuousPlay)); } catch {}
+    const video=byKey.get(path()[1]);
+    if (video) {
+      dialog.querySelector('.stream-queue').outerHTML=relatedPanel(video);
+      dialog.querySelector('[data-continuous]')?.focus({preventScroll:true});
+    }
+  }
   if (e.target.id==='agenda-city') location.hash=route('agenda',path()[1] || 'a-venir',e.target.value);
 });
 document.addEventListener('click',async e=>{
+  const picked=e.target.closest('[data-pick]');
+  if (picked) {
+    featureIndex=Number(picked.dataset.pick);
+    document.querySelector('.stream-feature').outerHTML=featureCover();
+    const latestShelf=document.querySelector('.stream-home .latest');
+    latestShelf.outerHTML=shelf('Ça vient de sortir',latest().filter(v=>v.key!==spotlight[featureIndex].key),route('videos','nouveautes'),{cls:'latest',limit:12});
+    document.querySelector('[data-pick="'+featureIndex+'"]').focus({preventScroll:true});return;
+  }
+  const railButton=e.target.closest('[data-slide]');
+  if (railButton) {
+    const rail=railButton.closest('.shelf').querySelector('.rail');
+    rail.scrollBy({left:Number(railButton.dataset.slide)*rail.clientWidth*.85,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});return;
+  }
   const suggestion=e.target.closest('#player a[href^="#video/"]');
   if (suggestion && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-    e.preventDefault();history.replaceState(null,'',suggestion.hash);
-    const v=byKey.get(path()[1]);if (v) {openVideo(v);dialog.scrollTop=0;dialog.querySelector('[data-dismiss]')?.focus({preventScroll:true});}return;
+    e.preventDefault();
+    const v=byKey.get(suggestion.hash.slice('#video/'.length));
+    if (v) switchVideo(v);
+    return;
   }
   const action=e.target.closest('button');
   if (!action) return;
@@ -392,7 +451,7 @@ window.addEventListener('hashchange',e=>{
 });
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;});
 async function start() {
-  const res=await fetch('./catalog.json?v=edition-2');
+  const res=await fetch('./catalog.json?v=stream-1');
   if (!res.ok) throw new Error('Catalogue indisponible');
   const seed=await res.json();
   setData(seed);render();

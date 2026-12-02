@@ -4,26 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Les vidéos, les mèmes et les événements de jewbuzz dans l’application officielle.">
+  <meta name="description" content="Regarde les interviews, les Story Time, les Chrono et les reportages de jewbuzz. Retrouve aussi les News et l’agenda.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="icon" type="image/svg+xml" href="./assets/wordmark.svg">
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./editorial.css?v=edition-2">
-  <link rel="stylesheet" href="./magazine.css?v=edition-2">
-  <link rel="preload" href="./assets/type/instrument.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./editorial.css?v=stream-1">
+  <link rel="stylesheet" href="./magazine.css?v=stream-1">
+  <link rel="stylesheet" href="./stream.css?v=stream-1">
+  <link rel="preload" href="./assets/type/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/lior-portrait.webp" as="image" fetchpriority="high">
   <title>jewbuzz · Accueil</title>
-  <script type="module" src="./app.js?v=edition-2"></script>
+  <script type="module" src="./app.js?v=stream-1"></script>
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
   <header class="site-header"><div class="header-inner">
     <a class="brand" href="#accueil" aria-label="jewbuzz, accueil"><img src="./assets/wordmark.svg" width="146" height="40" alt="jewbuzz"></a>
     <nav class="desktop-nav" aria-label="Navigation principale"></nav>
-    <a class="icon-button" href="#explorer/recherche" aria-label="Rechercher dans jewbuzz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg></a>
+    <div class="header-tools"><a class="icon-button" href="#explorer/recherche" aria-label="Rechercher dans jewbuzz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg></a>
+    <a class="icon-button" href="#plus" aria-label="Plus de rubriques"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19.5" cy="12" r="1.8"/></svg></a></div>
   </div></header>
-  <main id="main" tabindex="-1"><p class="empty-state" role="status">Chargement des publications…</p></main>
+  <main id="main" tabindex="-1"><p class="empty-state" role="status">Chargement des vidéos…</p></main>
   <nav class="mobile-nav" aria-label="Navigation mobile"></nav>
   <dialog class="player-dialog" id="player"></dialog>
   <div id="feedback" aria-live="polite" class="toast" hidden></div>

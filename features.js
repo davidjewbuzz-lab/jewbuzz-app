@@ -1,3 +1,8 @@
+export const spotlight = [
+  {key:'yt-uNe2JYnPclM', title:'Lior Raz', format:'Interview jewbuzz', image:'./assets/lior-portrait.webp', thumb:'./assets/lior-portrait.webp', description:'Le cocréateur de Fauda au micro de jewbuzz, de l’arabe de son enfance au 7 octobre.', tone:'denim'},
+  {key:'yt-3H74Ao0ShOg', title:'Un Sefer Torah sur l’Everest', short:'Charly Taieb', format:'Story Time', image:'./assets/stage-3H74Ao0ShOg.webp', thumb:'./assets/stage-3H74Ao0ShOg.webp', description:'Charly Taieb raconte comment il a gravi l’Everest avec un Sefer Torah.', tone:'slate'},
+  {key:'yt-hYitWhOR3ts', title:'Chez Yska', format:'Resto jewbuzz', image:'./assets/stage-hYitWhOR3ts.webp', thumb:'./assets/stage-hYitWhOR3ts.webp', description:'En cuisine chez Yska, à la découverte d’un four à pizza unique en France.', tone:'ember'}
+];
 export const dossiers = [
   {
     id:'orlinski', title:'Orlinski, du bleu au chrome', topic:'Art & Hanouka', theme:'sand',
