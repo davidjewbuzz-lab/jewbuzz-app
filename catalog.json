@@ -1797,7 +1797,8 @@
    "title": "Vente du Comité féminin de l’ORT",
    "place": "École de travail de l’ORT · 4 bis rue des Rosiers, Paris 4e",
    "url": "https://www.google.com/maps/search/?api=1&query=4+bis+rue+des+Rosiers+75004+Paris",
-   "action": "Voir l’itinéraire"
+   "action": "Voir l’itinéraire",
+   "cover": "https://jewbuzz.com/wp-content/uploads/2026/11/Comite-feminin-de-lORT-–-visuel-institutionnel.jpg"
   },
   {
    "date": "2026-11-29T12:30:00+01:00",
@@ -1806,7 +1807,8 @@
    "title": "Tournoi de foot de la synagogue de Boulogne",
    "place": "UrbanSoccer La Défense · 85 avenue François-Arago, Nanterre",
    "url": "https://www.helloasso.com/associations/acjbb-2/evenements/tournoi-de-foot-de-la-synagogue-de-boulogne",
-   "action": "Inscriptions et tombola"
+   "action": "Inscriptions et tombola",
+   "cover": "https://jewbuzz.com/wp-content/uploads/2026/11/Tournoi-de-foot-de-la-synagogue-de-Boulogne-–-29-novembre-2026.jpg"
   },
   {
    "date": "2026-12-06T18:00:00+01:00",
@@ -1815,7 +1817,8 @@
    "title": "Les Lumières de l’espoir avec Enrico Macias",
    "place": "Grande Synagogue de la Victoire · Paris 9e",
    "url": "https://www.billetweb.fr/les-lumieres-de-lespoir",
-   "action": "Réserver"
+   "action": "Réserver",
+   "cover": "https://jewbuzz.com/wp-content/uploads/2026/11/Affiche-complete-Les-Lumieres-de-lespoir-6-decembre-2026.png"
   },
   {
    "date": "2026-12-14T21:00:00+01:00",
@@ -1824,7 +1827,8 @@
    "title": "Amir en concert pour le CASIP",
    "place": "Palais des Glaces · 37 rue du Faubourg du Temple, Paris 10e",
    "url": "https://www.billetweb.fr/amircasip",
-   "action": "Réserver"
+   "action": "Réserver",
+   "cover": "https://jewbuzz.com/wp-content/uploads/2026/11/Amir-en-concert-pour-le-CASIP-–-14-decembre-2026.png"
   },
   {
    "date": "2027-01-21T19:00:00+01:00",
@@ -1833,39 +1837,1101 @@
    "title": "Dîner de gala de Tou Bichvat",
    "place": "Paris · Adresse communiquée après inscription",
    "url": "https://don.kkl.fr/gala-tou-bichvat-2027/",
-   "action": "Réserver"
+   "action": "Réserver",
+   "cover": "https://jewbuzz.com/wp-content/uploads/2026/11/Diner-de-gala-de-Tou-Bichvat-du-KKL-de-France-–-21-janvier-2027.jpg"
   }
  ],
  "articles": [
   {
+   "id": 3738,
    "title": "Richard Orlinski x jewbuzz : notre 2ème Hanoukia SOLD OUT !",
    "url": "https://jewbuzz.com/richard-orlinski-x-jewbuzz-notre-2eme-hanoukia-sold-out/",
-   "date": "2026-12-02"
+   "date": "2026-12-02",
+   "cover": "./assets/journal-3738.webp",
+   "blocks": [
+    [
+     "p",
+     "Et de deux ! Pour la deuxième année consécutive, la Hanoukia imaginée par Richard Orlinski et jewbuzz a conquis des centaines de foyers juifs. À quelques jours de Hanouka 2026, l’intégralité des exemplaires de « The Hannukiah – Chrome » a été vendue."
+    ],
+    [
+     "p",
+     "Un nouveau succès pour une collaboration qui, depuis 2025, fait se rencontrer l’art contemporain et la tradition juive."
+    ],
+    [
+     "h2",
+     "Une collaboration qui s’inscrit dans la durée"
+    ],
+    [
+     "p",
+     "Tout commence en 2025, lorsque jewbuzz et Richard Orlinski imaginent ensemble une première Hanoukia bleue, reprenant les lignes sculpturales emblématiques de l’artiste. Le succès est immédiat : 500 Hanoukiot vendues en seulement 34 minutes."
+    ],
+    [
+     "p",
+     "L’aventure se poursuit avec « The Mezuzah », une nouvelle création qui vient enrichir cette collection de Judaica revisitée."
+    ],
+    [
+     "p",
+     "En 2026, les deux partenaires renouvellent leur collaboration avec une deuxième édition de la Hanoukia, cette fois dans une finition chromée aux reflets miroir. Une nouvelle pièce de collection qui, à son tour, affiche complet."
+    ],
+    [
+     "h2",
+     "Quand jewbuzz fait entrer l’art dans les foyers"
+    ],
+    [
+     "p",
+     "À travers ces différentes créations, jewbuzz poursuit une ambition qui lui tient particulièrement à cœur : faire rayonner la culture juive à travers des projets modernes, originaux et inédits."
+    ],
+    [
+     "p",
+     "L’idée est aussi de proposer des objets qui ne se rangent pas au fond d’un placard une fois les fêtes terminées, mais qui trouvent naturellement leur place dans les intérieurs tout au long de l’année."
+    ],
+    [
+     "p",
+     "Le succès de ces collaborations témoigne également de l’attachement de la communauté aux projets développés par jewbuzz au-delà de ses contenus sur les réseaux sociaux."
+    ],
+    [
+     "p",
+     "Un immense merci à Richard Orlinski et à ses équipes pour leur confiance renouvelée, mais surtout à notre communauté, qui continue de répondre présente à chacune de nos aventures."
+    ],
+    [
+     "p",
+     "Cette année encore, c’est un peu de jewbuzz qui s’allumera dans vos foyers pendant Hanouka !"
+    ]
+   ]
   },
   {
+   "id": 3203,
    "title": "Antisémitisme en ligne : jewbuzz démasque un internaute et le confronte à ses propos",
    "url": "https://jewbuzz.com/antisemitisme-en-ligne-jewbuzz-demasque-un-internaute/",
-   "date": "2026-11-18"
+   "date": "2026-11-18",
+   "cover": "./assets/journal-3203.webp",
+   "blocks": [
+    [
+     "p",
+     "Selon une enquête Ifop, 82 % des Français juifs interrogés disent avoir déjà subi un acte antisémite. Sur les réseaux sociaux, cette haine circule aussi derrière des comptes anonymes. Dans sa dernière vidéo, jewbuzz retrouve un internaute qui publiait des messages antisémites sous pseudonyme sur X et lui demande de s’en expliquer."
+    ],
+    [
+     "h2",
+     "Deux billets de train pour un face-à-face"
+    ],
+    [
+     "p",
+     "Direction le sud de la France. L’homme derrière le compte accepte de répondre aux questions, le visage flouté à l’écran. Puis vient le moment où jewbuzz lui relit ses propres publications. Face au micro, assume-t-il le même discours que derrière son écran ?"
+    ],
+    [
+     "p",
+     "La vidéo garde l’humour qui fait la signature de jewbuzz et se termine sur un rappel. En France, la provocation publique à la haine antisémite est un délit, y compris sur les réseaux sociaux."
+    ]
+   ]
   },
   {
+   "id": 3179,
    "title": "Une simple story de jewbuzz fait évoluer les repas cacher à bord d’Eurostar",
    "url": "https://jewbuzz.com/eurostar-repas-cacher-story-jewbuzz/",
-   "date": "2026-11-15"
+   "date": "2026-11-15",
+   "cover": "./assets/journal-3179.webp",
+   "blocks": [
+    [
+     "p",
+     "Comme quoi, une story Instagram peut parfois faire bouger les choses ! Après une expérience culinaire peu convaincante sur un trajet Paris–Londres, jewbuzz a attiré l’attention d’Eurostar sur la qualité de ses repas cacher. Et la compagnie a décidé de réagir."
+    ],
+    [
+     "p",
+     "Tout commence par un repas servi à bord d’un Eurostar reliant Paris à Londres. Au menu : un plateau cacher dont la qualité laisse franchement à désirer."
+    ],
+    [
+     "p",
+     "Sans en faire toute une histoire, jewbuzz partage une photo du plat en story Instagram. Un simple constat, sans polémique ni réclamation particulière."
+    ],
+    [
+     "p",
+     "Sauf que la story arrive jusqu’aux équipes d’Eurostar."
+    ],
+    [
+     "h2",
+     "Eurostar décide de réagir"
+    ],
+    [
+     "p",
+     "Plutôt que d’ignorer la publication, la compagnie prend contact avec jewbuzz et se penche sur la question de ses repas cacher."
+    ],
+    [
+     "p",
+     "Quelque temps plus tard, Eurostar propose un aller-retour à Londres en classe Premier, avec accès au lounge, afin de faire découvrir les améliorations apportées."
+    ],
+    [
+     "p",
+     "Et bonne surprise : le nouveau repas cacher est nettement meilleur !"
+    ],
+    [
+     "h2",
+     "Une amélioration qui va bien au-delà d’une simple story"
+    ],
+    [
+     "p",
+     "Le plus intéressant dans cette histoire, ce n’est finalement ni l’invitation ni le voyage offert."
+    ],
+    [
+     "p",
+     "C’est que cette démarche pourrait profiter à des centaines de voyageurs juifs qui empruntent régulièrement l’Eurostar entre Paris et Londres."
+    ],
+    [
+     "p",
+     "Grâce à une simple story, la question de la qualité des repas cacher a été prise en considération, avec un résultat concret à bord."
+    ],
+    [
+     "p",
+     "Une belle réaction d’Eurostar, qui montre aussi qu’une remarque sur les réseaux sociaux peut parfois déboucher sur de véritables améliorations."
+    ],
+    [
+     "p",
+     "Et tout ça, à partir d’une simple photo publiée sur Instagram !"
+    ]
+   ]
   },
   {
+   "id": 3150,
    "title": "Shabbat jewbuzz : 15 éditions à guichets fermés, de la France à Israël",
    "url": "https://jewbuzz.com/shabbat-jewbuzz-retour-sur-15-editions/",
-   "date": "2026-11-11"
+   "date": "2026-11-11",
+   "cover": "https://jewbuzz.com/wp-content/uploads/2026/11/Shabbat-jewbuzz-XXL-a-Juan-les-Pins-819x1024.jpg",
+   "blocks": [
+    [
+     "p",
+     "Quinze éditions, neuf villes, trois pays et jusqu’à 400 jeunes réunis autour de Shabbat. De Tel-Aviv à Paris, de Jérusalem à Genève, les Shabbat jewbuzz avaient fait passer la communauté des réseaux sociaux aux grandes tablées. Retour sur ces rendez-vous qui avaient tous affiché complet."
+    ],
+    [
+     "p",
+     "Tout avait commencé par une envie simple : se retrouver. Sur les réseaux, la communauté jewbuzz partageait déjà les mêmes références, les mêmes blagues et les mêmes petites habitudes. Il manquait une occasion de faire connaissance ailleurs que dans les commentaires."
+    ],
+    [
+     "p",
+     "Les Shabbat jewbuzz étaient nés de cette idée : réunir des jeunes autour des repas de Shabbat, dans une ambiance chaleureuse, avec ce mélange de tradition, d’humour et de convivialité qui nous ressemblait."
+    ],
+    [
+     "h2",
+     "D’Israël à la France, puis à la Suisse"
+    ],
+    [
+     "p",
+     "L’aventure avait d’abord pris forme en Israël, avec des rendez-vous à Tel-Aviv, Netanya, Jérusalem et Ra’anana. D’un dîner du vendredi soir à un week-end entier, chaque édition avait proposé une nouvelle façon de se retrouver."
+    ],
+    [
+     "p",
+     "À Jérusalem, les participants s’étaient notamment réunis au Centre B-Lev, dans le quartier de Mamilla. À Tel-Aviv, une édition avait été organisée avec Alef TLV, puis une autre avec Torah-Box."
+    ],
+    [
+     "p",
+     "Les Shabbat jewbuzz avaient ensuite traversé la Méditerranée pour rejoindre Paris, Marseille, Juan-les-Pins, Levallois-Perret et Saint-Mandé, avant de faire étape à Genève, à la synagogue Hekhal Haness."
+    ],
+    [
+     "p",
+     "Au total, quinze éditions avaient réuni la communauté dans neuf villes et trois pays."
+    ],
+    [
+     "h2",
+     "Jusqu’à 400 jeunes au Centre européen du judaïsme"
+    ],
+    [
+     "p",
+     "À Paris, les éditions organisées au Centre européen du judaïsme, dans le 17e arrondissement, avaient compté parmi les grands moments de cette aventure. Elles avaient réuni jusqu’à 400 jeunes pour partager Shabbat."
+    ],
+    [
+     "p",
+     "Autour des tables, les repas avaient donné le temps de discuter et de faire connaissance. Les offices, les échanges et les activités avaient prolongé ces moments, avec la même envie de rassembler."
+    ],
+    [
+     "p",
+     "Et, d’une ville à l’autre, le succès avait été au rendez-vous : tous les Shabbat jewbuzz avaient affiché complet."
+    ],
+    [
+     "h2",
+     "Juan-les-Pins : un Shabbat en version XXL"
+    ],
+    [
+     "p",
+     "Du 4 au 7 juillet 2024, nous avions donné une autre dimension à l’expérience avec le Shabbat jewbuzz XXL à Juan-les-Pins."
+    ],
+    [
+     "p",
+     "Organisé à l’occasion du festival de Kev Adams, « L’Humour à la Plage », ce séjour avait associé les repas de Shabbat à quelques jours sur la Côte d’Azur. Au programme : trois nuits à l’hôtel, des spectacles, des activités et du temps pour profiter ensemble."
+    ],
+    [
+     "p",
+     "L’esprit était resté celui des premières éditions : partager un moment juif, convivial et ouvert aux rencontres, avec l’humour en fil conducteur."
+    ],
+    [
+     "h2",
+     "Une aventure collective"
+    ],
+    [
+     "p",
+     "Chaque édition avait aussi été rendue possible grâce aux communautés, aux synagogues, aux associations et aux partenaires qui nous avaient accueillis. De la synagogue Rachi de Saint-Mandé à l’ACCIL de Levallois, du CEJ à Paris à Hekhal Haness à Genève, chacun avait contribué à donner à ces rendez-vous leur personnalité."
+    ],
+    [
+     "p",
+     "Ces quinze éditions ont gardé une place particulière dans l’histoire de jewbuzz. Pendant quelques heures ou quelques jours, des jeunes qui nous suivaient derrière leur écran s’étaient retrouvés autour d’une même table. Et c’était précisément ce que nous avions voulu créer."
+    ]
+   ]
   },
   {
+   "id": 3142,
    "title": "Lior Raz à jewbuzz : Fauda, le 7 octobre et son message aux Juifs de France",
    "url": "https://jewbuzz.com/lior-raz-interview-jewbuzz-fauda/",
-   "date": "2026-11-09"
+   "date": "2026-11-09",
+   "cover": "./assets/journal-3142.webp",
+   "blocks": [
+    [
+     "p",
+     "À l’occasion de sa venue à Paris pour une soirée du Maguen David Adom France au Théâtre Mogador, Lior Raz s’est arrêté au micro de jewbuzz. L’acteur et cocréateur de Fauda y évoque la langue arabe qui l’accompagne depuis l’enfance, les liens que la série crée au-delà des frontières et la nécessité de raconter le 7 octobre."
+    ],
+    [
+     "p",
+     "La rencontre commence pourtant par une plaisanterie. « Lior, tu es venu en France pour nous sauver ? » Une entrée en matière qui fait sourire l’interprète de Doron, avant de laisser place à un échange sur la peur, le courage et ce qui rapproche les peuples."
+    ],
+    [
+     "p",
+     "L’interview est à découvrir en intégralité en vidéo. Dans cet article, nous revenons sur les moments forts de cet échange."
+    ],
+    [
+     "h2",
+     "Une rencontre qui commence avec humour"
+    ],
+    [
+     "p",
+     "Face à notre première question, Lior Raz entre dans le jeu. « Pas vraiment… On ne peut plus vous sauver », lance-t-il, avant de reprendre aussitôt : « Non, on peut, il faut lutter fermement. »"
+    ],
+    [
+     "p",
+     "Derrière la plaisanterie, il reconnaît la difficulté de la situation en France. Ce sujet reviendra à la fin de l’entretien, lorsqu’il adressera un message aux Juifs de France confrontés à l’antisémitisme."
+    ],
+    [
+     "h2",
+     "L’arabe, une langue présente dans sa famille"
+    ],
+    [
+     "p",
+     "Pour Lior Raz, l’arabe ne commence pas avec Fauda. La langue est déjà présente dans son entourage familial : son père, sa mère et sa grand-mère la parlent."
+    ],
+    [
+     "p",
+     "« Mon père parle arabe, ma mère, ma grand-mère, tous parlent arabe. »"
+    ],
+    [
+     "p",
+     "À cet héritage familial s’ajoute un apprentissage lié à son parcours. Il raconte avoir dû apprendre l’arabe pour l’armée, puis poursuivre ce travail pour Fauda, avec un professeur qui habitait à Tel Aviv."
+    ],
+    [
+     "p",
+     "La langue relie ainsi plusieurs étapes de sa vie, de sa famille à son expérience militaire, puis à la série dont il est devenu le visage."
+    ],
+    [
+     "h2",
+     "Fauda, un succès qui dépasse les frontières"
+    ],
+    [
+     "p",
+     "L’échange revient ensuite sur le succès de Fauda dans les pays arabes. Le Liban et la Tunisie sont cités, avant que la France ne soit ajoutée à la liste sur le ton de l’humour. Lior Raz rit, puis avance une explication : les points communs entre les peuples sont, à ses yeux, plus nombreux que leurs différences."
+    ],
+    [
+     "p",
+     "« Je pense que la série marche dans les pays arabes car je pense qu’on a beaucoup plus de points communs que de différences. »"
+    ],
+    [
+     "p",
+     "Il prolonge cette idée en évoquant le Liban. Selon lui, les Libanais sont davantage prêts à faire la paix qu’on ne l’imagine."
+    ],
+    [
+     "p",
+     "« Et je pense qu’on se comprend beaucoup mieux que ce qu’on ne le pense. »"
+    ],
+    [
+     "p",
+     "À travers sa réponse, Lior Raz exprime la conviction qu’une compréhension mutuelle existe, même là où les divisions semblent occuper toute la place."
+    ],
+    [
+     "h2",
+     "Le 7 octobre, une histoire impossible à laisser de côté"
+    ],
+    [
+     "p",
+     "Lorsque la conversation aborde la place du 7 octobre dans la cinquième saison de Fauda, le ton change. Pour le cocréateur de la série, cet événement est trop profondément ancré dans la société israélienne pour rester absent du récit."
+    ],
+    [
+     "p",
+     "Il le décrit comme « l’histoire la plus dure qu’Israël a traversée depuis sa création » et insiste sur la nécessité de la raconter."
+    ],
+    [
+     "p",
+     "« Et on ne peut pas ne pas la raconter. C’est quelque chose de si important et ancré chez nous en Israël que c’est impossible de ne pas en parler. »"
+    ],
+    [
+     "p",
+     "Sa réponse dit la place que cet événement occupe pour lui : raconter le 7 octobre s’impose à une série dont les personnages traversent les réalités et les conflits de la région."
+    ],
+    [
+     "h2",
+     "Un appel au courage et à l’unité"
+    ],
+    [
+     "p",
+     "Au terme de l’entretien, Lior Raz s’adresse aux Juifs de France qui subissent l’antisémitisme. Son premier mot est direct : « Ripostez. » Il reconnaît la difficulté de ce qu’ils vivent, tout en les exhortant à ne pas céder à la peur."
+    ],
+    [
+     "p",
+     "« Je sais que c’est dur, mais n’ayez pas peur, et montrez que vous avez du courage, sinon nous y perdrons. »"
+    ],
+    [
+     "p",
+     "Il conclut son message en insistant sur la force du collectif :"
+    ],
+    [
+     "p",
+     "« Il faut leur montrer qu’on est forts, unis et qu’on ne se laissera pas faire. »"
+    ],
+    [
+     "p",
+     "De la plaisanterie des premières secondes à cet appel à rester unis, la rencontre laisse entendre une parole tour à tour légère et grave, portée par les sujets qui traversent sa vie et son travail."
+    ],
+    [
+     "p",
+     "Un grand merci au Maguen David Adom France, à JL Productions et à Richard Orlinski d’avoir rendu cette rencontre possible."
+    ]
+   ]
   },
   {
+   "id": 3024,
    "title": "Après le bleu, place au chrome : la nouvelle hanoukia Richard Orlinski x jewbuzz",
    "url": "https://jewbuzz.com/nouvelle-hanoukia-chromee-richard-orlinski-jewbuzz-2026/",
-   "date": "2026-11-01"
+   "date": "2026-11-01",
+   "cover": "./assets/journal-3024.webp",
+   "blocks": [
+    [
+     "p",
+     "Après le bleu, place au chrome. Pour la deuxième année, jewbuzz et Richard Orlinski se retrouvent autour d’un objet qui fait entrer la lumière dans les foyers : la hanoukia. Baptisée « The Hannukiah – Chrome », cette nouvelle édition prolonge une collaboration qui fait dialoguer tradition juive et art contemporain."
+    ],
+    [
+     "h2",
+     "Une nouvelle finition, une autre façon de capter la lumière"
+    ],
+    [
+     "p",
+     "La silhouette facettée imaginée avec Richard Orlinski revient dans une finition chromée aux reflets miroir. Selon l’angle et la lumière, les surfaces se répondent et les lignes de la sculpture se révèlent autrement."
+    ],
+    [
+     "p",
+     "On retrouve les huit branches, le chamach central surélevé et la signature Richard Orlinski gravée sur le socle. Une création pensée pour accompagner les huit soirs de Hanouka, mais aussi pour trouver sa place dans la maison tout au long de l’année."
+    ],
+    [
+     "h2",
+     "Une deuxième année de collaboration"
+    ],
+    [
+     "p",
+     "En 2025, la première hanoukia Richard Orlinski x jewbuzz, déclinée en bleu Mykonos, avait marqué le début de cette aventure. Une rencontre entre les références de la communauté et l’univers sculptural de l’artiste, qui s’est ensuite prolongée avec The Mezuzah."
+    ],
+    [
+     "p",
+     "Cette nouvelle version chromée poursuit la même envie : imaginer des objets qui parlent de notre identité, que l’on utilise, que l’on offre et que l’on garde. La tradition reste au centre, avec une esthétique contemporaine qui donne à la hanoukia une présence bien à elle."
+    ],
+    [
+     "h2",
+     "La tradition comme terrain de création"
+    ],
+    [
+     "p",
+     "Avec cette nouvelle création, Richard Orlinski et jewbuzz poursuivent une histoire commencée autour de la hanoukia et enrichie avec The Mezuzah. D’une pièce à l’autre, le fil conducteur reste le même : faire vivre les symboles de la tradition juive à travers un regard artistique contemporain.Commander la hanoukia chromée Richard Orlinski × jewbuzz →"
+    ]
+   ]
+  },
+  {
+   "id": 2384,
+   "title": "De partenaires à coéquipiers : l’histoire de jewbuzz chez Pearl",
+   "url": "https://jewbuzz.com/de-partenaires-a-coequipiers-lhistoire-de-jewbuzz-chez-pearl/",
+   "date": "2026-10-26",
+   "cover": "https://jewbuzz.com/wp-content/uploads/2026/10/Interview-au-bord-de-la-piscine-tropicale-1024x576.png",
+   "blocks": [
+    [
+     "p",
+     "Tout a commencé à Pessa’h 2024. Cette année-là, jewbuzz rejoint Pearl à l’occasion d’un séjour notamment marqué par le concert d’Ishay Ribo sur place. Une première collaboration qui allait finalement poser les bases d’une histoire bien plus longue."
+    ],
+    [
+     "p",
+     "Depuis, les équipes se retrouvent séjour après séjour. Pessa’h, Souccot, été… plusieurs expériences vécues ensemble, des centaines de vacanciers rencontrés et une collaboration qui a progressivement évolué jusqu’à faire de jewbuzz une véritable partie prenante de l’aventure Pearl."
+    ],
+    [
+     "h2",
+     "Six séjours, et jamais vraiment le même"
+    ],
+    [
+     "p",
+     "De Pessa’h et Souccot 2024 à Pessa’h et Souccot 2025, puis Pessa’h et l’été 2026, jewbuzz a accompagné Pearl sur six séjours. À ce stade, on commence à avoir nos habitudes !"
+    ],
+    [
+     "p",
+     "Et si les destinations, les programmes et les décors changent, une chose reste : cette volonté de raconter ce qui se passe au-delà des hôtels et des prestations. Les familles qui se retrouvent, les habitués, les nouvelles rencontres, les moments de fête et toute cette vie qui fait l’ambiance d’un séjour. Bref, tout ce qu’une brochure ne pourra jamais vraiment raconter."
+    ],
+    [
+     "p",
+     "C’est d’ailleurs cette dimension que jewbuzz a choisi de placer au cœur de ses contenus, à travers différents formats imaginés pour faire découvrir l’expérience Pearl, aussi bien à l’écran que sur place."
+    ],
+    [
+     "h2",
+     "Pearl, comme si vous y étiez"
+    ],
+    [
+     "p",
+     "Pour raconter cette expérience de l’intérieur, jewbuzz a d’abord posé ses caméras au cœur d’un séjour Pearl."
+    ],
+    [
+     "p",
+     "L’objectif de ce premier jewbuzz Inside : faire découvrir l’univers du club, son ambiance, ses prestations et les moments qui rythment les journées des vacanciers. Une immersion qui permet de découvrir ce qui se passe réellement sur place, bien au-delà des photos et des descriptions."
+    ],
+    [
+     "h2",
+     "Au-delà du séjour, les visages de Pearl"
+    ],
+    [
+     "p",
+     "Pour le deuxième jewbuzz Inside, l’approche a évolué. Cette fois, l’idée était de moins montrer ce que tout le monde pouvait déjà voir, pour davantage raconter les personnes et l’esprit de famille qui se créent sur place."
+    ],
+    [
+     "p",
+     "À force de revenir, on finit aussi par découvrir ce que les vacanciers voient moins : tout ce qui se passe derrière."
+    ],
+    [
+     "p",
+     "La préparation, les équipes, les imprévus, les ajustements de dernière minute et tous ceux qui travaillent pour que, une fois sur place, quelques jours de vacances paraissent simples. Parce que derrière un séjour où tout semble couler de source, il y a généralement beaucoup de gens qui, eux, ne dorment pas beaucoup."
+    ],
+    [
+     "p",
+     "Ce deuxième épisode permet ainsi de porter un autre regard sur Pearl, en mettant en lumière celles et ceux qui font vivre les séjours, mais aussi les liens qui se construisent au fil des éditions."
+    ],
+    [
+     "h2",
+     "Quand jewbuzz passe de l’écran à la scène"
+    ],
+    [
+     "p",
+     "Mais au fil des séjours, la mission de jewbuzz a largement dépassé la simple couverture en images."
+    ],
+    [
+     "p",
+     "Bien sûr, il y a les stories, qui permettent à la communauté de suivre les temps forts presque en direct. Mais sur place, jewbuzz est aussi devenu acteur du séjour."
+    ],
+    [
+     "p",
+     "jewbuzz Quizz, Blind Test, Bingo… autant de rendez-vous imaginés pour faire participer les vacanciers et retrouver, dans la vraie vie, l’énergie et les codes qui font habituellement vivre la communauté sur les réseaux sociaux. Avec, forcément, quelques compétiteurs qui prennent le Blind Test beaucoup plus au sérieux que prévu."
+    ],
+    [
+     "p",
+     "C’est aussi ce qui rend cette collaboration particulière : jewbuzz ne vient plus simplement raconter Pearl. Il vit Pearl avec ceux qui y sont."
+    ],
+    [
+     "h2",
+     "Et au milieu de tout ça, les vacanciers"
+    ],
+    [
+     "p",
+     "Parce qu’au fond, ce sont eux qui racontent le mieux l’expérience."
+    ],
+    [
+     "p",
+     "Micro en main, jewbuzz est aussi allé directement à leur rencontre avec un jewbuzz Outside. L’occasion de quitter quelques instants les coulisses pour retrouver ce qui fait l’ADN du format : des questions, des rencontres et des réponses qu’on ne peut pas vraiment prévoir. Et heureusement : sinon, ce serait beaucoup moins drôle."
+    ],
+    [
+     "h2",
+     "« Il y a eu un avant et un après »"
+    ],
+    [
+     "p",
+     "C’est aussi au fil de ces expériences que la relation entre Pearl et jewbuzz a changé. Ce qui avait commencé comme une collaboration ponctuelle à Pessa’h 2024 s’est installé au fil des éditions. Aujourd’hui, jewbuzz fait partie intégrante de l’équipe Pearl, avec ses propres rendez-vous, ses animations et une présence devenue familière pour les vacanciers."
+    ],
+    [
+     "p",
+     "C’est probablement Philippe Cohen, fondateur de Pearl, qui résume le mieux cette évolution."
+    ],
+    [
+     "p",
+     "En parlant de la collaboration avec jewbuzz, il évoque « un avant et un après ». Une phrase qui prend une autre dimension lorsqu’on regarde le chemin parcouru depuis le premier séjour."
+    ],
+    [
+     "p",
+     "Car Pearl a évidemment bénéficié de la force de frappe et des contenus de jewbuzz, mais la relation fonctionne dans les deux sens. Pour jewbuzz aussi, ces séjours sont devenus un terrain à part : un endroit où rencontrer sa communauté autrement, tester de nouvelles idées et transformer des formats habituellement pensés pour un écran en véritables moments de vie."
+    ],
+    [
+     "h2",
+     "Plus de deux ans après, l’aventure continue"
+    ],
+    [
+     "p",
+     "Au fil des séjours, jewbuzz et Pearl ont appris à se connaître, à travailler ensemble et surtout à imaginer de nouvelles façons de faire vivre l’expérience aux vacanciers. Une complicité qui laisse encore beaucoup de place à la créativité, aux surprises et aux prochaines aventures."
+    ],
+    [
+     "p",
+     "Et finalement, c’est peut-être ça qui raconte le mieux le passage de partenaires à coéquipiers : ne plus avoir besoin de se demander si jewbuzz sera là au prochain séjour, mais plutôt ce qu’on y inventera ensemble."
+    ]
+   ]
+  },
+  {
+   "id": 2921,
+   "title": "Commerces saccagés : jewbuzz se mobilise pour aider les commerçants à se relever",
+   "url": "https://jewbuzz.com/solidarite-commercants-jewbuzz/",
+   "date": "2026-10-19",
+   "cover": "https://jewbuzz.com/wp-content/uploads/2026/10/Solidarite-avec-les-commercants-—-jewbuzz-803x1024.jpg",
+   "blocks": [
+    [
+     "p",
+     "Après les violences et les dégradations qui ont touché plusieurs commerces en France, jewbuzz a décidé de se mobiliser. Deux initiatives : une journée de visibilité gratuite à venir pour les commerçants concernés et une page qui rassemble leurs cagnottes solidaires."
+    ],
+    [
+     "p",
+     "Voir son commerce saccagé, sa vitrine brisée, son travail détruit… puis devoir trouver la force de rouvrir. Derrière chaque boutique, il y a des années de travail, des familles et parfois les économies de toute une vie."
+    ],
+    [
+     "p",
+     "Face à ces événements, nous avons voulu adresser un message simple aux commerçants concernés : vous n’êtes pas seuls."
+    ],
+    [
+     "h2",
+     "Une journée de visibilité gratuite, prochainement sur jewbuzz"
+    ],
+    [
+     "p",
+     "Nous avons lancé un appel sur Instagram pour proposer notre aide aux commerçants touchés. Nous avons reçu plus d’une vingtaine de demandes, notamment à Paris, Marseille et Lyon."
+    ],
+    [
+     "p",
+     "Nous nous sommes donc engagés à réserver prochainement une journée entière sur le compte Instagram de jewbuzz pour mettre leurs commerces en avant gratuitement : présenter leurs activités, partager leurs adresses et encourager notre communauté à leur rendre visite."
+    ],
+    [
+     "p",
+     "Cette journée n’a pas encore eu lieu. Elle sera organisée pour donner un coup de projecteur à ces commerçants au moment où ils en ont le plus besoin, notamment à la réouverture."
+    ],
+    [
+     "p",
+     "Parce que rouvrir, c’est une première victoire. Retrouver ses clients, c’est tout aussi important."
+    ],
+    [
+     "h2",
+     "Une page pour centraliser les cagnottes solidaires"
+    ],
+    [
+     "p",
+     "Pour aller plus loin, nous avons également lancé une page dédiée qui rassemble les cagnottes des commerçants touchés."
+    ],
+    [
+     "p",
+     "L’objectif : permettre à chacun de retrouver facilement les appels aux dons et de soutenir directement ceux qui en ont besoin, sans avoir à chercher des liens dispersés sur les réseaux sociaux."
+    ],
+    [
+     "p",
+     "👉 Découvrir les cagnottes et soutenir les commerçants"
+    ],
+    [
+     "h2",
+     "La solidarité doit aussi se traduire dans la vraie vie"
+    ],
+    [
+     "p",
+     "Depuis 2017, jewbuzz rassemble une communauté qui sait rire, partager, mais aussi se mobiliser lorsque la situation l’exige."
+    ],
+    [
+     "p",
+     "Un don, un partage, une visite en boutique, un achat : chaque geste compte pour aider ces commerces à se relever."
+    ],
+    [
+     "p",
+     "Nous, on leur donne de la visibilité. À vous maintenant de pousser leur porte et de les aider à se relever. ❤️"
+    ]
+   ]
+  },
+  {
+   "id": 2781,
+   "title": "De Paris à Jérusalem : jewbuzz aux côtés du Ministère israélien de la Diaspora",
+   "url": "https://jewbuzz.com/de-paris-a-jerusalem-jewbuzz-aux-cotes-du-ministere-israelien-de-la-diaspora/",
+   "date": "2026-10-14",
+   "cover": "https://jewbuzz.com/wp-content/uploads/2026/10/Image-Codex-13-oct.-2026-15_16_31-1024x768.png",
+   "blocks": [
+    [
+     "p",
+     "À l’occasion du premier Congrès mondial des éducateurs juifs, jewbuzz a été sollicité par le Ministère israélien de la Diaspora, en collaboration avec Lamorim, pour couvrir un événement inédit consacré à celles et ceux qui transmettent chaque jour l’identité et la culture juives à travers le monde."
+    ],
+    [
+     "p",
+     "Un rendez-vous international auquel nous avons eu le plaisir d’assister, aux côtés de centaines d’enseignants venus des quatre coins du globe."
+    ],
+    [
+     "h2",
+     "34 pays, 300 participants et une même mission"
+    ],
+    [
+     "p",
+     "Pour la première fois, l’État d’Israël a souhaité mettre à l’honneur les enseignants juifs du monde entier à travers un congrès réunissant 300 participants issus de 34 pays. Des États-Unis au Maroc, en passant par le Canada, la Belgique, la Pologne, la Turquie et bien sûr la France, tous se sont retrouvés à Jérusalem autour d’une même ambition : valoriser l’éducation et la transmission."
+    ],
+    [
+     "p",
+     "La rencontre s’est notamment déroulée en présence du président de l’État d’Israël, Isaac Herzog, venu prendre la parole devant les participants."
+    ],
+    [
+     "p",
+     "Autre moment fort : la distinction de 8 enseignants, parmi lesquels Rahel Israelevitch, enseignante à Yavné Paris. Une belle reconnaissance pour son engagement, et une fierté particulière de voir la France représentée parmi les lauréats !"
+    ],
+    [
+     "h2",
+     "Quand les institutions israéliennes font appel à jewbuzz"
+    ],
+    [
+     "p",
+     "Au-delà de cet événement, cette invitation témoigne aussi d’une relation qui se construit depuis plusieurs années entre jewbuzz et les institutions israéliennes."
+    ],
+    [
+     "p",
+     "Après des collaborations avec le Ministère du Tourisme et le Ministère de l’Alya et de l’Intégration, c’est aujourd’hui le Ministère de la Diaspora qui fait appel à notre média."
+    ],
+    [
+     "p",
+     "Des projets différents, mais un point commun : la volonté de s’adresser à la communauté juive francophone à travers des contenus qui lui parlent, sur les plateformes qu’elle utilise au quotidien."
+    ],
+    [
+     "p",
+     "Pour jewbuzz, ces collaborations sont aussi l’occasion de montrer que notre rôle ne s’arrête pas au divertissement. Informer, rapprocher les communautés et créer des ponts entre Israël et la diaspora francophone font également partie de ce que nous construisons au fil des projets."
+    ]
+   ]
+  },
+  {
+   "id": 2509,
+   "title": "jewbuzz s’associe à GoMoWorld, l’eSIM de Xavier Niel, pour une 5G à l’étranger à prix cassés",
+   "url": "https://jewbuzz.com/jewbuzz-sassocie-a-gomoworld-lesim-de-xavier-niel-pour-une-5g-a-letranger-a-prix-casses/",
+   "date": "2026-10-12",
+   "cover": "https://jewbuzz.com/wp-content/uploads/2026/10/gomoworld.jpg-1024x682.webp",
+   "blocks": [
+    [
+     "p",
+     "L’avion vient d’atterrir et les messages commencent déjà : « Vous êtes arrivés ? », « Tout s’est bien passé ? ». Il faut rassurer la famille, retrouver l’adresse du logement et organiser la suite du trajet. Autant de bonnes raisons d’avoir Internet dès l’arrivée."
+    ],
+    [
+     "p",
+     "Pour accompagner ces premiers réflexes de voyage, jewbuzz a fait découvrir à sa communauté GoMoWorld, une solution d’eSIM permettant de rester connecté à l’étranger à petit prix."
+    ],
+    [
+     "h2",
+     "Des campagnes avant les grands départs"
+    ],
+    [
+     "p",
+     "Avant les fêtes et à l’approche des vacances d’été, jewbuzz et l’entreprise irlandaise ont mené plusieurs campagnes ponctuelles. Elles concernaient notamment les Français se rendant en Israël, mais aussi les voyageurs partant vers d’autres destinations."
+    ],
+    [
+     "p",
+     "GoMoWorld propose des forfaits disponibles toute l’année, à partir de 3,99 € pour sept jours. Dans le cadre de son partenariat avec la marque, jewbuzz propose à sa communauté une offre exclusive : un jour d’essai offert et 10 % de réduction avec le code JEWBUZZ."
+    ],
+    [
+     "h2",
+     "Une carte SIM qui ne prend aucune place dans la valise"
+    ],
+    [
+     "p",
+     "Tout se prépare depuis son téléphone : il suffit de télécharger l’application GoMoWorld, de choisir son forfait et de suivre les étapes pour installer l’eSIM sur un appareil compatible. Pas besoin de remplacer sa carte SIM habituelle. Le service couvre plus de 200 destinations, dont Israël, avec une connexion pouvant aller jusqu’à la 5G selon les réseaux disponibles."
+    ],
+    [
+     "p",
+     "À travers cette collaboration, jewbuzz a abordé un sujet pratique pour sa communauté : l’accès à Internet pendant les déplacements. Pour trouver son chemin, organiser son arrivée et, surtout, donner des nouvelles à ceux qui les attendent."
+    ]
+   ]
+  },
+  {
+   "id": 2743,
+   "title": "jewbuzz présent à la cérémonie officielle de commémoration du 7 octobre à Paris",
+   "url": "https://jewbuzz.com/jewbuzz-present-a-la-ceremonie-officielle-de-commemoration-du-7-octobre-a-paris/",
+   "date": "2026-10-08",
+   "cover": "https://jewbuzz.com/wp-content/uploads/2026/10/Image-Codex-9-oct.-2026-12_08_02-1024x768.png",
+   "blocks": [
+    [
+     "p",
+     "Trois ans après les attaques du 7 octobre 2023, la Grande Synagogue de la Victoire s’est remplie pour une soirée de commémoration et de recueillement. Représentants de la communauté, personnalités publiques et anonymes se sont retrouvés à Paris pour rendre hommage aux victimes et faire vivre leur mémoire."
+    ],
+    [
+     "p",
+     "jewbuzz était présent pour couvrir la cérémonie et recueillir quelques paroles. Sur ce 7 octobre 2026, mais aussi sur celui d’il y a trois ans, dont chacun semble encore se souvenir avec une précision particulière."
+    ],
+    [
+     "h2",
+     "« Et toi, tu faisais quoi le 7 octobre 2023 ? »"
+    ],
+    [
+     "p",
+     "Il y a des dates pour lesquelles on se souvient exactement de l’endroit où l’on était lorsque tout a commencé. Le 7 octobre en fait partie."
+    ],
+    [
+     "p",
+     "À notre micro, les souvenirs reviennent immédiatement. Rachel Khan était à sa table, en train d’écrire, lorsque son téléphone s’est mis à sonner sans arrêt. Amine El Khatmi découvrait les premiers messages sur Twitter. Chez Philippe Lellouche, ce sont les textos de ses amis qui arrivent d’abord : « T’as vu ce qui se passe ? » Il allume alors sa télévision. Trois ans plus tard, une certitude demeure : « Je pense que je n’oublierai jamais ce jour-là. »"
+    ],
+    [
+     "p",
+     "Trois récits différents, mais le souvenir d’une même matinée qui a soudainement basculé."
+    ],
+    [
+     "h2",
+     "Des visages au cœur de l’hommage"
+    ],
+    [
+     "p",
+     "À l’intérieur de la Grande Synagogue, les prises de parole alternent avec les moments de recueillement. Sur les écrans et les chevalets apparaissent les photographies des victimes, accompagnées de quelques mots : « En leur mémoire »."
+    ],
+    [
+     "p",
+     "Organisée par le Consistoire de Paris, le Consistoire de France, le KKL, le Keren Hayessod, l’Agence Juive pour Israël et la FOSF, la soirée est aussi un moment pour se retrouver. Robert Zbili, président du KKL, évoque notamment ce besoin de partager collectivement l’angoisse née il y a trois ans."
+    ],
+    [
+     "h2",
+     "Être là, trois ans après"
+    ],
+    [
+     "p",
+     "Le temps passe, mais la date ne devient pas forcément plus facile. Rebecca Jacquin, coprésidente du Keren Hayessod avec Yoan Sayag, pensait justement que cette troisième commémoration serait peut-être moins éprouvante. Une fois le 7 octobre arrivé, l’émotion reste pourtant bien présente."
+    ],
+    [
+     "p",
+     "Parmi les personnes venues rendre hommage aux victimes, David Lisnard rappelle notamment la mémoire des Français tués et la nécessité de maintenir l’engagement contre l’antisémitisme. Et lorsque nous demandons à Philippe Lellouchepourquoi il a tenu à être là, sa réponse tient en une question : « Où sont les autres ? »"
+    ],
+    [
+     "h2",
+     "Faire vivre une mémoire"
+    ],
+    [
+     "p",
+     "Commémorer, c’est aussi penser à ce que l’on transmettra demain. Élie Korchia, président du Consistoire de France, insiste sur cette nécessité de préserver le souvenir du 7 octobre pour les générations futures."
+    ],
+    [
+     "p",
+     "Une transmission qui passe par les paroles, mais aussi par les gestes. Ce soir-là, Amine El Khatmi porte une kippa offerte par un ami, en signe de solidarité avec les Français juifs. Son message est simple : « Vous n’êtes pas seuls ! » À ses côtés, Rachel Khan exprime elle aussi sa solidarité avec les Juifs du monde entier et avec Israël."
+    ],
+    [
+     "h2",
+     "Continuer à transmettre"
+    ],
+    [
+     "p",
+     "C’est aussi pour cela que jewbuzz était présent à la Grande Synagogue de la Victoire : partager les images de cette soirée, recueillir des paroles et conserver une trace de ce moment."
+    ],
+    [
+     "p",
+     "Trois ans après, les souvenirs restent précis et l’émotion toujours présente. Avec, au fil de la cérémonie, une même nécessité : continuer à se souvenir et à transmettre."
+    ]
+   ]
+  },
+  {
+   "id": 2719,
+   "title": "738 jours otage à Gaza : Rom Braslavski raconte son histoire à jewbuzz",
+   "url": "https://jewbuzz.com/738-jours-otage-a-gaza-rom-braslavski-raconte-son-histoire-a-jewbuzz/",
+   "date": "2026-10-07",
+   "cover": "./assets/journal-2719.webp",
+   "blocks": [
+    [
+     "p",
+     "Trois ans ont passé depuis le 7 octobre 2023. Trois ans depuis cette matinée qui a bouleversé Israël, la communauté juive et la vie de milliers de familles."
+    ],
+    [
+     "p",
+     "Pour marquer cette date, jewbuzz a choisi de faire quelque chose de simple : écouter. Écouter Rom Braslavski, qui travaillait comme agent de sécurité au festival Nova lorsqu’il a été enlevé. Il passera 738 jours en captivité à Gaza avant de retrouver sa liberté et sa famille."
+    ],
+    [
+     "p",
+     "Comment survit-on à la faim, aux violences et à la peur pendant autant de temps ? À quoi ressemble le quotidien dans cet enfer ? Et comment revient-on à une vie normale après avoir vécu l’impensable ? Rom a accepté de répondre aux questions de jewbuzz et de revenir, sans détour, sur sa captivité et son retour à la liberté."
+    ],
+    [
+     "h2",
+     "Le jour où tout a basculé"
+    ],
+    [
+     "p",
+     "L’entretien commence là où tout a basculé : au festival Nova. Rom raconte cette matinée, son enlèvement, puis l’entrée dans une réalité qui durera plus de deux ans. La faim, les violences, l’isolement, l’absence de nouvelles du monde extérieur… autant d’épreuves qui deviennent son quotidien."
+    ],
+    [
+     "p",
+     "Mais au-delà de raconter ce qu’il a subi, Rom explique aussi ce à quoi il s’est accroché pour tenir. Comment garder la notion du temps lorsque les jours se ressemblent ? Que sait-on encore du monde extérieur ? Où trouve-t-on la force de croire que tout cela aura une fin ?"
+    ],
+    [
+     "p",
+     "Des questions difficiles, auxquelles Rom a choisi de répondre avec ses mots, sans détour."
+    ],
+    [
+     "h2",
+     "Garder la foi quand on perd ses repères"
+    ],
+    [
+     "p",
+     "Il y a aussi, dans cette conversation, une dimension plus intime : celle de la foi. Kippour, Pessa’h, Hanouka… Des dates qui rythment habituellement nos années, nos traditions et nos familles. Mais comment savoir qu’une fête arrive lorsque l’on vit coupé du monde ? Comment conserver ses repères et continuer à croire dans de telles circonstances ?"
+    ],
+    [
+     "p",
+     "Rom revient sur la place qu’a occupée sa foi pendant sa captivité. À travers ces souvenirs apparaît peu à peu autre chose que l’ex-otage dont le monde a découvert l’histoire : le jeune homme derrière les cicatrices."
+    ],
+    [
+     "h2",
+     "Et après ?"
+    ],
+    [
+     "p",
+     "Que ressent-on lorsque l’on retrouve enfin sa famille après 738 jours ? Comment réapprend-on à vivre libre après avoir vécu l’impensable ?"
+    ],
+    [
+     "p",
+     "Rom raconte son retour, sa reconstruction et cette nouvelle vie qu’il doit désormais apprivoiser. Depuis sa libération, il a également fait un choix : prendre la parole. Raconter ce qu’il a vécu, mais aussi transformer son histoire en une mission et défendre ce en quoi il croit."
+    ],
+    [
+     "p",
+     "Dans l’interview, il adresse notamment un message aux Juifs qui, confrontés à l’antisémitisme, hésitent aujourd’hui à affirmer leur identité."
+    ],
+    [
+     "h2",
+     "Il y a des interviews qui comptent plus que d’autres"
+    ],
+    [
+     "p",
+     "Depuis bientôt dix ans, jewbuzz vous fait rire, raconte la communauté, va à votre rencontre et tente parfois des choses plus ou moins raisonnables avec un micro. Mais certaines fois, le mieux que l’on puisse faire avec ce micro, c’est le tendre et écouter."
+    ],
+    [
+     "p",
+     "Nous l’avons fait avec Léon Lewkowicz, l’un des derniers survivants de la Shoah, avec Zarie Sibony, rescapée de l’attentat de l’Hyper Cacher, et avec Jonathan Chetrit, rescapé de l’attentat de l’école Ozar Hatorah à Toulouse. Aujourd’hui, nous le faisons avec Rom."
+    ],
+    [
+     "p",
+     "Cette rencontre a demandé beaucoup de préparation en amont : trouver les bonnes questions, mais surtout la bonne manière de les poser. Le tournage a également été particulièrement éprouvant pour notre équipe, tant certains récits sont difficiles à entendre."
+    ],
+    [
+     "p",
+     "Ces histoires ne sont évidemment pas les mêmes. Mais elles nous rappellent toutes pourquoi il est parfois essentiel de poser la caméra, d’écouter et de conserver une trace de ceux qui ont vécu l’impensable."
+    ],
+    [
+     "h2",
+     "Trois ans après"
+    ],
+    [
+     "p",
+     "Publier cette interview le 7 octobre n’est pas un hasard. Trois ans jour pour jour après les attaques, nous avons choisi de marquer cette date en laissant toute sa place à la parole de l’un de ceux qui en portent encore directement les conséquences."
+    ],
+    [
+     "p",
+     "Rom nous a parlé de la captivité, mais aussi de sa foi, de sa famille, de sa résistance, de son retour et de la vie qu’il reconstruit aujourd’hui."
+    ],
+    [
+     "p",
+     "Trois ans après, il reste beaucoup à raconter, à comprendre et à transmettre. Pour ce 7 octobre, nous voulions simplement que vous écoutiez Rom."
+    ]
+   ]
+  },
+  {
+   "id": 2493,
+   "title": "Les mèmes jewbuzz changent de look !",
+   "url": "https://jewbuzz.com/jewbuzz-change-ses-memes-un-nouveau-design-plus-simple-plus-fort/",
+   "date": "2026-10-01",
+   "cover": "https://jewbuzz.com/wp-content/uploads/2026/10/changement-meme-2-768x577.jpg",
+   "blocks": [
+    [
+     "p",
+     "Depuis ses débuts, jewbuzz accorde autant d’importance à ce qu’il raconte qu’à la manière dont il le raconte. Après plusieurs années avec une identité visuelle immédiatement reconnaissable, nos mèmes évoluent."
+    ],
+    [
+     "p",
+     "L’objectif : conserver l’ADN de jewbuzz tout en donnant davantage de place à ce qui compte vraiment — le contenu."
+    ],
+    [
+     "h2",
+     "Avant : une identité très « habillée »"
+    ],
+    [
+     "p",
+     "L’ancien design fonctionnait presque comme une affiche : bandeau bleu et logo en haut, contenu encadré, puis signature de marque en bas."
+    ],
+    [
+     "p",
+     "Une identité forte et immédiatement reconnaissable, mais qui occupait aussi une partie importante de l’écran. Sur mobile notamment, les marges et bandeaux réduisaient la place disponible pour l’image et le message."
+    ],
+    [
+     "h2",
+     "Maintenant : le contenu prend toute la place"
+    ],
+    [
+     "p",
+     "Le nouveau design fait presque l’inverse."
+    ],
+    [
+     "p",
+     "Les bandeaux disparaissent, les marges sont réduites et le logo devient plus discret. Résultat : une image plus grande, un titre plus lisible et un contenu qui capte immédiatement l’attention."
+    ],
+    [
+     "p",
+     "Là où l’ancien format disait d’abord « voici un contenu jewbuzz », le nouveau dit d’abord : « regarde ça »."
+    ],
+    [
+     "p",
+     "La marque reste présente, mais elle n’interrompt plus la lecture."
+    ],
+    [
+     "h2",
+     "Pensé pour les usages d’aujourd’hui"
+    ],
+    [
+     "p",
+     "Sur les réseaux sociaux, tout se joue en quelques secondes. Le nouveau format va donc à l’essentiel : moins d’éléments graphiques, plus de place pour le sujet et une lecture plus immédiate."
+    ],
+    [
+     "p",
+     "Le design gagne aussi en modernité. Le blanc domine, la typographie prend davantage d’importance et le bleu historique de jewbuzz devient une signature plutôt qu’un cadre omniprésent."
+    ],
+    [
+     "p",
+     "La hiérarchie est simple : logo, titre, image."
+    ],
+    [
+     "h2",
+     "Une marque suffisamment forte pour s’effacer"
+    ],
+    [
+     "p",
+     "C’est finalement l’évolution la plus importante."
+    ],
+    [
+     "p",
+     "Notre ambition est que l’on puisse reconnaître un contenu jewbuzz avant même de voir son logo : par son ton, son accroche, son image et sa manière de détourner l’actualité ou de raconter la communauté."
+    ],
+    [
+     "p",
+     "Le logo est toujours là. Le bleu jewbuzz aussi. Mais ils laissent désormais davantage parler le contenu."
+    ],
+    [
+     "p",
+     "Moins de cadre. Plus d’image. Plus d’impact. Et toujours jewbuzz."
+    ]
+   ]
+  },
+  {
+   "id": 2367,
+   "title": "jewbuzz inaugure l’année des concours en faisant gagner un iPhone Duo !",
+   "url": "https://jewbuzz.com/jewbuzz-inaugure-lannee-des-concours-en-faisant-gagner-un-iphone-duo/",
+   "date": "2026-09-28",
+   "cover": "https://jewbuzz.com/wp-content/uploads/2026/09/hero__dbnzxlb3ia2q_large-768x509.jpg",
+   "blocks": [
+    [
+     "p",
+     "Pour commencer la nouvelle année, jewbuzz et le Keren Hayessod France ont vu les choses en grand : faire gagner le nouvel iPhone Duo avant même sa sortie. Une opération qui a permis au partenaire de gagner près de 8 000 abonnés en seulement deux semaines."
+    ],
+    [
+     "h2",
+     "Un concours exceptionnel pour la nouvelle année"
+    ],
+    [
+     "p",
+     "Depuis 2017, les concours sont l’une des marques de fabrique de jewbuzz. En neuf ans, le média en a organisé plus de 1 200 et distribué plus de 150 000 € de cadeaux à sa communauté."
+    ],
+    [
+     "p",
+     "Pour cette nouvelle année, jewbuzz souhaitait proposer une opération particulièrement ambitieuse. Aux côtés du Keren Hayessod France, le média a donc lancé un concours permettant à un participant de remporter le nouvel iPhone Duo avant même sa commercialisation."
+    ],
+    [
+     "p",
+     "Un cadeau exceptionnel, associé à une campagne pensée pour développer la visibilité et la communauté du partenaire."
+    ],
+    [
+     "h2",
+     "Près de 8 000 nouveaux abonnés en deux semaines"
+    ],
+    [
+     "p",
+     "La campagne a permis au Keren Hayessod de recruter près de 8 000 nouveaux abonnés en seulement deux semaines, alors même qu’une partie de la communauté jewbuzz suivait déjà l’association à la suite d’un précédent concours organisé ensemble."
+    ],
+    [
+     "p",
+     "À titre de comparaison, les concours jewbuzz génèrent en moyenne 4 000 nouveaux abonnés pour leurs partenaires en 48 heures. Cette nouvelle opération dépasse donc largement les résultats habituels du format."
+    ],
+    [
+     "h2",
+     "Neuf ans de concours 100 % gratuits"
+    ],
+    [
+     "p",
+     "Alors que les plateformes de jeux et les concours payants se multiplient sur les réseaux sociaux, jewbuzz continue de défendre une formule qui fait son succès depuis ses débuts : des concours entièrement gratuits, sans obligation d’achat, ouverts à tous."
+    ],
+    [
+     "p",
+     "Avec plus de 1 200 opérations organisées et 150 000 € de cadeaux offerts depuis sa création, le média a fait de ce format une véritable spécialité, aussi bien pour sa communauté que pour les marques et institutions qui l’accompagnent."
+    ],
+    [
+     "p",
+     "Cette nouvelle collaboration avec le Keren Hayessod France illustre une nouvelle fois le potentiel de ces opérations pour développer rapidement une communauté ciblée et engagée."
+    ],
+    [
+     "h2",
+     "Une collaboration renouvelée avec le Keren Hayessod"
+    ],
+    [
+     "p",
+     "Cette campagne marque une nouvelle étape dans la collaboration entre jewbuzz et le Keren Hayessod France."
+    ],
+    [
+     "p",
+     "jewbuzz remercie les nouveaux coprésidents de l’association, Yoan Sayag et Rebecca Jacquin, ainsi que Sandra Allouch, pour leur confiance et leur implication dans cette opération."
+    ],
+    [
+     "p",
+     "Neuf ans après ses premiers jeux-concours, jewbuzz continue ainsi de faire évoluer l’un de ses formats emblématiques, avec une ambition inchangée : proposer des cadeaux exceptionnels à sa communauté tout en générant des résultats concrets pour ses partenaires."
+    ]
+   ]
+  },
+  {
+   "id": 2352,
+   "title": "Quand Paris découvre Israël : jewbuzz x le Ministère du Tourisme en Israël",
+   "url": "https://jewbuzz.com/quand-paris-decouvre-israel-jewbuzz-x-le-ministere-du-tourisme-en-israel/",
+   "date": "2026-09-24",
+   "cover": "https://jewbuzz.com/wp-content/uploads/2026/09/Image-Codex-14-oct.-2026-11_14_23-1024x768.png",
+   "blocks": [
+    [
+     "p",
+     "Cette fois, jewbuzz Outside avait une mission un peu particulière. En partenariat avec le Ministère du Tourisme en Israël, nos équipes sont parties dans les rues de Paris à la rencontre de passants non-juifs avec un défi simple : leur montrer des paysages israéliens sans leur révéler leur origine."
+    ],
+    [
+     "p",
+     "Désert, plages, villes ou paysages verdoyants : face aux images, les réponses ont parfois emmené nos passants bien loin de la bonne réponse. Et c’est justement là que l’expérience devient intéressante : voir le pays à travers les yeux de ceux qui ne le connaissent pas."
+    ],
+    [
+     "h2",
+     "Le regard des passants"
+    ],
+    [
+     "p",
+     "À chaque nouvelle image, une nouvelle hypothèse. Les passants observent, hésitent, tentent leur chance… et associent parfois ces paysages à des destinations situées à des milliers de kilomètres d’Israël."
+    ],
+    [
+     "p",
+     "Des réponses inattendues, souvent drôles, qui montrent surtout le décalage entre l’image que certains se font du pays et ce qu’ils ont réellement sous les yeux."
+    ],
+    [
+     "h2",
+     "Changer de regard, sans discours"
+    ],
+    [
+     "p",
+     "C’est au moment de la révélation que le défi prend tout son sens. Les certitudes laissent alors place à la surprise, révélant parfois un vrai décalage avec l’image qu’ils avaient du pays. Pas besoin d’en dire beaucoup plus : leurs réactions parlent d’elles-mêmes. Elles montrent, avec spontanéité, à quel point certaines de ses facettes restent encore méconnues de ceux qui n’y sont jamais allés."
+    ],
+    [
+     "p",
+     "Et c’était justement tout l’intérêt de l’expérience : ne pas expliquer, mais simplement montrer. Pas de discours préparé ni de réponse orientée. Les images parlent d’abord, les passants ensuite. Une manière légère de bousculer certaines idées reçues et de mettre en avant une réalité plus diverse, tout en restant fidèle à l’ADN de jewbuzz Outside : de vraies rencontres et des réactions naturelles."
+    ],
+    [
+     "h2",
+     "La force de la spontanéité"
+    ],
+    [
+     "p",
+     "C’est précisément autour de cette approche qu’est née la collaboration entre jewbuzz et le Ministère du Tourisme en Israël. Plutôt qu’une campagne touristique traditionnelle, le choix s’est porté sur un contenu pensé pour les réseaux sociaux, directement dans la rue et au contact de ceux qui connaissent parfois peu le pays."
+    ],
+    [
+     "p",
+     "Une collaboration qui permet de parler tourisme autrement : avec de l’humour, de la surprise et un regard extérieur sur le pays."
+    ]
+   ]
   }
  ],
  "pairs": {

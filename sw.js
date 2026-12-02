@@ -1,5 +1,5 @@
-const CACHE = 'jewbuzz-app-editorial-20261203';
-const shell = ['/', '/index.html', '/editorial.css?v=20261203', '/app.js?v=20261203', '/data.js', '/catalog.json?v=20261203', '/manifest.webmanifest', '/assets/wordmark.svg', '/assets/lior-portrait.webp', '/assets/jewbuzz-itw-blanc.png'];
+const CACHE = 'jewbuzz-app-magazine-2';
+const shell = ['/', '/index.html', '/editorial.css?v=edition-2', '/app.js?v=edition-2', '/data.js?v=edition-2','/features.js?v=edition-2','/magazine.css?v=edition-2', '/catalog.json?v=edition-2', '/manifest.webmanifest', '/assets/wordmark.svg', '/assets/lior-portrait.webp', '/assets/jewbuzz-itw-blanc.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(shell)).then(() => self.skipWaiting()));
 });

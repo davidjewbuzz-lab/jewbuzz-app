@@ -40,13 +40,33 @@ function parseAgenda(page) {
   if (!root.querySelector('.jb-agenda, .ja-card')) return null;
   return Array.from(root.querySelectorAll('article.ja-card')).map(card => {
     const link = card.querySelector('a.ja-link');
-    return { title: text(card,'h3'), city: card.dataset.city, date: card.querySelector('time')?.dateTime || card.dataset.date, dateLabel: text(card,'time'), place: text(card,'.ja-place'), url: httpsUrl(link?.getAttribute('href')) || 'https://jewbuzz.com/agenda/', action: link?.textContent.trim() || 'Voir l’événement' };
+    return { title: text(card,'h3'), city: card.dataset.city, date: card.querySelector('time')?.dateTime || card.dataset.date, dateLabel: text(card,'time'), cover:httpsUrl(card.querySelector('img')?.getAttribute('src')), place: text(card,'.ja-place'), url: httpsUrl(link?.getAttribute('href')) || 'https://jewbuzz.com/agenda/', action: link?.textContent.trim() || 'Voir l’événement' };
   }).filter(item => item.title && datePattern.test(item.date));
 }
 async function request(path) {
   const response = await fetch(path, { signal: AbortSignal.timeout(12000) });
   if (!response.ok) throw new Error('Source indisponible');
   return response.json();
+}
+const postFields = '_embed=wp:featuredmedia&_fields=id,title,date,link,content,_links,_embedded';
+function articleFromPost(post, existing) {
+  const url = httpsUrl(post.link);
+  if (!post.id || !url || new URL(url).pathname.startsWith('/en/')) return null;
+  const root = fragment(post.content?.rendered);
+  root.querySelectorAll('script,style,iframe,.instagram-media,nav,form').forEach(el => el.remove());
+  const blocks = Array.from(root.querySelectorAll('p,h2,h3,li')).filter(el => !el.parentElement?.closest('li')).map(el =>
+    [el.localName, el.textContent.replace(/\s+/g,' ').trim()]
+  ).filter(([,body]) => body && !/^(?:Voir sur Instagram|Voir cette publication sur Instagram|https?:\/\/\S+)$/i.test(body));
+  const media = post._embedded?.['wp:featuredmedia']?.[0];
+  const sizes = media?.media_details?.sizes;
+  const photo = httpsUrl(sizes?.large?.source_url || sizes?.medium_large?.source_url || media?.source_url);
+  return { id:post.id, title:fragment(post.title?.rendered).textContent, url, date:post.date.slice(0,10),
+    cover:existing?.cover?.startsWith('./assets/') ? existing.cover : photo || existing?.cover || '',
+    blocks:blocks.length ? blocks : existing?.blocks || [] };
+}
+export async function fetchArticle(id) {
+  if (!/^\d+$/.test(String(id))) return null;
+  return articleFromPost(await request(official+'wp/v2/posts/'+id+'?'+postFields));
 }
 export async function refresh(seed) {
   const data = { ...seed };
@@ -63,7 +83,14 @@ export async function refresh(seed) {
     }],
     ['formats','wp/v2/pages/793?_fields=content',parseFormats],
     ['events','wp/v2/pages/3037?_fields=content',parseAgenda],
-    ['articles','wp/v2/posts?per_page=12&_fields=title,date,link', items => items.map(v => ({ title:fragment(v.title.rendered).textContent, url:httpsUrl(v.link), date:v.date.slice(0,10) })).filter(x => x.url)]
+    ['articles','wp/v2/posts?per_page=24&'+postFields, items => {
+      const known = new Map(seed.articles.map(a => [a.id,a]));
+      for (const post of items) {
+        const article = articleFromPost(post, known.get(post.id));
+        if (article) known.set(article.id,article);
+      }
+      return [...known.values()].sort((a,b) => b.date.localeCompare(a.date));
+    }]
   ];
   await Promise.all(jobs.map(async ([key,path,parse]) => {
     try {
