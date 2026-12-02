@@ -1,0 +1,102 @@
+const official = 'https://jewbuzz.com/wp-json/';
+const episodeFormats = { inside: 'Reportages', outside: 'Micro-trottoir', chrono: 'Chrono', resto: 'Resto', prank: 'Pranks' };
+const formatNames = { Inside: 'Reportages', Outside: 'Micro-trottoir', 'Le Babaou': 'Humour', 'Torah inconnue': 'Humour' };
+const datePattern = /^\d{4}-\d{2}-\d{2}/;
+
+export function httpsUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' ? url.href : '';
+  } catch { return ''; }
+}
+export function normalized(value) {
+  return String(value || '').toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+function fragment(markup) {
+  const template = document.createElement('template');
+  template.innerHTML = markup || '';
+  return template.content;
+}
+function text(element, selector) {
+  return element.querySelector(selector)?.textContent.trim() || '';
+}
+function parseFormats(page) {
+  const fragmentRoot = fragment(page.content?.rendered);
+  return Object.entries(episodeFormats).flatMap(([key, format]) =>
+    Array.from(fragmentRoot.querySelectorAll('#episodes-' + key + ' a[href]')).flatMap(link => {
+      const cover = link.querySelector('img');
+      const href = httpsUrl(link.getAttribute('href'));
+      if (!cover || !href) return [];
+      const url = new URL(href);
+      const reel = /^(?:www\.)?instagram\.com$/.test(url.hostname) && url.pathname.match(/^\/(?:p|reels?)\/([\w-]+)\/?$/);
+      const youtube = /^(?:www\.)?youtube\.com$/.test(url.hostname) && url.searchParams.get('v');
+      if (!reel && !youtube) return [];
+      return [{ id: reel ? reel[1] : youtube, type: reel ? 'ig' : 'yt', format, title: cover.alt, cover: httpsUrl(cover.getAttribute('src')) }];
+    })
+  );
+}
+function parseAgenda(page) {
+  const root = fragment(page.content?.rendered);
+  if (!root.querySelector('.jb-agenda, .ja-card')) return null;
+  return Array.from(root.querySelectorAll('article.ja-card')).map(card => {
+    const link = card.querySelector('a.ja-link');
+    return { title: text(card,'h3'), city: card.dataset.city, date: card.querySelector('time')?.dateTime || card.dataset.date, dateLabel: text(card,'time'), place: text(card,'.ja-place'), url: httpsUrl(link?.getAttribute('href')) || 'https://jewbuzz.com/agenda/', action: link?.textContent.trim() || 'Voir l’événement' };
+  }).filter(item => item.title && datePattern.test(item.date));
+}
+async function request(path) {
+  const response = await fetch(path, { signal: AbortSignal.timeout(12000) });
+  if (!response.ok) throw new Error('Source indisponible');
+  return response.json();
+}
+export async function refresh(seed) {
+  const data = { ...seed };
+  const jobs = [
+    ['videos', 'jewbuzz-play/v1/catalog', payload => {
+      if (!Array.isArray(payload.videos)) return null;
+      const archive = new Map(seed.videos.map(item => [item.id, item]));
+      for (const v of payload.videos) {
+        if (!/^[\w-]{11}$/.test(v.id) || !v.title) continue;
+        const old = archive.get(v.id);
+        archive.set(v.id, { id:v.id, title:v.title, category:v.category, date:v.publishedAt?.slice(0,10) || old?.date || '', duration:Number(v.duration) || old?.duration || 0, cover:httpsUrl(v.siteThumbnail) || old?.cover || '' });
+      }
+      return [...archive.values()];
+    }],
+    ['formats','wp/v2/pages/793?_fields=content',parseFormats],
+    ['events','wp/v2/pages/3037?_fields=content',parseAgenda],
+    ['articles','wp/v2/posts?per_page=12&_fields=title,date,link', items => items.map(v => ({ title:fragment(v.title.rendered).textContent, url:httpsUrl(v.link), date:v.date.slice(0,10) })).filter(x => x.url)]
+  ];
+  await Promise.all(jobs.map(async ([key,path,parse]) => {
+    try {
+      const rows = parse(await request(official + path));
+      if (Array.isArray(rows) && (rows.length || key === 'events')) data[key] = rows;
+    } catch { /* The bundled official catalogue stays available. */ }
+  }));
+  return data;
+}
+export function catalogue(data) {
+  const byKey = new Map();
+  const youtubeKey = id => 'yt-' + id;
+  for (const v of data.videos) {
+    const format = data.overrides[v.id] || v.category;
+    byKey.set(youtubeKey(v.id), { ...v, key:youtubeKey(v.id), yt:v.id, format:formatNames[format] || format || 'Vidéo', aliases:[] });
+  }
+  for (const post of data.formats) {
+    const yt = post.type === 'yt' ? post.id : data.pairs[post.id];
+    const key = yt ? youtubeKey(yt) : 'ig-' + post.id;
+    const existing = byKey.get(key);
+    byKey.set(key, { ...existing, key, yt, ig:post.type === 'ig' ? post.id : existing?.ig, title:post.title || existing?.title, format:post.format, cover:post.cover || existing?.cover, aliases:[...(existing?.aliases || []), existing?.title].filter(Boolean) });
+  }
+  for (const reel of data.reels) {
+    const yt = data.pairs[reel.id];
+    const key = yt ? youtubeKey(yt) : 'ig-' + reel.id;
+    const item = byKey.get(key);
+    const format = data.reelFormats[reel.id];
+    byKey.set(key, { ...item, key, yt, ig:reel.id, title:item?.title || reel.title, aliases:[...(item?.aliases || []),reel.title], cover:reel.id === 'DfcwPtJRm3N' ? './assets/popular-DfcwPtJRm3N.jpg' : (reel.image?.startsWith('/assets/') ? reel.image : item?.cover || reel.image), date:item?.date || reel.date, format:item?.format || formatNames[format] || format, views:reel.views });
+  }
+  const localPosters = ['Z0dEoMRFxpA','hYitWhOR3ts','OuGI1eT8Fho','MF8TmhjQ1Nc','3H74Ao0ShOg'];
+  for (const id of localPosters) {
+    const item = byKey.get(youtubeKey(id));
+    if (item) { item.cover = './assets/cover-' + id + '.webp'; item.photoTitle = id === 'OuGI1eT8Fho'; }
+  }
+  return [...byKey.values()].sort((a,b) => (b.date || '').localeCompare(a.date || ''));
+}
