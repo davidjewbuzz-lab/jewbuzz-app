@@ -261,3 +261,49 @@
 @media (hover:hover) {
   .wide-card:hover strong,.ranked-card:hover+.rank-description strong { text-decoration: underline; text-underline-offset: 3px; }
 }
+
+.zap-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 12px; }
+.zap-heading h1 { font-size: clamp(29px,4.2vw,52px); font-weight: 810; line-height: 1.04; letter-spacing: -.055em; }
+.zap-heading a { display: inline-flex; align-items: center; gap: 2px; min-height: 40px; font-size: 14px; font-weight: 690; text-decoration: none; }
+.zap-heading svg { width: 14px; height: 14px; }
+#main:has(.zap-deck) { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+.zap-deck { position: relative; overflow: hidden; border-radius: 17px; color: white; background: #101523; }
+.zap-feed {
+  position: relative; height: max(245px,calc(100vh - 200px));
+  height: max(245px,calc(100dvh - 200px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+  overflow-y: auto; overscroll-behavior-y: contain; scroll-snap-type: y mandatory; scrollbar-width: none; touch-action: pan-x pinch-zoom;
+}
+.zap-feed::-webkit-scrollbar { display: none; }
+.zap-feed:focus-visible { outline-offset: -3px; }
+.zap-slide { height: 100%; display: grid; grid-template-rows: minmax(0,1fr) auto; scroll-snap-align: start; scroll-snap-stop: always; }
+.zap-screen { position: relative; min-height: 0; min-width: 0; isolation: isolate; overflow: hidden; background: #111420; }
+.zap-screen video,.zap-screen img { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: contain; }
+.zap-screen .zap-backdrop { object-fit: cover; filter: blur(28px) brightness(.42); transform: scale(1.13); }
+.zap-switches { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
+.zap-tool,.zap-step { display: inline-grid; place-items: center; width: 42px; height: 42px; padding: 0; border-radius: 50%; color: #fff; }
+.zap-tool { background: #111728bd; border: 1px solid #ffffff36; }
+.zap-tool svg,.zap-step svg { width: 19px; height: 19px; }
+.zap-tool:focus-visible,.zap-step:focus-visible,.zap-full:focus-visible { outline-color: #ffcb82; }
+.zap-progress { position: absolute; inset: auto 0 0; height: 3px; background: #ffffff24; }
+.zap-progress i { display: block; height: 100%; background: #ffbf78; transform-origin: left; transform: scaleX(0); }
+.zap-error { position: absolute; left: 10%; right: 10%; top: 43%; z-index: 1; background: #131829e8; padding: 12px; border-radius: 8px; text-align: center; font-size: 14px; }
+.zap-caption { min-width: 0; padding: 12px 96px 14px 15px; }
+.zap-caption p { font-size: 12px; font-weight: 700; color: #ffc687; }
+.zap-caption h2 { font-size: clamp(21px,5.5vw,29px); line-height: 1.06; margin: 3px 0 9px; text-wrap: initial; }
+.zap-full { display: inline-flex; gap: 6px; align-items: center; min-height: 36px; border-radius: 30px; background: #fff; color: #121725; text-decoration: none; font-size: 13px; font-weight: 750; padding: 7px 13px; }
+.zap-full svg { width: 13px; height: 13px; }
+.zap-nav { position: absolute; bottom: 13px; right: 9px; width: 82px; display: grid; grid-template-columns: repeat(2,1fr); align-content: end; }
+.zap-count { grid-row: 1; grid-column: span 2; justify-self: center; margin-bottom: 4px; font-size: 11px; color: #c4c8d1; font-variant-numeric: tabular-nums; }
+.zap-step { width: 38px; height: 38px; justify-self: center; background: #242a3a; }
+.zap-step:disabled { opacity: .35; cursor: default; }
+@media (min-width:660px) {
+  .zap-feed { height: clamp(355px,calc(100dvh - 215px),780px); }
+  .zap-slide { grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); grid-template-rows: minmax(0,1fr); }
+  .zap-caption { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 25px clamp(23px,4vw,82px) 65px; }
+  .zap-caption p { font-size: 15px; }
+  .zap-caption h2 { font-size: clamp(34px,4.6vw,76px); line-height: 1; margin: 11px 0 24px; }
+  .zap-full { min-height: 44px; padding-inline: 18px; font-size: 15px; }
+  .zap-nav { right: 16px; bottom: 18px; width: 145px; grid-template-columns: 42px 1fr 42px; align-items: center; }
+  .zap-count { grid-column: 2; margin: 0; font-size: 13px; }
+  .zap-step { width: 42px; height: 42px; }
+}

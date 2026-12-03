@@ -1,6 +1,7 @@
-import { catalogue, httpsUrl, normalized, refresh, fetchArticle } from './data.js?v=layout-2';
-import { detachPlayer, resumeAt, trackPlayer, unfinished } from './playback.js?v=layout-2';
-import { spotlight, dossiers, relatedArticles, deskTitles, collections, originals, ranking } from './features.js?v=layout-2';
+import { mountZapping } from './zapping.js?v=zapping-1';
+import { catalogue, httpsUrl, normalized, refresh, fetchArticle } from './data.js?v=zapping-1';
+import { detachPlayer, resumeAt, trackPlayer, unfinished } from './playback.js?v=zapping-1';
+import { spotlight, dossiers, relatedArticles, deskTitles, collections, originals, ranking } from './features.js?v=zapping-1';
 
 const main = document.querySelector('#main');
 const dialog = document.querySelector('#player');
@@ -8,6 +9,9 @@ const tabs = { accueil:'Accueil', videos:'Vidéos', explorer:'Explorer', agenda:
 const formats = ['Interviews','Story Time','Reportages','Micro-trottoir','Chrono','Business','Resto','Humour','Pranks'];
 const seriesById=new Map(originals.map(episode=>[episode.id,episode]));
 const icons = {
+  pause:'<path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/>',
+  muted:'<path d="M3 9h4l5-4v14l-5-4H3zM16 9l5 6m0-6-5 6"/>', sound:'<path d="M3 9h4l5-4v14l-5-4H3zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
+  up:'<path d="m6 15 6-7 6 7"/>', down:'<path d="m6 9 6 7 6-7"/>',
   news:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h4v4H7zm7 0h3m-3 4h3M7 16h10"/>', accueil:'<path d="m3 10 9-7 9 7v10H15v-6H9v6H3z"/>', videos:'<rect x="3" y="4" width="18" height="16" rx="4"/><path d="m10 8 6 4-6 4z"/>',
   explorer:'<circle cx="12" cy="12" r="9"/><path d="m16.5 7.5-2.7 6.3-6.3 2.7 2.7-6.3z"/>', agenda:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/>',
   plus:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>', search:'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
@@ -40,7 +44,7 @@ const scrollPositions = new Map();
 const watchedInSession = new Set();
 let continuousPlay=false;
 try { continuousPlay=localStorage.getItem('jewbuzz.video.continuous')==='true'; } catch {}
-let deferredInstall, toastTimer;
+let deferredInstall, toastTimer, unmountZapping;
 const displayLimit = 36;
 let shown = displayLimit;
 
@@ -100,6 +104,7 @@ const displayTitle = article => deskTitles[article.id] || article.title;
 const articlePath = a => route('article',a.id);
 function editionSignature() {
   const [page,id]=path();
+  if (page==='explorer' && !id) return 'zapping';
   if (page==='accueil') return JSON.stringify([latest().slice(0,8).map(v=>[v.key,v.title,v.cover]),featureIndex,videos.length]);
   if (page==='dossier' || page==='collection') return JSON.stringify([id,videos.length,data.articles.length]);
   if (page==='article') return JSON.stringify(articleById(id) || null);
@@ -258,7 +263,7 @@ function formatGrid() {
   return '<h2 class="subhead">Les formats</h2><div class="format-grid">'+formats.map((f,i)=>link(route('videos',f),icon(formatIcons[i])+'<span>'+esc(f)+'</span>','format-button')).join('')+'</div>';
 }
 function explore() {
-  return intro('Explorer')+'<div class="search-box">'+icon('search')+'<input id="query" type="search" aria-label="Rechercher dans jewbuzz" placeholder="Une personnalité, un sujet…" autocomplete="off" value="'+esc(currentQuery)+'"><button aria-label="Effacer la recherche" data-clear '+(!currentQuery?'hidden':'')+'>'+icon('close')+'</button></div><div id="search-results"></div><div id="discover" '+(currentQuery?'hidden':'')+'>'+sectionCollections()+formatGrid()+originalsShelf()+pictureShelf('Les mèmes jewbuzz',socials(data.memes).map(p=>({...p,share:true})))+topShelf()+pictureShelf('Ils se sont mariés grâce à jewbuzz Love',data.love)+pictureShelf('jewbuzz Real Estate',socials(data.estate))+'</div>';
+  return intro(path()[1]==='recherche'?'Recherche':'Parcourir')+'<div class="search-box">'+icon('search')+'<input id="query" type="search" aria-label="Rechercher dans jewbuzz" placeholder="Une personnalité, un sujet…" autocomplete="off" value="'+esc(currentQuery)+'"><button aria-label="Effacer la recherche" data-clear '+(!currentQuery?'hidden':'')+'>'+icon('close')+'</button></div><div id="search-results"></div><div id="discover" '+(currentQuery?'hidden':'')+'>'+sectionCollections()+formatGrid()+originalsShelf()+pictureShelf('Les mèmes jewbuzz',socials(data.memes).map(p=>({...p,share:true})))+topShelf()+pictureShelf('Ils se sont mariés grâce à jewbuzz Love',data.love)+pictureShelf('jewbuzz Real Estate',socials(data.estate))+'</div>';
 }
 function row(title,meta,href,open=false) {
   const label='<span><strong>'+esc(title)+'</strong><small>'+esc(meta)+'</small></span>'+icon(open?'go':'next');
@@ -366,6 +371,7 @@ function navigation(tab) {
 }
 function render(options={}) {
   let [page,detail,extra]=path();
+  if (unmountZapping) { unmountZapping(); unmountZapping=null; }
   if (page==='playlist' || (page==='dossier' && detail!=='orlinski') || (page==='collection' && !collections.some(c=>c.id===detail))) {
     history.replaceState(null,'','#explorer');page='explorer';detail='';
   }
@@ -383,7 +389,7 @@ function render(options={}) {
   if (!keepScroll) shown=displayLimit;
   if (page==='collection') {
     const c=collections.find(c=>c.id===detail);
-    main.innerHTML=c?link('#explorer',icon('back')+'Explorer','return-link')+intro(c.title)+'<p class="collection-intro">'+esc(c.text)+'</p>'+grid(collectionEntries(c)):explore();
+    main.innerHTML=c?link('#explorer/rubriques',icon('back')+'Parcourir','return-link')+intro(c.title)+'<p class="collection-intro">'+esc(c.text)+'</p>'+grid(collectionEntries(c)):explore();
   } else if (page==='dossier') {
     const d=dossiers.find(item=>item.id===detail);main.innerHTML=d?dossierPage(d):explore();
   } else if (page==='article') main.innerHTML=readPage(detail || '');
@@ -391,7 +397,10 @@ function render(options={}) {
   else if (page==='videos') main.innerHTML=videoPage(detail);
   else if (page==='agenda') main.innerHTML=agenda(detail,extra);
   else if (page==='plus') main.innerHTML=plus(detail);
-  else if (page==='explorer') {
+  else if (page==='explorer' && !detail) {
+    main.innerHTML='<section id="zapping"></section>';
+    unmountZapping=mountZapping(main.firstElementChild,byKey,icon);
+  } else if (page==='explorer') {
     currentQuery=detail==='recherche'?extra || '':'';
     main.innerHTML=explore(); updateSearch();
     if (detail==='recherche' && (!keepScroll || queryFocus)) {
@@ -514,7 +523,7 @@ window.addEventListener('hashchange',e=>{
 });
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;});
 async function start() {
-  const res=await fetch('./catalog.json?v=layout-2');
+  const res=await fetch('./catalog.json?v=zapping-1');
   if (!res.ok) throw new Error('Catalogue indisponible');
   const seed=await res.json();
   setData(seed);render();
