@@ -1,16 +1,12 @@
-import { catalogue, httpsUrl, normalized, refresh, fetchArticle } from './data.js?v=affiche-1';
-import { detachPlayer, resumeAt, trackPlayer, unfinished } from './playback.js?v=affiche-1';
-import { spotlight, dossiers, relatedArticles, deskTitles } from './features.js?v=affiche-1';
+import { catalogue, httpsUrl, normalized, refresh, fetchArticle } from './data.js?v=series-1';
+import { detachPlayer, resumeAt, trackPlayer, unfinished } from './playback.js?v=series-1';
+import { spotlight, dossiers, relatedArticles, deskTitles, collections, originals, ranking } from './features.js?v=series-1';
 
 const main = document.querySelector('#main');
 const dialog = document.querySelector('#player');
 const tabs = { accueil:'Accueil', videos:'Vidéos', explorer:'Explorer', agenda:'Agenda', news:'News' };
 const formats = ['Interviews','Story Time','Reportages','Micro-trottoir','Chrono','Business','Resto','Humour','Pranks'];
-const collections = [
-  { id:'interviews', title:'Les interviews incontournables', tone:'ink', coverKey:'yt-uNe2JYnPclM', accepts:v => v.format === 'Interviews' },
-  { id:'histoires', title:'Les histoires incroyables', tone:'plum', coverKey:'yt-NLrlGIP_mlc', accepts:v => v.format === 'Story Time' },
-  { id:'minute', title:'À voir en 1 minute', tone:'forest', coverKey:'ig-DertBG0x5YW', accepts:v => v.format === 'Chrono' || (v.duration > 0 && v.duration <= 60) }
-];
+const seriesById=new Map(originals.map(episode=>[episode.id,episode]));
 const icons = {
   news:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h4v4H7zm7 0h3m-3 4h3M7 16h10"/>', accueil:'<path d="m3 10 9-7 9 7v10H15v-6H9v6H3z"/>', videos:'<rect x="3" y="4" width="18" height="16" rx="4"/><path d="m10 8 6 4-6 4z"/>',
   explorer:'<circle cx="12" cy="12" r="9"/><path d="m16.5 7.5-2.7 6.3-6.3 2.7 2.7-6.3z"/>', agenda:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/>',
@@ -24,6 +20,7 @@ const icons = {
 };
 const formatIcons = ['mic','story','camera','people','clock','business','videos','people','camera'];
 const icon = name => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[name] || icons.go)+'</svg>';
+const railControls='<div class="rail-steps"><button data-slide="-1" aria-label="Défiler vers la gauche">'+icon('back')+'</button><button data-slide="1" aria-label="Défiler vers la droite">'+icon('next')+'</button></div>';
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const external = (url, label, cls='') => '<a class="'+cls+'" href="'+esc(httpsUrl(url))+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
 const route = (...parts) => '#' + parts.map(encodeURIComponent).join('/');
@@ -64,7 +61,8 @@ function setData(next) {
 function img(src,alt='',more='',eager=false) {
   return '<img src="'+esc(src)+'" alt="'+esc(alt)+'" loading="'+(eager?'eager':'lazy')+'" decoding="async" '+more+'>';
 }
-function poster(v, views=false, eager=false) {
+function poster(v, eager=false) {
+  if (seriesById.has(v.yt)) return widePoster(v,eager);
   const source = v.cover || (v.yt ? 'https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg' : '');
   const rawPhoto = !v.cover || (source.includes('i.ytimg.com/') && v.key!=='yt-Z0dEoMRFxpA');
   const wide = data.widePosters?.includes(source);
@@ -73,17 +71,15 @@ function poster(v, views=false, eager=false) {
     '<span class="cover-fallback">'+esc(v.title)+'</span>'+
     (wide?'<span class="poster-ambient" aria-hidden="true">'+img(local)+'</span>':'')+
     (source ? img(local,'','class="episode-art" data-origin="'+esc(source)+'" '+(v.yt?'data-yt="'+esc(v.yt)+'"':''),eager):'')+
-    (rawPhoto?'<span class="poster-title">'+esc(v.title)+'</span>':'')+
-    (views && v.views?'<span class="view-count">'+icon('eye')+number.format(v.views)+' vues</span>':v.duration?'<span class="poster-duration">'+timecode(v.duration)+'</span>':'')+'</a>';
+    (rawPhoto?'<span class="poster-title">'+esc(v.title)+'</span>':'')+'</a>';
 }
 function shelf(title,items,target,options={}) {
   if (!items.length) return '';
-  return '<section class="shelf '+(options.cls || '')+'"><div class="section-head"><h2>'+esc(title)+'</h2>'+link(target,'Tout voir '+icon('next'))+((items.length>6)?'<div class="rail-steps"><button data-slide="-1" aria-label="Défiler vers la gauche">'+icon('back')+'</button><button data-slide="1" aria-label="Défiler vers la droite">'+icon('next')+'</button></div>':'')+'</div>'+
+  return '<section class="shelf '+(options.cls || '')+'"><div class="section-head"><h2>'+esc(title)+'</h2>'+link(target,'Tout voir '+icon('next'))+(items.length>6?railControls:'')+'</div>'+
     (options.description?'<p class="section-description">'+esc(options.description)+'</p>':'')+
-    '<div class="rail">'+items.slice(0,options.limit || 10).map((v,i)=>poster(v,options.views,options.cls==='latest' && i<3)).join('')+'</div></section>';
+    '<div class="rail">'+items.slice(0,options.limit || 10).map((v,i)=>poster(v,options.cls==='latest' && i<3)).join('')+'</div></section>';
 }
 const latest = () => videos.filter(v=>v.date);
-const popular = () => videos.filter(v=>v.views).sort((a,b)=>b.views-a.views);
 const matchesQuery = (item,q) => {
   const hay = normalized([item.title,item.format,...(item.aliases || []),item.place,item.city].filter(Boolean).join(' '));
   return normalized(q).split(' ').every(word=>hay.includes(word));
@@ -105,7 +101,7 @@ const articlePath = a => route('article',a.id);
 function editionSignature() {
   const [page,id]=path();
   if (page==='accueil') return JSON.stringify([latest().slice(0,8).map(v=>[v.key,v.title,v.cover]),featureIndex,videos.length]);
-  if (page==='dossier' || page==='playlist' || page==='collection') return JSON.stringify([id,videos.length,data.articles.length]);
+  if (page==='dossier' || page==='collection') return JSON.stringify([id,videos.length,data.articles.length]);
   if (page==='article') return JSON.stringify(articleById(id) || null);
   return '';
 }
@@ -117,12 +113,11 @@ function sectionLabel(title, href, action) {
 let featureIndex=0;
 function featureCover() {
   const f=spotlight[featureIndex];
-  const duration=timecode(byKey.get(f.key)?.duration);
   return '<section class="stream-feature tone-'+f.tone+'" aria-label="À l’affiche">'+
     '<div class="feature-stage" style="--feature-image:url('+esc(f.image)+')"><div class="stage-ambient" aria-hidden="true"></div>'+
     '<img class="stage-image hero-photo" src="'+esc(f.image)+'" alt="" fetchpriority="high"><div class="stage-shade"></div>'+
     '<div class="stage-copy"><p class="stage-format">'+esc(f.format)+'</p><h1>'+esc(f.title)+'</h1><p class="stage-synopsis">'+esc(f.description)+'</p>'+
-    link(route('video',f.key),icon('play')+'Regarder'+(duration?'<span class="runtime">'+duration+'</span>':''),'watch')+
+    link(route('video',f.key),icon('play')+'Regarder','watch')+
     '</div></div><div class="feature-picker"><div class="pick-list" role="group" aria-label="Choisir la vidéo à l’affiche">'+spotlight.map((item,i)=>
       '<button class="feature-pick" data-pick="'+i+'" aria-pressed="'+(i===featureIndex)+'" aria-label="Mettre à l’affiche : '+esc(item.title)+'" title="'+esc(item.title)+'"></button>').join('')+'</div></div></section>';
 }
@@ -132,13 +127,47 @@ function resumeShelf() {
   return '<section class="shelf resume-shelf"><div class="section-head"><h2>Reprendre la lecture</h2></div><div class="rail">'+entries.map(({v,state})=>
     '<div class="resume-tile">'+poster(v)+'<span class="progress-track"><span style="width:'+Math.min(100,Math.round(state.at/state.length*100))+'%"></span></span><small>Reprendre à '+timecode(state.at)+'</small></div>').join('')+'</div></section>';
 }
-function dossierTiles() {
-  return '<div class="dossier-tiles">'+dossiers.filter(d=>d.entries.every(e=>e.video)).map(d=>link(route('playlist',d.id),
-    '<div class="dossier-art">'+img(d.coverKey?artwork(byKey.get(d.coverKey)?.cover):d.photo,d.alt,'',true)+'</div><div class="dossier-tile-copy"><span>'+esc(d.topic)+'</span><h3>'+esc(d.title)+'</h3></div>'+icon('next'),'dossier-tile tone-'+d.theme)).join('')+'</div>';
+function widePoster(v, eager=false) {
+  const film=seriesById.get(v.yt);
+  const title=film.series+' · '+film.title;
+  return '<a class="wide-card" href="'+route('video',v.key)+'" aria-label="'+esc(title)+'">'+
+    '<div class="wide-art">'+img('./assets/wide/'+v.yt+'.webp','','',eager)+'</div>'+
+    '<small>'+esc(film.series)+'</small><strong>'+esc(film.title)+'</strong></a>';
 }
-function featuredDossiers() {
-  return '<section class="shelf dossier-shelf"><div class="section-head"><h2>Playlists vidéo</h2></div>'+dossierTiles()+'</section>';
+
+function rankedCards(full=false) {
+  const items=ranking.entries.filter(entry=>byKey.has(entry.key));
+  return '<ol class="'+(full?'ranking-grid':'rail ranking-rail')+'">'+items.map(({key,views},i)=>{
+    const video=byKey.get(key);
+    const rank=i+1;
+    const photo=artwork(video.cover);
+    const wide=data.widePosters?.includes(video.cover);
+    return '<li><a class="ranked-card" href="'+route('video',key)+'" aria-label="'+esc(rank+'. '+video.title)+'">'+
+      '<span class="rank-digit" aria-hidden="true">'+rank+'</span><span class="rank-art'+(wide?' rank-wide-art':'')+'">'+
+      (wide?img(photo,'','class="rank-ambient"'):'')+img(photo,'')+'</span></a>'+
+      (full?'<div class="rank-description"><strong>'+esc(video.title)+'</strong><small>'+number.format(views)+' vues sur Instagram</small></div>':'')+'</li>';
+  }).join('')+'</ol>';
 }
+function topShelf() {
+  return '<section class="shelf top-shelf"><div class="section-head"><h2>Top 10 du moment</h2>'+
+    link(route('videos','populaires'),'Tout voir '+icon('next'))+railControls+'</div>'+rankedCards()+'</section>';
+}
+function originalsShelf() {
+  const items=originals.map(f=>byKey.get('yt-'+f.id)).filter(Boolean);
+  return shelf('Les formats YouTube',items,route('videos','youtube'),{cls:'originals-shelf',limit:10});
+}
+function collectionEntries(c) {
+  return c.keys.map(key=>byKey.get(key)).filter(Boolean);
+}
+function sectionCollections() {
+  return '<section class="shelf collections"><div class="section-head"><h2>Les collections</h2></div><div class="collection-list">'+collections.map(c=>{
+    const items=collectionEntries(c);
+    if (!items.length) return '';
+    return '<a class="collection-card" data-tone="'+c.tone+'" href="'+route('collection',c.id)+'">'+
+      img(artwork(items[0].cover))+'<div><small>'+items.length+' vidéos</small><span>'+esc(c.title)+'</span></div></a>';
+  }).join('')+'</div></section>';
+}
+
 function home() {
   const rows=[
     ['Story Time','Story Time'],['Les interviews jewbuzz','Interviews'],['Micro-trottoir','Micro-trottoir'],
@@ -146,16 +175,17 @@ function home() {
   ];
   return '<div class="stream-home">'+featureCover()+resumeShelf()+
     shelf('Ça vient de sortir',latest().filter(v=>v.key!==spotlight[featureIndex].key),route('videos','nouveautes'),{cls:'latest',limit:12})+
-    shelf('Les plus vues',popular(),route('videos','populaires'),{views:true,limit:9})+
+    topShelf()+originalsShelf()+sectionCollections()+
     rows.map(([title,format])=>shelf(title,videos.filter(v=>v.format===format),route('videos',format),{limit:12})).join('')+'</div>';
 }
 function magazineGrid() {
-  return intro('News')+'<div class="journal-grid">'+data.articles.map(a=>link(articlePath(a),
+  return '<div class="news-heading"><h1>News</h1></div><div class="journal-grid">'+data.articles.map(a=>link(articlePath(a),
     (a.cover?img(a.cover,''):'')+'<div><span class="byline">'+esc(dateLabel(a.date))+' · '+readMinutes(a)+' min de lecture</span><h2>'+esc(displayTitle(a))+'</h2></div>','journal-card')).join('')+'</div>';
 }
 function playSuggestion(v, label, note) {
-  const cover=v.cover || (v.yt ? 'https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg':'');
-  return link(route('video',v.key),(cover?img(artwork(cover)):'')+'<span><small>'+esc(v.format)+(v.duration?' · '+timecode(v.duration):'')+'</small><strong>'+esc(label || v.title)+'</strong>'+(note?'<span class="entry-note">'+esc(note)+'</span>':'')+'</span>'+icon('play'),'entry-item');
+  const film=seriesById.get(v.yt);
+  const cover=film?'./assets/wide/'+v.yt+'.webp':v.cover || (v.yt ? 'https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg':'');
+  return link(route('video',v.key),(cover?img(artwork(cover)):'')+'<span><small>'+esc(film?.series || v.format)+'</small><strong>'+esc(label || film?.title || v.title)+'</strong>'+(note?'<span class="entry-note">'+esc(note)+'</span>':'')+'</span>'+icon('play'),film?'entry-item wide-entry':'entry-item');
 }
 function dossierPage(d) {
   let items=[];
@@ -168,8 +198,7 @@ function dossierPage(d) {
       if (a) items.push(link(articlePath(a),'<time class="entry-date" datetime="'+esc(a.date)+'"><b>'+esc(a.date.slice(8,10))+'</b>'+esc(new Date(a.date+'T12:00:00Z').toLocaleDateString('fr-FR',{month:'short'}))+'</time><span><small>Article · '+readMinutes(a)+' min de lecture</small><strong>'+esc(entry.label)+'</strong><span class="entry-note">'+esc(entry.note || '')+'</span></span>'+icon('next'),'entry-item'));
     }
   }
-  const isPlaylist=d.entries.every(e=>e.video);
-  return (isPlaylist?link('#explorer',icon('back')+'Explorer','return-link'):link('#news',icon('back')+'News','return-link'))+'<article class="dossier-page"><header class="dossier-banner tone-'+d.theme+'">'+img(d.coverKey?artwork(byKey.get(d.coverKey)?.cover):d.photo,d.alt)+'<div><span class="eyeline">'+esc(d.topic)+'</span><h1>'+esc(d.title)+'</h1><p>'+esc(d.deck)+'</p></div></header><h2 class="subhead">'+(d.entries.every(e=>e.video)?'Les épisodes':'Dans ce dossier')+'</h2><div class="entry-list">'+items.join('')+'</div></article>';
+  return link('#news',icon('back')+'News','return-link')+'<article class="dossier-page"><header class="dossier-banner tone-'+d.theme+'">'+img(d.coverKey?artwork(byKey.get(d.coverKey)?.cover):d.photo,d.alt)+'<div><span class="eyeline">'+esc(d.topic)+'</span><h1>'+esc(d.title)+'</h1><p>'+esc(d.deck)+'</p></div></header><h2 class="subhead">'+'Dans ce dossier'+'</h2><div class="entry-list">'+items.join('')+'</div></article>';
 }
 const articleRequests = new Map();
 function readPage(id) {
@@ -196,11 +225,12 @@ function readPage(id) {
     (related.length?'<h2>À regarder aussi</h2>'+related.map(v=>playSuggestion(v)).join(''):'')+'</div></article>';
 }
 function queueFor(v) {
-  const same=videos.filter(other=>other.format===v.format);
+  const film=seriesById.get(v.yt);
+  const same=videos.filter(other=>film?seriesById.get(other.yt)?.series===film.series:other.format===v.format);
   const position=same.findIndex(other=>other.key===v.key);
   const ordered=[...same.slice(position+1),...same.slice(0,position)];
-  const theme=dossiers.find(d=>d.entries.some(e=>e.video===v.key));
-  const others=(theme?.entries || []).map(e=>byKey.get(e.video)).filter(Boolean);
+  const theme=collections.find(c=>c.keys.includes(v.key));
+  const others=theme?collectionEntries(theme):[];
   const all=[...new Map([...ordered,...others,...videos].filter(x=>x.key!==v.key).map(x=>[x.key,x])).values()];
   if (!v.yt || !continuousPlay) return all.slice(0,4);
   const next=all.find(x=>x.yt && !watchedInSession.has(x.key));
@@ -210,26 +240,26 @@ function relatedPanel(v) {
   const toggle=v.yt?'<label class="continuous"><input type="checkbox" data-continuous '+(continuousPlay?'checked':'')+'><span>Lecture en continu</span></label>':'';
   return '<section class="related-panel stream-queue"><div class="queue-heading"><h3>À suivre</h3>'+toggle+'</div><div class="queue-list">'+queueFor(v).map(next=>playSuggestion(next)).join('')+'</div></section>';
 }
-function grid(list, views=false) {
+function grid(list) {
   if (!list.length) return empty('Aucun contenu dans cette sélection pour le moment.');
-  return '<div class="results-grid">'+list.slice(0,shown).map(v=>poster(v,views)).join('')+'</div>'+
+  return '<div class="results-grid'+(list.every(v=>seriesById.has(v.yt))?' wide-grid':'')+'">'+list.slice(0,shown).map(v=>poster(v)).join('')+'</div>'+
     (list.length>shown?'<button class="more" data-more>Afficher la suite · '+number.format(list.length-shown)+'</button>':'');
 }
 function videoPage(value='Tout') {
-  const isTop=value==='populaires', isRecent=value==='nouveautes';
-  const list=isTop?popular():isRecent?latest():value==='Tout'?videos:videos.filter(v=>v.format===value);
-  return intro(isTop?'Les plus vues':isRecent?'Ça vient de sortir':'Vidéos')+'<div class="filters" aria-label="Formats">'+
-    ['Tout',...formats].map(f=>'<a class="chip" '+(value===f?'aria-current="true"':'')+' href="'+route('videos',f)+'">'+esc(f)+'</a>').join('')+'</div>'+
-    '<p class="grid-count">'+number.format(list.length)+' vidéo'+(list.length===1?'':'s')+(isTop?' · Vues Instagram relevées sur les publications référencées':'')+'</p>'+grid(list,isTop);
-}
-function sectionCollections() {
-  return '<h2 class="subhead">Les collections</h2><div class="collection-list">'+collections.map(c=>'<a class="collection-card" data-tone="'+c.tone+'" href="'+route('collection',c.id)+'">'+img(artwork(byKey.get(c.coverKey)?.cover))+'<span>'+esc(c.title)+'</span></a>').join('')+'</div>';
+  if (value==='populaires') {
+    return intro('Top 10 du moment')+'<p class="grid-count">Vidéos du catalogue classées par vues Instagram. Publications des 90 jours précédant le '+dateLabel(ranking.date)+'.</p>'+rankedCards(true);
+  }
+  const isRecent=value==='nouveautes',isOriginal=value==='youtube';
+  const list=isOriginal?originals.map(f=>byKey.get('yt-'+f.id)).filter(Boolean):isRecent?latest():value==='Tout'?videos:videos.filter(v=>v.format===value);
+  return intro(isOriginal?'Les formats YouTube':isRecent?'Ça vient de sortir':'Vidéos')+'<div class="filters" aria-label="Formats">'+
+    ['Tout','youtube',...formats].map(f=>'<a class="chip" '+(value===f?'aria-current="true"':'')+' href="'+route('videos',f)+'">'+esc(f==='youtube'?'Formats YouTube':f)+'</a>').join('')+'</div>'+
+    '<p class="grid-count">'+number.format(list.length)+' vidéo'+(list.length===1?'':'s')+'</p>'+grid(list);
 }
 function formatGrid() {
   return '<h2 class="subhead">Les formats</h2><div class="format-grid">'+formats.map((f,i)=>link(route('videos',f),icon(formatIcons[i])+'<span>'+esc(f)+'</span>','format-button')).join('')+'</div>';
 }
 function explore() {
-  return intro('Explorer')+'<div class="search-box">'+icon('search')+'<input id="query" type="search" aria-label="Rechercher dans jewbuzz" placeholder="Une personnalité, un sujet…" autocomplete="off" value="'+esc(currentQuery)+'"><button aria-label="Effacer la recherche" data-clear '+(!currentQuery?'hidden':'')+'>'+icon('close')+'</button></div><div id="search-results"></div><div id="discover" '+(currentQuery?'hidden':'')+'>'+formatGrid()+featuredDossiers()+sectionCollections()+pictureShelf('Les mèmes jewbuzz',socials(data.memes).map(p=>({...p,share:true})))+shelf('Les plus vues',popular(),route('videos','populaires'),{views:true})+pictureShelf('Ils se sont mariés grâce à jewbuzz Love',data.love)+pictureShelf('jewbuzz Real Estate',socials(data.estate))+'</div>';
+  return intro('Explorer')+'<div class="search-box">'+icon('search')+'<input id="query" type="search" aria-label="Rechercher dans jewbuzz" placeholder="Une personnalité, un sujet…" autocomplete="off" value="'+esc(currentQuery)+'"><button aria-label="Effacer la recherche" data-clear '+(!currentQuery?'hidden':'')+'>'+icon('close')+'</button></div><div id="search-results"></div><div id="discover" '+(currentQuery?'hidden':'')+'>'+sectionCollections()+formatGrid()+originalsShelf()+pictureShelf('Les mèmes jewbuzz',socials(data.memes).map(p=>({...p,share:true})))+topShelf()+pictureShelf('Ils se sont mariés grâce à jewbuzz Love',data.love)+pictureShelf('jewbuzz Real Estate',socials(data.estate))+'</div>';
 }
 function row(title,meta,href,open=false) {
   const label='<span><strong>'+esc(title)+'</strong><small>'+esc(meta)+'</small></span>'+icon(open?'go':'next');
@@ -242,10 +272,11 @@ function updateSearch() {
   document.querySelector('[data-clear]').hidden=!q;
   if (!q) {out.innerHTML='';return;}
   const results=[
-    ...videos.filter(v=>matchesQuery(v,q)).map(v=>row(v.title,v.format,route('video',v.key))),
+    ...videos.filter(v=>matchesQuery({...v,aliases:[...(v.aliases||[]),seriesById.get(v.yt)?.series]},q)).map(v=>row(v.title,v.format,route('video',v.key))),
     ...data.events.filter(v=>matchesQuery(v,q)).map(v=>row(v.title,'Agenda · '+dateLabel(v.date),v.url,true)),
     ...data.articles.filter(v=>matchesQuery({...v,aliases:[displayTitle(v)]},q)).map(v=>row(displayTitle(v),'Article',articlePath(v))),
-    ...dossiers.filter(d=>matchesQuery({...d,aliases:[d.deck,d.topic]},q)).map(d=>d.entries.every(e=>e.video)?row(d.title,'Playlist vidéo',route('playlist',d.id)):row(d.title,'News',route('dossier',d.id))),
+    ...collections.filter(c=>matchesQuery({...c,aliases:[c.text]},q)).map(c=>row(c.title,'Collection',route('collection',c.id))),
+    ...dossiers.filter(d=>matchesQuery({...d,aliases:[d.deck,d.topic]},q)).map(d=>row(d.title,'News',route('dossier',d.id))),
     ...[...socials(data.memes).map(v=>({...v,format:'Mème'})),...socials(data.estate).map(v=>({...v,format:'Immobilier'}))].filter(v=>matchesQuery(v,q)).map(v=>row(v.title,v.format,v.url,true))
   ];
   out.innerHTML=results.length?'<p class="grid-count" role="status">'+results.length+' résultat'+(results.length>1?'s':'')+'</p><div class="list">'+results.slice(0,shown).join('')+'</div>'+(results.length>shown?'<button class="more" data-more>Afficher la suite</button>':''):empty('Aucun résultat pour « '+q+' ». Essaie un autre nom ou un autre sujet.');
@@ -291,7 +322,7 @@ function openVideo(v) {
   const src=v.yt?'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v.yt)+'?playsinline=1&autoplay=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+(at?'&start='+at:''):
     'https://www.instagram.com/reel/'+encodeURIComponent(v.ig)+'/embed/';
   const iframe='<iframe title="'+esc(title)+'" src="'+esc(src)+'" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-  dialog.innerHTML='<div class="dialog-head"><div><p>'+esc(v.format)+'</p><h2 id="video-title">'+esc(title)+'</h2></div><button class="icon-button" data-dismiss aria-label="Fermer la vidéo">'+icon('close')+'</button></div><div class="player-frame '+(v.yt?'':'instagram-frame')+'">'+iframe+'</div><div class="dialog-actions">'+external(mediaUrl(v),'Ouvrir sur '+(v.yt?'YouTube':'Instagram')+' '+icon('go'),'action secondary')+'<button class="action" data-share>'+icon('share')+'Partager</button></div>'+relatedPanel(v);
+  dialog.innerHTML='<div class="dialog-head"><div><p>'+esc(seriesById.get(v.yt)?.series || v.format)+'</p><h2 id="video-title">'+esc(title)+'</h2></div><button class="icon-button" data-dismiss aria-label="Fermer la vidéo">'+icon('close')+'</button></div><div class="player-frame '+(v.yt?'':'instagram-frame')+'">'+iframe+'</div><div class="dialog-actions">'+external(mediaUrl(v),'Ouvrir sur '+(v.yt?'YouTube':'Instagram')+' '+icon('go'),'action secondary')+'<button class="action" data-share>'+icon('share')+'Partager</button></div>'+relatedPanel(v);
   if (v.yt) trackPlayer(dialog.querySelector('iframe'),v.key,()=>{
     if (!continuousPlay || !dialog.open) return;
     const next=queueFor(v)[0];
@@ -335,13 +366,16 @@ function navigation(tab) {
   }
 }
 function render(options={}) {
-  const [page,detail,extra]=path();
+  let [page,detail,extra]=path();
+  if (page==='playlist' || (page==='dossier' && detail!=='orlinski') || (page==='collection' && !collections.some(c=>c.id===detail))) {
+    history.replaceState(null,'','#explorer');page='explorer';detail='';
+  }
   if (page==='video' && byKey.has(detail)) {
     if (!currentBase) {main.innerHTML=home();navigation('accueil');currentBase='accueil';}
     openVideo(byKey.get(detail));return;
   }
   closeVideo();
-  const base=tabs[page]?page:page==='dossier'&&detail==='orlinski'?'news':['collection','dossier','playlist'].includes(page)?'explorer':['journal','article'].includes(page)?'news':page==='plus'?'plus':'accueil';
+  const base=tabs[page]?page:page==='dossier'&&detail==='orlinski'?'news':['collection','dossier'].includes(page)?'explorer':['journal','article'].includes(page)?'news':page==='plus'?'plus':'accueil';
   const keepScroll=options.keepScroll || false;
   const oldY=window.scrollY;
   const queryFocus=document.activeElement?.id==='query';
@@ -350,8 +384,8 @@ function render(options={}) {
   if (!keepScroll) shown=displayLimit;
   if (page==='collection') {
     const c=collections.find(c=>c.id===detail);
-    main.innerHTML=c?link('#explorer',icon('back')+'Explorer','return-link')+intro(c.title)+grid(videos.filter(c.accepts)):explore();
-  } else if (page==='dossier' || page==='playlist') {
+    main.innerHTML=c?link('#explorer',icon('back')+'Explorer','return-link')+intro(c.title)+'<p class="collection-intro">'+esc(c.text)+'</p>'+grid(collectionEntries(c)):explore();
+  } else if (page==='dossier') {
     const d=dossiers.find(item=>item.id===detail);main.innerHTML=d?dossierPage(d):explore();
   } else if (page==='article') main.innerHTML=readPage(detail || '');
   else if (page==='news' || page==='journal') main.innerHTML=magazineGrid();
@@ -481,7 +515,7 @@ window.addEventListener('hashchange',e=>{
 });
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;});
 async function start() {
-  const res=await fetch('./catalog.json?v=affiche-1');
+  const res=await fetch('./catalog.json?v=series-1');
   if (!res.ok) throw new Error('Catalogue indisponible');
   const seed=await res.json();
   setData(seed);render();

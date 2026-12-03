@@ -13,29 +13,6 @@ export const dossiers = [
       { article:3024, label:'Après le bleu, le chrome', note:'La naissance de la deuxième hanoukia signée Richard Orlinski et jewbuzz.' },
       { video:'yt-pO3BHviQU4M', label:'Richard Orlinski au micro de jewbuzz', note:'Dans « 5 sur Moi », le sculpteur raconte son parcours dans l’art-business.' }
     ]
-  },
-  {
-    id:'musique', title:'De la Star Academy à l’Eurovision', topic:'Musique', theme:'plum',
-    coverKey:'yt-sLjS-RqCjuM', alt:'Eva Arbib dans Story Time',
-    deck:'Eva Arbib raconte la Star Academy 2, Noam Bettan parle de l’Eurovision et les artistes passent au micro de jewbuzz.',
-    entries:[
-      {video:'yt-sLjS-RqCjuM',label:'Eva Arbib, de l’autre côté de la Star Academy'},
-      {video:'yt-1LyBKkBvU-w',label:'Noam Bettan représente Israël à l’Eurovision'},
-      {video:'yt-8bz7T6Aqkc4',label:'Amir au micro de jewbuzz'},
-      {video:'yt-kaSGQY02g14',label:'Kendji Girac, l’interview'}
-    ]
-  },
-  {
-    id:'a-table', title:'À table avec jewbuzz', topic:'Cuisine', theme:'olive',
-    coverKey:'yt-hYitWhOR3ts', alt:'L’affiche de Resto jewbuzz chez Yska',
-    deck:'Du four à pizza de Yska aux recettes de Sima Layani, cinq rencontres autour de la cuisine cachère.',
-    entries:[
-      {video:'yt-hYitWhOR3ts',label:'Le four à pizza de Yska'},
-      {video:'yt-LqGb-KJgHLc',label:'Sima Layani et ses recettes vues des millions de fois'},
-      {video:'yt-krsJkFtlVT8',label:'Jonas Bismuth bouscule la cuisine cachère'},
-      {video:'ig-DadZ3sFti4K',label:'À la table du Bazar'},
-      {video:'ig-DXKHcGXjF9-',label:'Un repas chez Guefen'}
-    ]
   }
 ];
 export const relatedArticles = {
@@ -48,4 +25,86 @@ export const deskTitles = {
   3024:'Hanoukia Orlinski : après le bleu, le chrome',
   3203:'Un internaute confronté à ses propos antisémites',
   2719:'Rom Braslavski raconte ses 738 jours de captivité'
+};
+
+export const collections = [
+  {
+    id:'sport', title:'Le sport dans la peau', tone:'cobalt',
+    text:'Du ring au PSG, en passant par les échecs et les sommets de l’Himalaya.',
+    keys:['yt-MT6a0-R2txo','yt-tcbpTqhXUEU','yt-_85kbxUIBGs','yt-3H74Ao0ShOg','yt-jkoaFnXze64']
+  },
+  {
+    id:'tel-aviv', title:'Un été à Tel Aviv', tone:'lagoon',
+    text:'Des rencontres sur la Tayelet jusqu’aux sorties du Namal.',
+    keys:['ig-DdRrHD8tFk7','ig-Dc8XEKcxmR8','ig-C0FHNgSrAco','ig-CxqV1NPsazu','ig-DO3ryh5DAh9']
+  },
+  {
+    id:'coulisses', title:'Dans les coulisses du spectacle', tone:'plum',
+    text:'Omer Adam en concert, Eva Arbib à la Star Academy et les humoristes du Comedy Club.',
+    keys:['yt-TseNqmMnZTM','yt-sLjS-RqCjuM','yt-igo8eWbG1OU','yt-LcVOluPhq3o','yt-ersRHuNg-3I']
+  },
+  {
+    id:'artisans', title:'Les artisans du goût', tone:'terracotta',
+    text:'Chocolat, fromage, pizza. Des artisans et des chefs racontent leur métier.',
+    keys:['ig-C5v2GUaMBUN','ig-C7jC_GvM4_3','yt-krsJkFtlVT8','yt-hYitWhOR3ts','ig-DG0_PGFMlgk']
+  }
+];
+
+export const originals = [
+  {id:'JejT9qtyrNM', series:'Le Babaou', title:'Les Habad avec Gad Elmaleh'},
+  {id:'xPeVO0q-H90', series:'Rendez-vous en Torah inconnue', title:'Benjamin Castaldi'},
+  {id:'RmbGZZPiLHw', series:'Le Babaou', title:'Les pros de la pompe à chaleur avec David Azria'},
+  {id:'q0oIVOsYWCM', series:'Rendez-vous en Torah inconnue', title:'Matthieu Delormeau'},
+  {id:'nMiTaM-zp5w', series:'Le Babaou', title:'Les profs de Pilates avec Nina Azoulai'},
+  {id:'xjUJE7mDYYQ', series:'Rendez-vous en Torah inconnue', title:'Jordan De Luxe'},
+  {id:'pO3BHviQU4M', series:'5 sur Moi', title:'Richard Orlinski'},
+  {id:'PsWxvYkuLqc', series:'Le Podcast jewbuzz', title:'Dan Cohen et ElevenParis'},
+  {id:'pOJmHHDSWIg', series:'5 sur Moi', title:'Victor Wintz et le Maguen David Adom'},
+  {id:'Tg0rtVY9I5I', series:'5 sur Moi', title:'Dan Bettach et Idéal Audition'}
+];
+
+export const ranking = {
+  date: "2026-12-03",
+  entries: [
+  {
+    "key": "yt-NLrlGIP_mlc",
+    "views": 578809
+  },
+  {
+    "key": "yt-uNe2JYnPclM",
+    "views": 349125
+  },
+  {
+    "key": "yt-OuGI1eT8Fho",
+    "views": 347708
+  },
+  {
+    "key": "ig-Dc8XEKcxmR8",
+    "views": 298624
+  },
+  {
+    "key": "yt-sLjS-RqCjuM",
+    "views": 210682
+  },
+  {
+    "key": "ig-DdRrHD8tFk7",
+    "views": 183952
+  },
+  {
+    "key": "yt-AnZtZ3B1j3w",
+    "views": 149788
+  },
+  {
+    "key": "yt-vv1mpwwHql0",
+    "views": 117537
+  },
+  {
+    "key": "ig-DertBG0x5YW",
+    "views": 116274
+  },
+  {
+    "key": "yt-SAZdKgElwOU",
+    "views": 114201
+  }
+]
 };
