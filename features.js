@@ -1,7 +1,7 @@
 export const spotlight = [
-  {key:'yt-uNe2JYnPclM', title:'Lior Raz', format:'Interview jewbuzz', image:'./assets/lior-portrait.webp', thumb:'./assets/lior-portrait.webp', description:'Le cocréateur de Fauda au micro de jewbuzz, de l’arabe de son enfance au 7 octobre.', tone:'denim'},
-  {key:'yt-3H74Ao0ShOg', title:'Un Sefer Torah sur l’Everest', short:'Charly Taieb', format:'Story Time', image:'./assets/stage-3H74Ao0ShOg.webp', thumb:'./assets/stage-3H74Ao0ShOg.webp', description:'Charly Taieb raconte comment il a gravi l’Everest avec un Sefer Torah.', tone:'slate'},
-  {key:'yt-hYitWhOR3ts', title:'Chez Yska', format:'Resto jewbuzz', image:'./assets/stage-hYitWhOR3ts.webp', thumb:'./assets/stage-hYitWhOR3ts.webp', description:'En cuisine chez Yska, à la découverte d’un four à pizza unique en France.', tone:'ember'}
+  {key:'yt-uNe2JYnPclM', title:'Lior Raz', format:'Interview jewbuzz', image:'./assets/lior-portrait.webp', description:'Le cocréateur de Fauda au micro de jewbuzz.', tone:'denim'},
+  {key:'yt-3H74Ao0ShOg', title:'Un Sefer Torah sur l’Everest', format:'Story Time', image:'./assets/stage-3H74Ao0ShOg.webp', description:'Charly Taieb raconte son ascension.', tone:'slate'},
+  {key:'yt-hYitWhOR3ts', title:'Chez Yska', format:'Resto jewbuzz', image:'./assets/stage-hYitWhOR3ts.webp', description:'En cuisine à Charenton, autour d’un four à pizza unique en France.', tone:'ember'}
 ];
 export const dossiers = [
   {
@@ -16,7 +16,7 @@ export const dossiers = [
   },
   {
     id:'musique', title:'De la Star Academy à l’Eurovision', topic:'Musique', theme:'plum',
-    photo:'./assets/popular-DewyE_UNYWa.jpg', alt:'Eva Arbib avec le trophée de la Star Academy',
+    coverKey:'yt-sLjS-RqCjuM', alt:'Eva Arbib dans Story Time',
     deck:'Eva Arbib raconte la Star Academy 2, Noam Bettan parle de l’Eurovision et les artistes passent au micro de jewbuzz.',
     entries:[
       {video:'yt-sLjS-RqCjuM',label:'Eva Arbib, de l’autre côté de la Star Academy'},
@@ -27,7 +27,7 @@ export const dossiers = [
   },
   {
     id:'a-table', title:'À table avec jewbuzz', topic:'Cuisine', theme:'olive',
-    photo:'./assets/cover-hYitWhOR3ts.webp', alt:'La pizza de chez Yska dans Resto jewbuzz',
+    coverKey:'yt-hYitWhOR3ts', alt:'L’affiche de Resto jewbuzz chez Yska',
     deck:'Du four à pizza de Yska aux recettes de Sima Layani, cinq rencontres autour de la cuisine cachère.',
     entries:[
       {video:'yt-hYitWhOR3ts',label:'Le four à pizza de Yska'},

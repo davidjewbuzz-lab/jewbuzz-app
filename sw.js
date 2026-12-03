@@ -1,5 +1,5 @@
-const CACHE = 'jewbuzz-app-stream-1';
-const shell = ['/', '/index.html', '/editorial.css?v=stream-1', '/app.js?v=stream-1', '/data.js?v=stream-1','/features.js?v=stream-1','/magazine.css?v=stream-1', '/playback.js?v=stream-1', '/stream.css?v=stream-1', '/catalog.json?v=stream-1', '/manifest.webmanifest', '/assets/wordmark.svg', '/assets/lior-portrait.webp', '/assets/stage-3H74Ao0ShOg.webp','/assets/stage-hYitWhOR3ts.webp','/assets/type/dm-sans.woff2'];
+const CACHE = 'jewbuzz-app-affiche-1';
+const shell = ['/', '/index.html', '/editorial.css?v=affiche-1', '/app.js?v=affiche-1', '/data.js?v=affiche-1','/features.js?v=affiche-1','/magazine.css?v=affiche-1', '/playback.js?v=affiche-1', '/stream.css?v=affiche-1', '/catalog.json?v=affiche-1', '/manifest.webmanifest', '/assets/wordmark.svg', '/assets/lior-portrait.webp', '/assets/stage-3H74Ao0ShOg.webp','/assets/stage-hYitWhOR3ts.webp','/assets/type/dm-sans.woff2'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(shell)).then(() => self.skipWaiting()));
 });

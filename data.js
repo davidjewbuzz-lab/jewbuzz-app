@@ -35,6 +35,20 @@ function parseFormats(page) {
     })
   );
 }
+function parseGallery(page) {
+  const covers = {};
+  for (const tile of fragment(page.content?.rendered).querySelectorAll('a.shot[href]')) {
+    const href = httpsUrl(tile.getAttribute('href'));
+    const image = httpsUrl(tile.querySelector('img')?.getAttribute('src'));
+    if (!href || !image) continue;
+    const url = new URL(href);
+    const reel = /^(?:www\.)?instagram\.com$/.test(url.hostname) && url.pathname.match(/^\/(?:p|reels?)\/([\w-]+)\/?$/);
+    const yt = /^(?:www\.)?youtube\.com$/.test(url.hostname) && url.searchParams.get('v');
+    if (reel) covers['ig-' + reel[1]] = image;
+    else if (yt) covers['yt-' + yt] = image;
+  }
+  return covers;
+}
 function parseAgenda(page) {
   const root = fragment(page.content?.rendered);
   if (!root.querySelector('.jb-agenda, .ja-card')) return null;
@@ -77,11 +91,12 @@ export async function refresh(seed) {
       for (const v of payload.videos) {
         if (!/^[\w-]{11}$/.test(v.id) || !v.title) continue;
         const old = archive.get(v.id);
-        archive.set(v.id, { id:v.id, title:v.title, category:v.category, date:v.publishedAt?.slice(0,10) || old?.date || '', duration:Number(v.duration) || old?.duration || 0, cover:httpsUrl(v.siteThumbnail) || old?.cover || '' });
+        archive.set(v.id, { ...old, id:v.id, title:v.title, category:v.category, date:v.publishedAt?.slice(0,10) || old?.date || '', duration:Number(v.duration) || old?.duration || 0, cover:old?.artworkOverride || httpsUrl(v.siteThumbnail) || httpsUrl(v.poster) || old?.cover || '' });
       }
       return [...archive.values()];
     }],
     ['formats','wp/v2/pages/793?_fields=content',parseFormats],
+    ['galleryArt','wp/v2/pages/617?_fields=content',parseGallery],
     ['events','wp/v2/pages/3037?_fields=content',parseAgenda],
     ['articles','wp/v2/posts?per_page=24&'+postFields, items => {
       const known = new Map(seed.articles.map(a => [a.id,a]));
@@ -95,7 +110,8 @@ export async function refresh(seed) {
   await Promise.all(jobs.map(async ([key,path,parse]) => {
     try {
       const rows = parse(await request(official + path));
-      if (Array.isArray(rows) && (rows.length || key === 'events')) data[key] = rows;
+      if (key === 'galleryArt') data.galleryArt = { ...seed.galleryArt, ...rows };
+      else if (Array.isArray(rows) && (rows.length || key === 'events')) data[key] = rows;
     } catch { /* The bundled official catalogue stays available. */ }
   }));
   return data;
@@ -103,9 +119,13 @@ export async function refresh(seed) {
 export function catalogue(data) {
   const byKey = new Map();
   const youtubeKey = id => 'yt-' + id;
+  const gallery = { ...data.galleryArt };
+  for (const post of data.formats) {
+    if (post.cover) gallery[post.type+'-'+post.id] = post.cover;
+  }
   for (const v of data.videos) {
     const format = data.overrides[v.id] || v.category;
-    byKey.set(youtubeKey(v.id), { ...v, key:youtubeKey(v.id), yt:v.id, format:formatNames[format] || format || 'Vidéo', aliases:[] });
+    byKey.set(youtubeKey(v.id), { ...v, key:youtubeKey(v.id), yt:v.id, cover:gallery[v.artKey] || gallery[youtubeKey(v.id)] || v.artworkOverride || v.cover, format:formatNames[format] || format || 'Vidéo', aliases:[] });
   }
   for (const post of data.formats) {
     const yt = post.type === 'yt' ? post.id : data.pairs[post.id];
@@ -118,12 +138,7 @@ export function catalogue(data) {
     const key = yt ? youtubeKey(yt) : 'ig-' + reel.id;
     const item = byKey.get(key);
     const format = data.reelFormats[reel.id];
-    byKey.set(key, { ...item, key, yt, ig:reel.id, title:item?.title || reel.title, aliases:[...(item?.aliases || []),reel.title], cover:reel.id === 'DfcwPtJRm3N' ? './assets/popular-DfcwPtJRm3N.jpg' : (reel.image?.startsWith('/assets/') ? reel.image : item?.cover || reel.image), date:item?.date || reel.date, format:item?.format || formatNames[format] || format, views:reel.views });
-  }
-  const localPosters = ['Z0dEoMRFxpA','hYitWhOR3ts','OuGI1eT8Fho','MF8TmhjQ1Nc','3H74Ao0ShOg'];
-  for (const id of localPosters) {
-    const item = byKey.get(youtubeKey(id));
-    if (item) { item.cover = './assets/cover-' + id + '.webp'; item.photoTitle = id === 'OuGI1eT8Fho'; }
+    byKey.set(key, { ...item, key, yt, ig:reel.id, title:item?.title || reel.title, aliases:[...(item?.aliases || []),reel.title], cover:gallery['ig-'+reel.id] || item?.cover || reel.image, date:item?.date || reel.date, format:item?.format || formatNames[format] || format, views:reel.views });
   }
   return [...byKey.values()].sort((a,b) => (b.date || '').localeCompare(a.date || ''));
 }
