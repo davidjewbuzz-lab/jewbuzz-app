@@ -1,7 +1,7 @@
-import { mountZapping } from './zapping.js?v=gestes-1';
-import { catalogue, httpsUrl, normalized, refresh, fetchArticle } from './data.js?v=gestes-1';
-import { detachPlayer, resumeAt, trackPlayer, unfinished } from './playback.js?v=gestes-1';
-import { spotlight, dossiers, relatedArticles, deskTitles, collections, originals, ranking } from './features.js?v=gestes-1';
+import { mountZapping } from './zapping.js?v=gestes-2';
+import { catalogue, httpsUrl, normalized, refresh, fetchArticle } from './data.js?v=gestes-2';
+import { detachPlayer, resumeAt, trackPlayer, unfinished } from './playback.js?v=gestes-2';
+import { spotlight, dossiers, relatedArticles, deskTitles, collections, originals, ranking } from './features.js?v=gestes-2';
 
 const main = document.querySelector('#main');
 const dialog = document.querySelector('#player');
@@ -535,11 +535,11 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredIns
 async function start() {
   const opening=new URL(location.href);
   if (['ecran-1','zapping-1'].includes(opening.searchParams.get('version'))) {
-    opening.searchParams.set('version','gestes-1');
+    opening.searchParams.set('version','gestes-2');
     if (opening.hash==='#explorer') opening.hash='zapping';
     history.replaceState(null,'',opening);
   }
-  const res=await fetch('./catalog.json?v=gestes-1');
+  const res=await fetch('./catalog.json?v=gestes-2');
   if (!res.ok) throw new Error('Catalogue indisponible');
   const seed=await res.json();
   setData(seed);render();

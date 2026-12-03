@@ -286,12 +286,11 @@ html.zapping-open, .zapping-open body { overflow: hidden; overscroll-behavior: n
 .zap-deck,.zap-feed,.zap-slide,.zap-screen { height: 100%; width: 100%; }
 .zap-deck,.zap-feed,.zap-slide { position: relative; }
 .zap-feed {
-  overflow-y: auto; overscroll-behavior-y: contain; scroll-snap-type: y mandatory; scrollbar-width: none;
+  overflow: hidden; overscroll-behavior: contain;
 }
-.zap-feed.is-swiping { scroll-snap-type: none; }
 .zap-feed::-webkit-scrollbar { display: none; }
 .zap-feed:focus-visible { outline-offset: -3px; }
-.zap-slide { isolation: isolate; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
+.zap-slide { isolation: isolate; overflow: hidden; }
 .zap-screen { position: relative; overflow: hidden; isolation: isolate; cursor: pointer; }
 .zap-screen img,.zap-screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .zap-screen .zap-backdrop { object-fit: cover; filter: blur(35px) brightness(.42); transform: scale(1.13); }

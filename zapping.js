@@ -60,7 +60,6 @@ export function mountZapping(host, catalogue, icon) {
   let mediaEvents;
   let touch = null;
   let settleFrame = 0;
-  let frame = 0;
   let resumeWhenVisible = false;
   let retry = false;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -235,14 +234,22 @@ export function mountZapping(host, catalogue, icon) {
     if (touch?.dragging) go(touch.origin,true);
     touch = null;
   },options);
-  feed.addEventListener('scroll',() => {
-    if (frame) return;
-    frame = requestAnimationFrame(() => {
-      frame = 0;
-      if (feed.classList.contains('is-swiping')) return;
-      select(Math.max(0,Math.min(items.length-1,Math.round(feed.scrollTop/feed.clientHeight))));
-    });
-  },{...options,passive:true});
+  let wheelAt = -Infinity, wheelDistance = 0, wheelDirection = 0, wheelUsed = false;
+  host.addEventListener('wheel',event => {
+    if (event.ctrlKey || !event.deltaY || Math.abs(event.deltaX)>Math.abs(event.deltaY)) return;
+    if (event.cancelable) event.preventDefault();
+    const direction = Math.sign(event.deltaY);
+    if (event.timeStamp-wheelAt > 165 || direction !== wheelDirection) {
+      wheelDistance = 0; wheelUsed = false;
+    }
+    wheelAt = event.timeStamp; wheelDirection = direction;
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? feed.clientHeight : 1;
+    wheelDistance += Math.abs(event.deltaY)*unit;
+    if (!wheelUsed && wheelDistance >= 32) {
+      wheelUsed = true;
+      go(active+direction,true);
+    }
+  },{...options,passive:false});
   host.addEventListener('keydown',event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     const step = {ArrowUp:-1, PageUp:-1, ArrowDown:1, PageDown:1}[event.key];
@@ -271,6 +278,6 @@ export function mountZapping(host, catalogue, icon) {
     if (document.fullscreenElement === host) document.exitFullscreen().catch(() => {});
     document.documentElement.classList.remove('zapping-open');
     theme.content = oldColor;
-    controller.abort(); cancelAnimationFrame(frame); cancelAnimationFrame(settleFrame); resize.disconnect(); stopClip();
+    controller.abort(); cancelAnimationFrame(settleFrame); resize.disconnect(); stopClip();
   };
 }
