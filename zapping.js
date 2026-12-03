@@ -25,7 +25,7 @@ export function mountZapping(host, catalogue, icon) {
   const oldColor = theme.content;
   theme.content = '#090a0d';
   host.innerHTML = '<header class="zap-heading"><a class="zap-tool zap-home" href="#accueil" aria-label="Retour à l’accueil">'+icon('back')+'</a>'+
-    '<h1>Le zapping</h1><a class="zap-browse" href="#explorer/rubriques">Parcourir '+icon('next')+'</a>'+
+    '<h1>Zapping</h1><a class="zap-browse" href="#explorer">Explorer '+icon('next')+'</a>'+
     '<button type="button" class="zap-tool" data-expand aria-label="Passer en plein écran" hidden>'+icon('expand')+'</button></header>'+
     '<div class="zap-deck"><div class="zap-feed" tabindex="0" role="region" aria-label="Extraits vidéo. Balayer verticalement ou utiliser les flèches.">'+
     items.map(([id,format,title,label]) => {
@@ -57,6 +57,9 @@ export function mountZapping(host, catalogue, icon) {
   },options);
   let active = -1;
   let video = null;
+  let mediaEvents;
+  let touch = null;
+  let settleFrame = 0;
   let frame = 0;
   let resumeWhenVisible = false;
   let retry = false;
@@ -80,6 +83,7 @@ export function mountZapping(host, catalogue, icon) {
   }
   function stopClip() {
     if (!video) return;
+    mediaEvents.abort();
     const old = video;
     video = null;
     old.pause();
@@ -87,14 +91,33 @@ export function mountZapping(host, catalogue, icon) {
     old.load();
     old.remove();
   }
-  function go(index) {
+  function go(index, animate = false) {
     if (index < 0 || index >= items.length) return;
-    feed.scrollTo({top: slides[index].offsetTop, behavior: 'instant'});
+    cancelAnimationFrame(settleFrame);
+    settleFrame = 0;
+    const start = feed.scrollTop;
+    const end = slides[index].offsetTop;
+    feed.classList.add('is-swiping');
     select(index);
+    function finish() {
+      feed.scrollTop = end;
+      feed.classList.remove('is-swiping');
+      settleFrame = 0;
+    }
+    if (!animate || reducedMotion.matches || Math.abs(end-start)<2) { finish(); return; }
+    const began = performance.now();
+    function settle(now) {
+      const t = Math.min(1,(now-began)/190);
+      if (t >= 1) { finish(); return; }
+      feed.scrollTop = end-(end-start)*Math.pow(1-t,3);
+      settleFrame = requestAnimationFrame(settle);
+    }
+    settleFrame = requestAnimationFrame(settle);
   }
   function select(index, startAt = 0) {
     if (active === index) return;
     const focusInside = feed.contains(document.activeElement);
+    const player = video || document.createElement('video');
     stopClip();
     active = index;
     slides.forEach((s,i) => { s.inert = i !== index; });
@@ -112,7 +135,8 @@ export function mountZapping(host, catalogue, icon) {
     error.hidden = true;
     retry = false;
     progress.style.transform = 'scaleX(0)';
-    const player = document.createElement('video');
+    mediaEvents = new AbortController();
+    const mediaOptions = {signal:mediaEvents.signal};
     player.playsInline = true;
     player.muted = muted;
     player.preload = 'auto';
@@ -122,19 +146,20 @@ export function mountZapping(host, catalogue, icon) {
     const current = callback => () => { if (video === player) callback(); };
     player.addEventListener('loadedmetadata',current(() => {
       if (startAt > 0 && startAt < player.duration-.3) player.currentTime = startAt;
-    }),{once:true});
-    player.addEventListener('playing',current(() => { retry = false; error.hidden = true; updateButtons(); }));
-    player.addEventListener('pause',current(updateButtons));
+    }),{...mediaOptions,once:true});
+    player.addEventListener('playing',current(() => { retry = false; error.hidden = true; updateButtons(); }),mediaOptions);
+    player.addEventListener('pause',current(updateButtons),mediaOptions);
     player.addEventListener('timeupdate',current(() => {
       if (player.duration > 0) progress.style.transform = 'scaleX('+Math.min(1,player.currentTime/player.duration)+')';
-    }));
+    }),mediaOptions);
     player.addEventListener('ended',current(() => {
-      if (index+1 < items.length) go(index+1);
+      if (touch) { updateButtons(); return; }
+      if (index+1 < items.length) go(index+1,true);
       else updateButtons();
-    }));
+    }),mediaOptions);
     player.addEventListener('error',current(() => {
       retry = true; error.textContent = 'Extrait indisponible. Tu peux ouvrir l’épisode complet.'; error.hidden = false; updateButtons();
-    }));
+    }),mediaOptions);
     screen.insertBefore(player,screen.querySelector('.zap-switches'));
     player.src = './assets/zapping/'+id+'.mp4';
     updateButtons();
@@ -150,7 +175,10 @@ export function mountZapping(host, catalogue, icon) {
   }
   host.addEventListener('click', async event => {
     const button = event.target.closest('button');
-    if (!button) return;
+    if (!button) {
+      if (event.target.closest('.zap-screen')) togglePlay();
+      return;
+    }
     if (button === expand) {
       try {
         if (document.fullscreenElement === host) await document.exitFullscreen();
@@ -163,27 +191,55 @@ export function mountZapping(host, catalogue, icon) {
       if (!muted && video.paused) playClip();
     }
   },options);
-  let touch = null;
-  feed.addEventListener('pointerdown',event => {
-    if (event.button !== 0) return;
-    if (!event.isPrimary) { touch = null; return; }
-    if (event.target.closest('button,a')) return;
-    touch = {id:event.pointerId, x:event.clientX, y:event.clientY, onVideo:!!event.target.closest('.zap-screen')};
-    if (event.pointerType === 'touch') feed.setPointerCapture(event.pointerId);
-  },options);
-  feed.addEventListener('pointerup',event => {
-    if (event.pointerId !== touch?.id) return;
-    const dx = event.clientX-touch.x, dy = event.clientY-touch.y;
-    const onVideo = touch.onVideo;
+  // Track the finger over the whole view, including video overlays on iOS.
+  host.addEventListener('touchstart', event => {
+    if (event.touches.length !== 1 || (window.visualViewport?.scale || 1) > 1.01) {
+      if (touch?.dragging) go(active);
+      touch = null;
+      return;
+    }
+    if (settleFrame) go(active);
+    const finger = event.touches[0];
+    touch = {id:finger.identifier, x:finger.clientX, y:finger.clientY, at:event.timeStamp, origin:active, dragging:false};
+  },{...options,passive:true});
+  host.addEventListener('touchmove', event => {
+    if (!touch || event.touches.length !== 1) return;
+    const finger = event.touches[0];
+    if (finger.identifier !== touch.id) return;
+    const dx = finger.clientX-touch.x, dy = finger.clientY-touch.y;
+    if (!touch.dragging) {
+      if (Math.max(Math.abs(dx),Math.abs(dy)) < 7) return;
+      if (Math.abs(dx) >= Math.abs(dy)) { touch = null; return; }
+      touch.dragging = true;
+      feed.classList.add('is-swiping');
+    }
+    if (event.cancelable) event.preventDefault();
+    const travel = Math.max(-feed.clientHeight, Math.min(feed.clientHeight, dy));
+    feed.scrollTop = slides[touch.origin].offsetTop-travel;
+  },{...options,passive:false});
+  host.addEventListener('touchend', event => {
+    if (!touch) return;
+    const gesture = touch;
     touch = null;
-    if (event.pointerType === 'touch' && Math.abs(dy) >= 42 && Math.abs(dy) > Math.abs(dx)) go(active+(dy < 0 ? 1 : -1));
-    else if (onVideo && Math.max(Math.abs(dx),Math.abs(dy)) < 8) togglePlay();
+    const finger = Array.from(event.changedTouches).find(point => point.identifier === gesture.id);
+    if (!gesture.dragging || !finger) return;
+    if (event.cancelable) event.preventDefault();
+    const dy = finger.clientY-gesture.y;
+    const distance = Math.abs(dy);
+    const speed = distance/Math.max(1,event.timeStamp-gesture.at);
+    const commit = distance >= Math.min(75,feed.clientHeight*.14) || (distance>=24 && speed>.32);
+    const index = gesture.origin+(commit ? Math.sign(-dy) : 0);
+    go(Math.max(0,Math.min(items.length-1,index)),true);
+  },{...options,passive:false});
+  host.addEventListener('touchcancel', () => {
+    if (touch?.dragging) go(touch.origin,true);
+    touch = null;
   },options);
-  feed.addEventListener('pointercancel',() => { touch = null; },options);
   feed.addEventListener('scroll',() => {
     if (frame) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
+      if (feed.classList.contains('is-swiping')) return;
       select(Math.max(0,Math.min(items.length-1,Math.round(feed.scrollTop/feed.clientHeight))));
     });
   },{...options,passive:true});
@@ -207,7 +263,7 @@ export function mountZapping(host, catalogue, icon) {
   feed.scrollTop = slides[first].offsetTop;
   select(first,saved);
   const resize = new ResizeObserver(() => {
-    if (active >= 0) feed.scrollTop = slides[active].offsetTop;
+    if (active >= 0 && !touch && !settleFrame) feed.scrollTop = slides[active].offsetTop;
   });
   resize.observe(feed);
   return () => {
@@ -215,6 +271,6 @@ export function mountZapping(host, catalogue, icon) {
     if (document.fullscreenElement === host) document.exitFullscreen().catch(() => {});
     document.documentElement.classList.remove('zapping-open');
     theme.content = oldColor;
-    controller.abort(); cancelAnimationFrame(frame); resize.disconnect(); stopClip();
+    controller.abort(); cancelAnimationFrame(frame); cancelAnimationFrame(settleFrame); resize.disconnect(); stopClip();
   };
 }

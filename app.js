@@ -1,14 +1,15 @@
-import { mountZapping } from './zapping.js?v=ecran-1';
-import { catalogue, httpsUrl, normalized, refresh, fetchArticle } from './data.js?v=ecran-1';
-import { detachPlayer, resumeAt, trackPlayer, unfinished } from './playback.js?v=ecran-1';
-import { spotlight, dossiers, relatedArticles, deskTitles, collections, originals, ranking } from './features.js?v=ecran-1';
+import { mountZapping } from './zapping.js?v=gestes-1';
+import { catalogue, httpsUrl, normalized, refresh, fetchArticle } from './data.js?v=gestes-1';
+import { detachPlayer, resumeAt, trackPlayer, unfinished } from './playback.js?v=gestes-1';
+import { spotlight, dossiers, relatedArticles, deskTitles, collections, originals, ranking } from './features.js?v=gestes-1';
 
 const main = document.querySelector('#main');
 const dialog = document.querySelector('#player');
-const tabs = { accueil:'Accueil', videos:'Vidéos', explorer:'Explorer', agenda:'Agenda', news:'News' };
+const tabs = { accueil:'Accueil', explorer:'Explorer', zapping:'Zapping', agenda:'Agenda', news:'News' };
 const formats = ['Interviews','Story Time','Reportages','Micro-trottoir','Chrono','Business','Resto','Humour','Pranks'];
 const seriesById=new Map(originals.map(episode=>[episode.id,episode]));
 const icons = {
+  zapping:'<rect x="5" y="2.5" width="14" height="19" rx="4"/><path d="m10 8 5 4-5 4z"/>',
   expand:'<path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/>', shrink:'<path d="M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5"/>',
   pause:'<path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/>',
   muted:'<path d="M3 9h4l5-4v14l-5-4H3zM16 9l5 6m0-6-5 6"/>', sound:'<path d="M3 9h4l5-4v14l-5-4H3zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
@@ -105,7 +106,7 @@ const displayTitle = article => deskTitles[article.id] || article.title;
 const articlePath = a => route('article',a.id);
 function editionSignature() {
   const [page,id]=path();
-  if (page==='explorer' && !id) return 'zapping';
+  if (page==='zapping') return 'zapping';
   if (page==='accueil') return JSON.stringify([latest().slice(0,8).map(v=>[v.key,v.title,v.cover]),featureIndex,videos.length]);
   if (page==='dossier' || page==='collection') return JSON.stringify([id,videos.length,data.articles.length]);
   if (page==='article') return JSON.stringify(articleById(id) || null);
@@ -155,11 +156,11 @@ function rankedCards(full=false) {
 }
 function topShelf() {
   return '<section class="shelf top-shelf"><div class="section-head"><h2>Top 10 du moment</h2>'+
-    link(route('videos','populaires'),'Tout voir '+icon('next'))+railControls+'</div>'+rankedCards()+'</section>';
+    link(route('explorer','populaires'),'Tout voir '+icon('next'))+railControls+'</div>'+rankedCards()+'</section>';
 }
 function originalsShelf() {
   const items=originals.map(f=>byKey.get('yt-'+f.id)).filter(Boolean);
-  return shelf('Les formats YouTube',items,route('videos','youtube'),{cls:'originals-shelf',limit:10});
+  return shelf('Les formats YouTube',items,route('explorer','youtube'),{cls:'originals-shelf',limit:10});
 }
 function collectionEntries(c) {
   return c.keys.map(key=>byKey.get(key)).filter(Boolean);
@@ -181,9 +182,9 @@ function home() {
     ['Chrono','Chrono'],['Les reportages Inside','Reportages'],['Resto jewbuzz','Resto'],['Business','Business'],['Humour','Humour']
   ];
   return '<div class="stream-home">'+featureCover()+resumeShelf()+
-    shelf('Ça vient de sortir',latest().filter(v=>v.key!==spotlight[featureIndex].key),route('videos','nouveautes'),{cls:'latest',limit:12})+
+    shelf('Ça vient de sortir',latest().filter(v=>v.key!==spotlight[featureIndex].key),route('explorer','nouveautes'),{cls:'latest',limit:12})+
     topShelf()+originalsShelf()+sectionCollections('home')+
-    rows.map(([title,format])=>shelf(title,videos.filter(v=>v.format===format),route('videos',format),{limit:12})).join('')+'</div>';
+    rows.map(([title,format])=>shelf(title,videos.filter(v=>v.format===format),route('explorer',format),{limit:12})).join('')+'</div>';
 }
 function magazineGrid() {
   return intro('News')+'<div class="journal-grid">'+data.articles.map(a=>link(articlePath(a),
@@ -258,12 +259,13 @@ function videoPage(value='Tout') {
   }
   const isRecent=value==='nouveautes',isOriginal=value==='youtube';
   const list=isOriginal?originals.map(f=>byKey.get('yt-'+f.id)).filter(Boolean):isRecent?latest():value==='Tout'?videos:videos.filter(v=>v.format===value);
-  return intro(isOriginal?'Les formats YouTube':isRecent?'Ça vient de sortir':'Vidéos')+'<div class="filters" aria-label="Formats">'+
-    ['Tout','youtube',...formats].map(f=>'<a class="chip" '+(value===f?'aria-current="true"':'')+' href="'+route('videos',f)+'">'+esc(f==='youtube'?'Formats YouTube':f)+'</a>').join('')+'</div>'+
+  const heading=intro(isOriginal?'Les formats YouTube':isRecent?'Ça vient de sortir':'Explorer');
+  return '<div class="catalog-heading">'+heading+link('#collections','Collections '+icon('next'))+'</div>'+'<div class="filters" aria-label="Formats">'+
+    ['Tout','youtube',...formats].map(f=>'<a class="chip" '+(value===f?'aria-current="true"':'')+' href="'+route('explorer',f)+'">'+esc(f==='youtube'?'Formats YouTube':f)+'</a>').join('')+'</div>'+
     '<p class="grid-count">'+number.format(list.length)+' vidéo'+(list.length===1?'':'s')+'</p>'+grid(list);
 }
 function formatGrid() {
-  return '<h2 class="subhead">Les formats</h2><div class="format-grid">'+formats.map((f,i)=>link(route('videos',f),icon(formatIcons[i])+'<span>'+esc(f)+'</span>','format-button')).join('')+'</div>';
+  return '<h2 class="subhead">Les formats</h2><div class="format-grid">'+formats.map((f,i)=>link(route('explorer',f),icon(formatIcons[i])+'<span>'+esc(f)+'</span>','format-button')).join('')+'</div>';
 }
 function explore() {
   return intro(path()[1]==='recherche'?'Recherche':'Parcourir')+'<div class="search-box">'+icon('search')+'<input id="query" type="search" aria-label="Rechercher dans jewbuzz" placeholder="Une personnalité, un sujet…" autocomplete="off" value="'+esc(currentQuery)+'"><button aria-label="Effacer la recherche" data-clear '+(!currentQuery?'hidden':'')+'>'+icon('close')+'</button></div><div id="search-results"></div><div id="discover" '+(currentQuery?'hidden':'')+'>'+sectionCollections()+formatGrid()+originalsShelf()+pictureShelf('Les mèmes jewbuzz',socials(data.memes).map(p=>({...p,share:true})))+topShelf()+pictureShelf('Ils se sont mariés grâce à jewbuzz Love',data.love)+pictureShelf('jewbuzz Real Estate',socials(data.estate))+'</div>';
@@ -282,7 +284,7 @@ function updateSearch() {
     ...videos.filter(v=>matchesQuery({...v,aliases:[...(v.aliases||[]),seriesById.get(v.yt)?.series]},q)).map(v=>row(v.title,v.format,route('video',v.key))),
     ...data.events.filter(v=>matchesQuery(v,q)).map(v=>row(v.title,'Agenda · '+dateLabel(v.date),v.url,true)),
     ...data.articles.filter(v=>matchesQuery({...v,aliases:[displayTitle(v)]},q)).map(v=>row(displayTitle(v),'Article',articlePath(v))),
-    ...collections.filter(c=>matchesQuery({...c,aliases:[c.text]},q)).map(c=>row(c.title,'Collection',route('collection',c.id))),
+    ...collections.filter(c=>matchesQuery({...c,aliases:[...(c.aliases || []),c.text]},q)).map(c=>row(c.title,'Collection',route('collection',c.id))),
     ...dossiers.filter(d=>matchesQuery({...d,aliases:[d.deck,d.topic]},q)).map(d=>row(d.title,'News',route('dossier',d.id))),
     ...[...socials(data.memes).map(v=>({...v,format:'Mème'})),...socials(data.estate).map(v=>({...v,format:'Immobilier'}))].filter(v=>matchesQuery(v,q)).map(v=>row(v.title,v.format,v.url,true))
   ];
@@ -374,6 +376,10 @@ function navigation(tab) {
 }
 function render(options={}) {
   let [page,detail,extra]=path();
+  if (page==='videos') {
+    page='explorer';
+    history.replaceState(null,'',route(page,...path().slice(1)));
+  }
   if (unmountZapping) { unmountZapping(); unmountZapping=null; }
   if (page==='playlist' || (page==='dossier' && detail!=='orlinski') || (page==='collection' && !collections.some(c=>c.id===detail))) {
     history.replaceState(null,'','#explorer');page='explorer';detail='';
@@ -398,10 +404,10 @@ function render(options={}) {
     const d=dossiers.find(item=>item.id===detail);main.innerHTML=d?dossierPage(d):explore();
   } else if (page==='article') main.innerHTML=readPage(detail || '');
   else if (page==='news' || page==='journal') main.innerHTML=magazineGrid();
-  else if (page==='videos') main.innerHTML=videoPage(detail);
+  else if (page==='explorer' && !['recherche','rubriques'].includes(detail)) main.innerHTML=videoPage(detail);
   else if (page==='agenda') main.innerHTML=agenda(detail,extra);
   else if (page==='plus') main.innerHTML=plus(detail);
-  else if (page==='explorer' && !detail) {
+  else if (page==='zapping') {
     main.innerHTML='<section id="zapping"></section>';
     unmountZapping=mountZapping(main.firstElementChild,byKey,icon);
   } else if (page==='explorer') {
@@ -454,7 +460,7 @@ function selectFeature(index,focusControl=false) {
   featureIndex=index;
   document.querySelector('.stream-feature').outerHTML=featureCover();
   const recent=document.querySelector('.stream-home .latest');
-  if (recent) recent.outerHTML=shelf('Ça vient de sortir',latest().filter(v=>v.key!==spotlight[index].key),route('videos','nouveautes'),{cls:'latest',limit:12});
+  if (recent) recent.outerHTML=shelf('Ça vient de sortir',latest().filter(v=>v.key!==spotlight[index].key),route('explorer','nouveautes'),{cls:'latest',limit:12});
   if (focusControl) document.querySelector('[data-pick="'+index+'"]').focus({preventScroll:true});
 }
 let gesture;
@@ -490,7 +496,7 @@ document.addEventListener('click',async e=>{
   if (action.hasAttribute('data-dismiss')) dismiss();
   else if (action.hasAttribute('data-more')) {
     shown+=displayLimit;
-    if (path()[0]==='explorer') updateSearch();else render({keepScroll:true});
+    if (document.querySelector('#search-results')) updateSearch();else render({keepScroll:true});
   } else if (action.hasAttribute('data-clear')) {
     const q=document.querySelector('#query');q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));q.focus();
   } else if (action.hasAttribute('data-ics')) {
@@ -527,7 +533,13 @@ window.addEventListener('hashchange',e=>{
 });
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;});
 async function start() {
-  const res=await fetch('./catalog.json?v=ecran-1');
+  const opening=new URL(location.href);
+  if (['ecran-1','zapping-1'].includes(opening.searchParams.get('version'))) {
+    opening.searchParams.set('version','gestes-1');
+    if (opening.hash==='#explorer') opening.hash='zapping';
+    history.replaceState(null,'',opening);
+  }
+  const res=await fetch('./catalog.json?v=gestes-1');
   if (!res.ok) throw new Error('Catalogue indisponible');
   const seed=await res.json();
   setData(seed);render();

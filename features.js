@@ -29,54 +29,64 @@ export const deskTitles = {
 
 export const collections = [
   {
-    id:'voix-israel', title:'Les voix d’Israël', tone:'plum',
-    text:'Eden Ben Zaken, Ishay Ribo, Hanan Ben Ari et Itay Levi passent au micro. Noam Bettan raconte son Eurovision.',
-    keys:['yt-ZZv-pgrHJpk','yt-1LyBKkBvU-w','yt-Tiu6QfJeubY','yt-kkfM-zvD2sA','yt-geOA6uxVaq8']
+    id:'judaisme-questions', title:'Le judaïsme en questions', tone:'lagoon',
+    text:'À quoi sert une mezouza ? Comment fonctionne la cacherout ? Des passants, un rabbin, une enseignante et les équipes du Beth Din racontent le judaïsme du quotidien.',
+    keys:['ig-DertBG0x5YW','yt-IlEinh-JXg4','yt-xPeVO0q-H90','ig-DA3yNWxs8qM','yt-q0oIVOsYWCM','yt-bBP2TP-Qhok','ig-DH81ay7sza-','yt-xjUJE7mDYYQ','ig-C3f2sTostl6','ig-C6MQx-eM9Qe']
   },
   {
-    id:'cameras-cachees', title:'On vous a bien eus', tone:'terracotta',
-    text:'Un nouveau caissier, des bonbons qui disparaissent et David Azria en pro de la pompe à chaleur. Quatre façons de piéger son monde.',
-    keys:['yt-MEFE5z7k0tw','ig-DdGkTejRxoC','ig-Dcgs7D1tnH7','ig-Da-6FzatQlZ']
+    id:'apres-le-bac', title:'Après le bac, où aller ?', tone:'cobalt',
+    text:'Médecine à Eilat, ingénierie à Ashdod, optométrie à Jérusalem ou études en français à Tel Aviv. Dix vidéos pour découvrir les campus et les formations.',
+    keys:['yt-zW5wwKI48Dk','ig-DaIyCgaNCS_','ig-DZ20dycN8hk','ig-C865IPkMOgc','ig-DL0J7QvMUvk','ig-DJUemb0M7Ud','ig-DMIr8inMGJu','ig-C_aD7QRMJwA','ig-DaBDwUlNZqk','ig-C-A0oHfsqRX']
+  },
+  {
+    id:'voix-israel', title:'Les voix d’Israël', tone:'plum',
+    text:'Des confidences d’Eden Ben Zaken et de Hanan Ben Ari aux coulisses d’Omer Adam. Dix rencontres avec la scène musicale israélienne.',
+    keys:['yt-ZZv-pgrHJpk','yt-1LyBKkBvU-w','yt-Tiu6QfJeubY','yt-kkfM-zvD2sA','yt-geOA6uxVaq8','yt-RscpYW9oTiU','yt-71udgGWDcNE','yt-xt2NIqb6VkA','yt-TseNqmMnZTM','ig-DHESaQXMdMB']
+  },
+  {
+    id:'cameras-cachees', aliases:['On vous a bien eus'], title:'Pris au jeu', tone:'terracotta',
+    text:'Caméras cachées, quiz de rue, juste prix et roue de la fortune. Les passants se prêtent au jeu, de la caisse du supermarché aux rues de Châtelet.',
+    keys:['yt-MEFE5z7k0tw','ig-DdGkTejRxoC','ig-Dcgs7D1tnH7','ig-Da-6FzatQlZ','yt-uW9in29TUmg','yt-vv1mpwwHql0','ig-DertBG0x5YW','ig-DUWGFGwjRRo','ig-DMVrxwbsjj6','ig-DV6h_zcjR2h']
   },
   {
     id:'grand-depart', title:'Le grand départ', tone:'lagoon',
-    text:'Du salon de l’alyah au départ, puis aux premiers repères à Jérusalem et à Netanya, les francophones racontent leur installation.',
-    keys:['ig-DbYmephNu1p','yt-SHiRS4PgrNU','ig-DLVdWrqMr8B','yt-vP5igwoJF64','ig-DbqoYoDNRlw']
+    text:'Préparer son alyah, trouver un campus, prendre ses repères à Jérusalem ou à Netanya et garder le contact avec la France.',
+    keys:['ig-DbYmephNu1p','yt-SHiRS4PgrNU','ig-DLVdWrqMr8B','yt-vP5igwoJF64','ig-DbqoYoDNRlw','ig-DGaYy6TsZI-','yt-zW5wwKI48Dk','ig-C865IPkMOgc','ig-DPJ2CyZjLqd','ig-DL0J7QvMUvk']
   },
   {
     id:'derriere-les-marques', title:'Derrière les marques', tone:'cobalt',
-    text:'De la relance d’ElevenParis aux coulisses d’HyperCacher, en passant par les sculptures de Richard Orlinski, l’audition et l’horlogerie.',
-    keys:['yt-PsWxvYkuLqc','yt-pO3BHviQU4M','yt-Tg0rtVY9I5I','ig-DLVC2q6oK-B','ig-C1PnZfyMNRw']
+    text:'Des coulisses d’ElevenParis et d’HyperCacher aux ateliers, boutiques et entreprises qui portent un nom.',
+    keys:['yt-PsWxvYkuLqc','yt-pO3BHviQU4M','yt-Tg0rtVY9I5I','ig-DLVC2q6oK-B','ig-C1PnZfyMNRw','ig-DEAjKRrMvE6','ig-C-qANSQsK9w','ig-DCMw2wzsvgY','yt-vuW5k0_qKTQ','ig-DZsZvaKtYJj']
   },
   {
-    id:'ils-etaient-la', title:'Ils étaient là', tone:'slate',
-    text:'Léon Lewkowicz témoigne de la Shoah. Jonathan Chetrit raconte Toulouse, Zarie Sibony l’Hyper Cacher et Rom Braslavski sa captivité à Gaza.',
-    keys:['yt-P27uhAOSMJs','yt-dUhDB5qXkHM','yt-iKHkIMcZ_fI','yt-NLrlGIP_mlc']
+    id:'ils-etaient-la', aliases:['Ils étaient là'], title:'Mémoire et antisémitisme', tone:'slate',
+    text:'Des témoignages de survivants, des reportages sur les lieux de mémoire et des rencontres avec celles et ceux qui répondent à l’antisémitisme.',
+    keys:['yt-P27uhAOSMJs','yt-dUhDB5qXkHM','yt-iKHkIMcZ_fI','yt-NLrlGIP_mlc','yt-SAZdKgElwOU','ig-Czbz5k9LPbw','ig-DJOmc7UMmgT','yt-OuGI1eT8Fho','ig-DYPoamNN19j','yt-Wj3kT3wM54A']
   },
   {
     id:'mains-tendues', title:'Les mains tendues', tone:'forest',
-    text:'Du CASIP à Mazone, de Lev Tov à la Table du Cœur, jusqu’à Tov Lev à Netanya. Cinq rencontres autour de l’entraide.',
-    keys:['ig-DH1Erd_sHAW','ig-DDSe-eEssG8','ig-C90AfDRsiM0','ig-DHBjb7ZMOWK','ig-DD9zQFIsiPy']
+    text:'Distribuer des repas, porter secours ou accompagner les plus fragiles. Auprès des équipes du CASIP, de Mazone, de Lev Tov et du Maguen David Adom.',
+    keys:['ig-DH1Erd_sHAW','ig-DDSe-eEssG8','ig-C90AfDRsiM0','ig-DHBjb7ZMOWK','ig-DD9zQFIsiPy','ig-DVmJcdpCNO_','ig-DS5TmLJDTlf','yt-r8k2CaieIiI','yt-vP5igwoJF64','ig-Cy1Kb2Eryjp']
   },
   {
-    id:'sport', title:'Le sport dans la peau', tone:'cobalt',
-    text:'Du ring au PSG, en passant par les échecs et les sommets de l’Himalaya.',
-    keys:['yt-MT6a0-R2txo','yt-tcbpTqhXUEU','yt-_85kbxUIBGs','yt-3H74Ao0ShOg','yt-jkoaFnXze64']
+    id:'sport', aliases:['Le sport dans la peau'], title:'Le goût du défi', tone:'cobalt',
+    text:'Du ring au PSG et du bac à 14 ans à l’Everest. Sportifs, étudiants et artistes racontent ce qu’il faut pour se dépasser.',
+    keys:['yt-MT6a0-R2txo','yt-tcbpTqhXUEU','yt-_85kbxUIBGs','yt-3H74Ao0ShOg','yt-jkoaFnXze64','yt-0gskaglB07s','ig-DDumcx5MS4S','ig-DJj0UVjMqTY','yt-1LyBKkBvU-w','yt-bmuPVI5iJ6Y']
   },
   {
-    id:'tel-aviv', title:'Un été à Tel Aviv', tone:'lagoon',
-    text:'Des rencontres sur la Tayelet jusqu’aux sorties du Namal.',
-    keys:['ig-DdRrHD8tFk7','ig-Dc8XEKcxmR8','ig-C0FHNgSrAco','ig-CxqV1NPsazu','ig-DO3ryh5DAh9']
+    id:'tel-aviv', aliases:['Un été à Tel Aviv'], title:'Tel Aviv, côté rue', tone:'lagoon',
+    text:'Plages, sorties du Namal, rencontres sur la Tayelet et Pourim dans les rues. Tel Aviv au fil des saisons.',
+    keys:['ig-DdRrHD8tFk7','ig-Dc8XEKcxmR8','ig-C0FHNgSrAco','ig-CxqV1NPsazu','ig-DO3ryh5DAh9','ig-DBowh6AsLg2','ig-DIHM49AMAwK','ig-C5L45L5M0z_','ig-DUWACeOig2m','ig-DKxW27jseHT']
   },
   {
     id:'coulisses', title:'Dans les coulisses du spectacle', tone:'plum',
-    text:'Omer Adam en concert, Eva Arbib à la Star Academy et les humoristes du Comedy Club.',
-    keys:['yt-TseNqmMnZTM','yt-sLjS-RqCjuM','yt-igo8eWbG1OU','yt-LcVOluPhq3o','yt-ersRHuNg-3I']
+    text:'De la Star Academy à Fauda, du Comedy Club au Dôme de Paris. Humoristes, musiciens et comédiens nous emmènent derrière la scène.',
+    keys:['yt-TseNqmMnZTM','yt-sLjS-RqCjuM','yt-igo8eWbG1OU','yt-LcVOluPhq3o','yt-ersRHuNg-3I','ig-DKE9XRhs22O','ig-DBVv-zbsi4V','ig-DQ91HPcjUDz','yt-_O8fOvMuLuo','yt-uNe2JYnPclM']
   },
   {
     id:'artisans', title:'Les artisans du goût', tone:'terracotta',
-    text:'Chocolat, fromage, pizza. Des artisans et des chefs racontent leur métier.',
-    keys:['ig-C5v2GUaMBUN','ig-C7jC_GvM4_3','yt-krsJkFtlVT8','yt-hYitWhOR3ts','ig-DG0_PGFMlgk']
+    text:'Chocolatiers, fromagers, traiteurs et créateurs de recettes racontent ce qui se passe en cuisine.',
+    keys:['ig-C5v2GUaMBUN','ig-C7jC_GvM4_3','yt-krsJkFtlVT8','yt-hYitWhOR3ts','ig-DG0_PGFMlgk','yt-LqGb-KJgHLc','ig-DGQ3UfvMrXD','ig-DE2yceHtTTL','yt-vuW5k0_qKTQ','ig-C9c11rxMX0a']
   }
 ];
 
