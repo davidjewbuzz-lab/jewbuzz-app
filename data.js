@@ -125,7 +125,7 @@ export function catalogue(data) {
   }
   for (const v of data.videos) {
     const format = data.overrides[v.id] || v.category;
-    byKey.set(youtubeKey(v.id), { ...v, key:youtubeKey(v.id), yt:v.id, cover:gallery[v.artKey] || gallery[youtubeKey(v.id)] || v.artworkOverride || v.cover, format:formatNames[format] || format || 'Vidéo', aliases:[] });
+    byKey.set(youtubeKey(v.id), { ...v, key:youtubeKey(v.id), yt:v.id, cover:v.portraitCover || gallery[v.artKey] || gallery[youtubeKey(v.id)] || v.artworkOverride || v.cover, format:formatNames[format] || format || 'Vidéo', aliases:[] });
   }
   for (const post of data.formats) {
     const yt = post.type === 'yt' ? post.id : data.pairs[post.id];

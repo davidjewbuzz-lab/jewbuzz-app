@@ -31,7 +31,7 @@ export const collections = [
   {
     id:'judaisme-questions', title:'Le judaïsme en questions', tone:'lagoon',
     text:'À quoi sert une mezouza ? Comment fonctionne la cacherout ? Des passants, un rabbin, une enseignante et les équipes du Beth Din racontent le judaïsme du quotidien.',
-    keys:['ig-DertBG0x5YW','yt-IlEinh-JXg4','yt-xPeVO0q-H90','ig-DA3yNWxs8qM','yt-q0oIVOsYWCM','yt-bBP2TP-Qhok','ig-DH81ay7sza-','yt-xjUJE7mDYYQ','ig-C3f2sTostl6','ig-C6MQx-eM9Qe']
+    keys:['ig-DertBG0x5YW','yt-IlEinh-JXg4','ig-DGtMzDnM16E','ig-DA3yNWxs8qM','ig-DHy-ZHbMdA-','yt-bBP2TP-Qhok','ig-DH81ay7sza-','ig-DOkzeC2jVb_','ig-C3f2sTostl6','ig-C6MQx-eM9Qe']
   },
   {
     id:'apres-le-bac', title:'Après le bac, où aller ?', tone:'cobalt',
@@ -55,13 +55,13 @@ export const collections = [
   },
   {
     id:'derriere-les-marques', title:'Derrière les marques', tone:'cobalt',
-    text:'Des coulisses d’ElevenParis et d’HyperCacher aux ateliers, boutiques et entreprises qui portent un nom.',
-    keys:['yt-PsWxvYkuLqc','yt-pO3BHviQU4M','yt-Tg0rtVY9I5I','ig-DLVC2q6oK-B','ig-C1PnZfyMNRw','ig-DEAjKRrMvE6','ig-C-qANSQsK9w','ig-DCMw2wzsvgY','yt-vuW5k0_qKTQ','ig-DZsZvaKtYJj']
+    text:'Comment personnalise-t-on une montre chez Babylone Watches ? Qui se cache derrière les rayons d’HyperCacher ? Dix visites dans des ateliers, des magasins et des maisons de création.',
+    keys:['ig-DLVC2q6oK-B','ig-C5v2GUaMBUN','ig-C7jC_GvM4_3','ig-DQrslB8DbaH','ig-C1PnZfyMNRw','ig-DEAjKRrMvE6','ig-C-qANSQsK9w','ig-DCMw2wzsvgY','yt-vuW5k0_qKTQ','ig-DZsZvaKtYJj']
   },
   {
     id:'ils-etaient-la', aliases:['Ils étaient là'], title:'Mémoire et antisémitisme', tone:'slate',
     text:'Des témoignages de survivants, des reportages sur les lieux de mémoire et des rencontres avec celles et ceux qui répondent à l’antisémitisme.',
-    keys:['yt-P27uhAOSMJs','yt-dUhDB5qXkHM','yt-iKHkIMcZ_fI','yt-NLrlGIP_mlc','yt-SAZdKgElwOU','ig-Czbz5k9LPbw','ig-DJOmc7UMmgT','yt-OuGI1eT8Fho','ig-DYPoamNN19j','yt-Wj3kT3wM54A']
+    keys:['yt-P27uhAOSMJs','yt-dUhDB5qXkHM','yt-iKHkIMcZ_fI','ig-DeKPoR_RAT6','yt-SAZdKgElwOU','ig-Czbz5k9LPbw','ig-DJOmc7UMmgT','yt-OuGI1eT8Fho','ig-DYPoamNN19j','yt-Wj3kT3wM54A']
   },
   {
     id:'mains-tendues', title:'Les mains tendues', tone:'forest',
@@ -100,14 +100,16 @@ export const originals = [
   {id:'pO3BHviQU4M', series:'5 sur Moi', title:'Richard Orlinski'},
   {id:'PsWxvYkuLqc', series:'Le Podcast jewbuzz', title:'Dan Cohen et ElevenParis'},
   {id:'pOJmHHDSWIg', series:'5 sur Moi', title:'Victor Wintz et le Maguen David Adom'},
-  {id:'Tg0rtVY9I5I', series:'5 sur Moi', title:'Dan Bettach et Idéal Audition'}
+  {id:'Tg0rtVY9I5I', series:'5 sur Moi', title:'Dan Bettach et Idéal Audition'},
+  {id:'NLrlGIP_mlc', series:'Story Time', title:'Rom Braslavski, le témoignage intégral'},
+  {id:'1sUr3IuiWcU', series:'jewbuzz Love', title:'Le teaser officiel'}
 ];
 
 export const ranking = {
   date: "2026-12-03",
   entries: [
   {
-    "key": "yt-NLrlGIP_mlc",
+    "key": "ig-DeKPoR_RAT6",
     "views": 578809
   },
   {

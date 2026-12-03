@@ -1,13 +1,17 @@
-import { mountZapping } from './zapping.js?v=gestes-2';
-import { catalogue, httpsUrl, normalized, refresh, fetchArticle } from './data.js?v=gestes-2';
-import { detachPlayer, resumeAt, trackPlayer, unfinished } from './playback.js?v=gestes-2';
-import { spotlight, dossiers, relatedArticles, deskTitles, collections, originals, ranking } from './features.js?v=gestes-2';
+import { mountZapping } from './zapping.js?v=grilles-1';
+import { catalogue, httpsUrl, normalized, refresh, fetchArticle } from './data.js?v=grilles-1';
+import { detachPlayer, resumeAt, trackPlayer, unfinished } from './playback.js?v=grilles-1';
+import { spotlight, dossiers, relatedArticles, deskTitles, collections, originals, ranking } from './features.js?v=grilles-1';
 
 const main = document.querySelector('#main');
 const dialog = document.querySelector('#player');
 const tabs = { accueil:'Accueil', explorer:'Explorer', zapping:'Zapping', agenda:'Agenda', news:'News' };
 const formats = ['Interviews','Story Time','Reportages','Micro-trottoir','Chrono','Business','Resto','Humour','Pranks'];
 const seriesById=new Map(originals.map(episode=>[episode.id,episode]));
+const landscapeSeries=new Set(['Le Babaou','Torah inconnue','Business']);
+const isLandscape=v=>Boolean(v.yt && (seriesById.has(v.yt) || landscapeSeries.has(v.category) || v.orientation==='landscape'));
+const businessKeys=new Set(collections.find(c=>c.id==='derriere-les-marques').keys);
+const inFormat=(v,format)=>v.format===format || (format==='Business' && businessKeys.has(v.key));
 const icons = {
   zapping:'<rect x="5" y="2.5" width="14" height="19" rx="4"/><path d="m10 8 5 4-5 4z"/>',
   expand:'<path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/>', shrink:'<path d="M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5"/>',
@@ -41,7 +45,7 @@ const number = Intl.NumberFormat('fr-FR');
 const localDate = date => new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris'}).format(date);
 const dateLabel = value => value ? new Date(value.slice(0,10)+'T12:00:00Z').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}) : '';
 const mediaUrl = v => v.yt ? 'https://www.youtube.com/watch?v='+v.yt : 'https://www.instagram.com/reel/'+v.ig+'/';
-let data, videos = [], byKey = new Map(), currentQuery = '', currentBase = '', previousHref = '', lastFocus;
+let data, videos = [], portraits = [], byKey = new Map(), currentQuery = '', currentBase = '', previousHref = '', lastFocus;
 const scrollPositions = new Map();
 const watchedInSession = new Set();
 let continuousPlay=false;
@@ -62,13 +66,23 @@ function artwork(source) {
 function setData(next) {
   data = next;
   posterMirrors=new Map(Object.entries(data.posterFiles || {}).map(([source,file])=>[source,'./assets/posters/'+file]));
-  videos = catalogue(next); byKey = new Map(videos.map(v => [v.key,v]));
+  videos = catalogue(next);
+  byKey = new Map(videos.map(v => [v.key,v]));
+  portraits = [];
+  for (const v of videos) {
+    if (!isLandscape(v)) portraits.push(v);
+    else if (v.ig) {
+      // The Instagram cut has its own player and deep link.
+      const reel = { ...v, key:'ig-'+v.ig, yt:null };
+      byKey.set(reel.key,reel);
+      portraits.push(reel);
+    }
+  }
 }
 function img(src,alt='',more='',eager=false) {
   return '<img src="'+esc(src)+'" alt="'+esc(alt)+'" loading="'+(eager?'eager':'lazy')+'" decoding="async" '+more+'>';
 }
 function poster(v, eager=false) {
-  if (seriesById.has(v.yt)) return widePoster(v,eager);
   const source = v.cover || (v.yt ? 'https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg' : '');
   const rawPhoto = !v.cover || (source.includes('i.ytimg.com/') && v.key!=='yt-Z0dEoMRFxpA');
   const wide = data.widePosters?.includes(source);
@@ -81,11 +95,12 @@ function poster(v, eager=false) {
 }
 function shelf(title,items,target,options={}) {
   if (!items.length) return '';
+  const renderCard=options.youtube?widePoster:poster;
   return '<section class="shelf '+(options.cls || '')+'"><div class="section-head"><h2>'+esc(title)+'</h2>'+link(target,'Tout voir '+icon('next'))+(items.length>6?railControls:'')+'</div>'+
     (options.description?'<p class="section-description">'+esc(options.description)+'</p>':'')+
-    '<div class="rail">'+items.slice(0,options.limit || 10).map((v,i)=>poster(v,options.cls==='latest' && i<3)).join('')+'</div></section>';
+    '<div class="rail">'+items.slice(0,options.limit || 10).map((v,i)=>renderCard(v,options.cls==='latest' && i<3)).join('')+'</div></section>';
 }
-const latest = () => videos.filter(v=>v.date);
+const latest = () => portraits.filter(v=>v.date);
 const matchesQuery = (item,q) => {
   const hay = normalized([item.title,item.format,...(item.aliases || []),item.place,item.city].filter(Boolean).join(' '));
   return normalized(q).split(' ').every(word=>hay.includes(word));
@@ -129,16 +144,22 @@ function featureCover() {
 }
 function resumeShelf() {
   const entries=unfinished().map(([id,state])=>({v:byKey.get(id),state})).filter(x=>x.v);
-  if (!entries.length) return '';
-  return '<section class="shelf resume-shelf"><div class="section-head"><h2>Reprendre la lecture</h2></div><div class="rail">'+entries.map(({v,state})=>
-    '<div class="resume-tile">'+poster(v)+'<span class="progress-track"><span style="width:'+Math.min(100,Math.round(state.at/state.length*100))+'%"></span></span><small>Reprendre à '+timecode(state.at)+'</small></div>').join('')+'</div></section>';
+  function group(items,title,renderCard) {
+    if (!items.length) return '';
+    return '<section class="shelf resume-shelf"><div class="section-head"><h2>'+title+'</h2></div><div class="rail">'+items.map(({v,state})=>
+      '<div class="resume-tile">'+renderCard(v)+'<span class="progress-track"><span style="width:'+Math.min(100,Math.round(state.at/state.length*100))+'%"></span></span><small>Reprendre à '+timecode(state.at)+'</small></div>').join('')+'</div></section>';
+  }
+  return group(entries.filter(({v})=>!isLandscape(v)),'Reprendre la lecture',poster)+
+    group(entries.filter(({v})=>isLandscape(v)),'Reprendre sur YouTube',widePoster);
 }
 function widePoster(v, eager=false) {
   const film=seriesById.get(v.yt);
-  const title=film.series+' · '+film.title;
-  return '<a class="wide-card" href="'+route('video',v.key)+'" aria-label="'+esc(title)+'">'+
-    '<div class="wide-art">'+img('./assets/wide/'+v.yt+'.webp','','',eager)+'</div>'+
-    '<small>'+esc(film.series)+'</small><strong>'+esc(film.title)+'</strong></a>';
+  const title=film?.title || v.title;
+  const series=film?.series || v.category;
+  const cover=film?'./assets/wide/'+v.yt+'.webp':artwork(v.cover);
+  return '<a class="wide-card" href="'+route('video',v.key)+'" aria-label="'+esc(series+' · '+title)+'">'+
+    '<div class="wide-art">'+img(cover,'','',eager)+'</div>'+
+    '<small>'+esc(series)+'</small><strong>'+esc(title)+'</strong></a>';
 }
 
 function rankedCards(full=false) {
@@ -158,12 +179,15 @@ function topShelf() {
   return '<section class="shelf top-shelf"><div class="section-head"><h2>Top 10 du moment</h2>'+
     link(route('explorer','populaires'),'Tout voir '+icon('next'))+railControls+'</div>'+rankedCards()+'</section>';
 }
+function youtubeVideos() {
+  const featured=originals.map(f=>byKey.get('yt-'+f.id)).filter(Boolean);
+  return featured.concat(videos.filter(v=>isLandscape(v) && !seriesById.has(v.yt)));
+}
 function originalsShelf() {
-  const items=originals.map(f=>byKey.get('yt-'+f.id)).filter(Boolean);
-  return shelf('Les formats YouTube',items,route('explorer','youtube'),{cls:'originals-shelf',limit:10});
+  return shelf('Les formats YouTube',youtubeVideos(),route('explorer','youtube'),{cls:'originals-shelf',youtube:true,limit:10});
 }
 function collectionEntries(c) {
-  return c.keys.map(key=>byKey.get(key)).filter(Boolean);
+  return c.keys.map(key=>byKey.get(key)).filter(v=>v && !isLandscape(v));
 }
 function sectionCollections(view) {
   const heading=view==='page' ? intro('Les collections') : '<div class="section-head"><h2>Les collections</h2>'+
@@ -184,7 +208,7 @@ function home() {
   return '<div class="stream-home">'+featureCover()+resumeShelf()+
     shelf('Ça vient de sortir',latest().filter(v=>v.key!==spotlight[featureIndex].key),route('explorer','nouveautes'),{cls:'latest',limit:12})+
     topShelf()+originalsShelf()+sectionCollections('home')+
-    rows.map(([title,format])=>shelf(title,videos.filter(v=>v.format===format),route('explorer',format),{limit:12})).join('')+'</div>';
+    rows.map(([title,format])=>shelf(title,portraits.filter(v=>inFormat(v,format)),route('explorer',format),{limit:12})).join('')+'</div>';
 }
 function magazineGrid() {
   return intro('News')+'<div class="journal-grid">'+data.articles.map(a=>link(articlePath(a),
@@ -248,9 +272,10 @@ function relatedPanel(v) {
   const toggle=v.yt?'<label class="continuous"><input type="checkbox" data-continuous '+(continuousPlay?'checked':'')+'><span>Lecture en continu</span></label>':'';
   return '<section class="related-panel stream-queue"><div class="queue-heading"><h3>À suivre</h3>'+toggle+'</div><div class="queue-list">'+queueFor(v).map(next=>playSuggestion(next)).join('')+'</div></section>';
 }
-function grid(list) {
+function grid(list, youtube=false) {
   if (!list.length) return empty('Aucun contenu dans cette sélection pour le moment.');
-  return '<div class="results-grid'+(list.every(v=>seriesById.has(v.yt))?' wide-grid':'')+'">'+list.slice(0,shown).map(v=>poster(v)).join('')+'</div>'+
+  const renderCard=youtube?widePoster:poster;
+  return '<div class="results-grid'+(youtube?' wide-grid':'')+'">'+list.slice(0,shown).map(v=>renderCard(v)).join('')+'</div>'+
     (list.length>shown?'<button class="more" data-more>Afficher la suite · '+number.format(list.length-shown)+'</button>':'');
 }
 function videoPage(value='Tout') {
@@ -258,11 +283,11 @@ function videoPage(value='Tout') {
     return intro('Top 10 du moment')+'<p class="grid-count">Vidéos du catalogue classées par vues Instagram. Publications des 90 jours précédant le '+dateLabel(ranking.date)+'.</p>'+rankedCards(true);
   }
   const isRecent=value==='nouveautes',isOriginal=value==='youtube';
-  const list=isOriginal?originals.map(f=>byKey.get('yt-'+f.id)).filter(Boolean):isRecent?latest():value==='Tout'?videos:videos.filter(v=>v.format===value);
+  const list=isOriginal?youtubeVideos():isRecent?latest():value==='Tout'?portraits:portraits.filter(v=>inFormat(v,value));
   const heading=intro(isOriginal?'Les formats YouTube':isRecent?'Ça vient de sortir':'Explorer');
   return '<div class="catalog-heading">'+heading+link('#collections','Collections '+icon('next'))+'</div>'+'<div class="filters" aria-label="Formats">'+
     ['Tout','youtube',...formats].map(f=>'<a class="chip" '+(value===f?'aria-current="true"':'')+' href="'+route('explorer',f)+'">'+esc(f==='youtube'?'Formats YouTube':f)+'</a>').join('')+'</div>'+
-    '<p class="grid-count">'+number.format(list.length)+' vidéo'+(list.length===1?'':'s')+'</p>'+grid(list);
+    '<p class="grid-count">'+number.format(list.length)+' vidéo'+(list.length===1?'':'s')+'</p>'+grid(list,isOriginal);
 }
 function formatGrid() {
   return '<h2 class="subhead">Les formats</h2><div class="format-grid">'+formats.map((f,i)=>link(route('explorer',f),icon(formatIcons[i])+'<span>'+esc(f)+'</span>','format-button')).join('')+'</div>';
@@ -535,11 +560,11 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredIns
 async function start() {
   const opening=new URL(location.href);
   if (['ecran-1','zapping-1'].includes(opening.searchParams.get('version'))) {
-    opening.searchParams.set('version','gestes-2');
+    opening.searchParams.set('version','grilles-1');
     if (opening.hash==='#explorer') opening.hash='zapping';
     history.replaceState(null,'',opening);
   }
-  const res=await fetch('./catalog.json?v=gestes-2');
+  const res=await fetch('./catalog.json?v=grilles-1');
   if (!res.ok) throw new Error('Catalogue indisponible');
   const seed=await res.json();
   setData(seed);render();
