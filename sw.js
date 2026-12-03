@@ -1,5 +1,5 @@
-const CACHE = 'jewbuzz-app-grilles-1';
-const shell = ['/', '/index.html', '/editorial.css?v=grilles-1', '/app.js?v=grilles-1', '/zapping.js?v=grilles-1', '/data.js?v=grilles-1','/features.js?v=grilles-1','/magazine.css?v=grilles-1', '/playback.js?v=grilles-1', '/stream.css?v=grilles-1', '/catalog.json?v=grilles-1', '/manifest.webmanifest', '/assets/wordmark.svg', '/assets/lior-portrait.webp', '/assets/stage-3H74Ao0ShOg.webp','/assets/stage-hYitWhOR3ts.webp','/assets/type/dm-sans.woff2'];
+const CACHE = 'jewbuzz-app-desktop-1';
+const shell = ['/', '/index.html', '/editorial.css?v=grilles-1', '/app.js?v=grilles-1', '/zapping.js?v=grilles-1', '/data.js?v=grilles-1','/features.js?v=grilles-1','/magazine.css?v=grilles-1', '/playback.js?v=grilles-1', '/stream.css?v=desktop-1', '/catalog.json?v=grilles-1', '/manifest.webmanifest', '/assets/wordmark.svg', '/assets/lior-portrait.webp', '/assets/stage-3H74Ao0ShOg.webp','/assets/stage-hYitWhOR3ts.webp','/assets/type/dm-sans.woff2'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(shell)).then(() => self.skipWaiting()));
 });
