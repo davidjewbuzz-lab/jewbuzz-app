@@ -29,6 +29,36 @@ export const deskTitles = {
 
 export const collections = [
   {
+    id:'voix-israel', title:'Les voix d’Israël', tone:'plum',
+    text:'Eden Ben Zaken, Ishay Ribo, Hanan Ben Ari et Itay Levi passent au micro. Noam Bettan raconte son Eurovision.',
+    keys:['yt-ZZv-pgrHJpk','yt-1LyBKkBvU-w','yt-Tiu6QfJeubY','yt-kkfM-zvD2sA','yt-geOA6uxVaq8']
+  },
+  {
+    id:'cameras-cachees', title:'On vous a bien eus', tone:'terracotta',
+    text:'Un nouveau caissier, des bonbons qui disparaissent et David Azria en pro de la pompe à chaleur. Quatre façons de piéger son monde.',
+    keys:['yt-MEFE5z7k0tw','ig-DdGkTejRxoC','ig-Dcgs7D1tnH7','ig-Da-6FzatQlZ']
+  },
+  {
+    id:'grand-depart', title:'Le grand départ', tone:'lagoon',
+    text:'Du salon de l’alyah au départ, puis aux premiers repères à Jérusalem et à Netanya, les francophones racontent leur installation.',
+    keys:['ig-DbYmephNu1p','yt-SHiRS4PgrNU','ig-DLVdWrqMr8B','yt-vP5igwoJF64','ig-DbqoYoDNRlw']
+  },
+  {
+    id:'derriere-les-marques', title:'Derrière les marques', tone:'cobalt',
+    text:'De la relance d’ElevenParis aux coulisses d’HyperCacher, en passant par les sculptures de Richard Orlinski, l’audition et l’horlogerie.',
+    keys:['yt-PsWxvYkuLqc','yt-pO3BHviQU4M','yt-Tg0rtVY9I5I','ig-DLVC2q6oK-B','ig-C1PnZfyMNRw']
+  },
+  {
+    id:'ils-etaient-la', title:'Ils étaient là', tone:'slate',
+    text:'Léon Lewkowicz témoigne de la Shoah. Jonathan Chetrit raconte Toulouse, Zarie Sibony l’Hyper Cacher et Rom Braslavski sa captivité à Gaza.',
+    keys:['yt-P27uhAOSMJs','yt-dUhDB5qXkHM','yt-iKHkIMcZ_fI','yt-NLrlGIP_mlc']
+  },
+  {
+    id:'mains-tendues', title:'Les mains tendues', tone:'forest',
+    text:'Du CASIP à Mazone, de Lev Tov à la Table du Cœur, jusqu’à Tov Lev à Netanya. Cinq rencontres autour de l’entraide.',
+    keys:['ig-DH1Erd_sHAW','ig-DDSe-eEssG8','ig-C90AfDRsiM0','ig-DHBjb7ZMOWK','ig-DD9zQFIsiPy']
+  },
+  {
     id:'sport', title:'Le sport dans la peau', tone:'cobalt',
     text:'Du ring au PSG, en passant par les échecs et les sommets de l’Himalaya.',
     keys:['yt-MT6a0-R2txo','yt-tcbpTqhXUEU','yt-_85kbxUIBGs','yt-3H74Ao0ShOg','yt-jkoaFnXze64']

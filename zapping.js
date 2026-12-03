@@ -20,7 +20,13 @@ export function mountZapping(host, catalogue, icon) {
     return () => {};
   }
 
-  host.innerHTML = '<header class="zap-heading"><h1>Le zapping</h1><a href="#explorer/rubriques">Parcourir '+icon('next')+'</a></header>'+
+  document.documentElement.classList.add('zapping-open');
+  const theme = document.querySelector('meta[name="theme-color"]');
+  const oldColor = theme.content;
+  theme.content = '#090a0d';
+  host.innerHTML = '<header class="zap-heading"><a class="zap-tool zap-home" href="#accueil" aria-label="Retour à l’accueil">'+icon('back')+'</a>'+
+    '<h1>Le zapping</h1><a class="zap-browse" href="#explorer/rubriques">Parcourir '+icon('next')+'</a>'+
+    '<button type="button" class="zap-tool" data-expand aria-label="Passer en plein écran" hidden>'+icon('expand')+'</button></header>'+
     '<div class="zap-deck"><div class="zap-feed" tabindex="0" role="region" aria-label="Extraits vidéo. Balayer verticalement ou utiliser les flèches.">'+
     items.map(([id,format,title,label]) => {
       const still = './assets/zapping/'+id+'.webp';
@@ -42,6 +48,13 @@ export function mountZapping(host, catalogue, icon) {
   const [previous, next] = host.querySelectorAll('.zap-step');
   const controller = new AbortController();
   const options = {signal: controller.signal};
+  const expand = host.querySelector('[data-expand]');
+  expand.hidden = !(document.fullscreenEnabled && host.requestFullscreen) || matchMedia('(display-mode: standalone)').matches;
+  document.addEventListener('fullscreenchange', () => {
+    const full = document.fullscreenElement === host;
+    expand.innerHTML = icon(full ? 'shrink' : 'expand');
+    expand.setAttribute('aria-label',full ? 'Quitter le plein écran du navigateur' : 'Passer en plein écran');
+  },options);
   let active = -1;
   let video = null;
   let frame = 0;
@@ -135,10 +148,15 @@ export function mountZapping(host, catalogue, icon) {
       playClip();
     } else video.pause();
   }
-  host.addEventListener('click', event => {
+  host.addEventListener('click', async event => {
     const button = event.target.closest('button');
     if (!button) return;
-    if (button.hasAttribute('data-step')) go(active+Number(button.dataset.step));
+    if (button === expand) {
+      try {
+        if (document.fullscreenElement === host) await document.exitFullscreen();
+        else await host.requestFullscreen();
+      } catch { expand.hidden = true; }
+    } else if (button.hasAttribute('data-step')) go(active+Number(button.dataset.step));
     else if (button.hasAttribute('data-play')) togglePlay();
     else if (button.hasAttribute('data-sound') && video) {
       muted = !muted; video.muted = muted; updateButtons();
@@ -147,17 +165,19 @@ export function mountZapping(host, catalogue, icon) {
   },options);
   let touch = null;
   feed.addEventListener('pointerdown',event => {
-    if (event.pointerType !== 'touch') return;
+    if (event.button !== 0) return;
     if (!event.isPrimary) { touch = null; return; }
     if (event.target.closest('button,a')) return;
-    touch = {id:event.pointerId, x:event.clientX, y:event.clientY};
-    feed.setPointerCapture(event.pointerId);
+    touch = {id:event.pointerId, x:event.clientX, y:event.clientY, onVideo:!!event.target.closest('.zap-screen')};
+    if (event.pointerType === 'touch') feed.setPointerCapture(event.pointerId);
   },options);
   feed.addEventListener('pointerup',event => {
     if (event.pointerId !== touch?.id) return;
     const dx = event.clientX-touch.x, dy = event.clientY-touch.y;
+    const onVideo = touch.onVideo;
     touch = null;
-    if (Math.abs(dy) >= 42 && Math.abs(dy) > Math.abs(dx)) go(active+(dy < 0 ? 1 : -1));
+    if (event.pointerType === 'touch' && Math.abs(dy) >= 42 && Math.abs(dy) > Math.abs(dx)) go(active+(dy < 0 ? 1 : -1));
+    else if (onVideo && Math.max(Math.abs(dx),Math.abs(dy)) < 8) togglePlay();
   },options);
   feed.addEventListener('pointercancel',() => { touch = null; },options);
   feed.addEventListener('scroll',() => {
@@ -192,6 +212,9 @@ export function mountZapping(host, catalogue, icon) {
   resize.observe(feed);
   return () => {
     lastTime = video && !video.ended ? video.currentTime : 0;
+    if (document.fullscreenElement === host) document.exitFullscreen().catch(() => {});
+    document.documentElement.classList.remove('zapping-open');
+    theme.content = oldColor;
     controller.abort(); cancelAnimationFrame(frame); resize.disconnect(); stopClip();
   };
 }

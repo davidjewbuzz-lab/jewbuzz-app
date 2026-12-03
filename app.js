@@ -1,7 +1,7 @@
-import { mountZapping } from './zapping.js?v=zapping-1';
-import { catalogue, httpsUrl, normalized, refresh, fetchArticle } from './data.js?v=zapping-1';
-import { detachPlayer, resumeAt, trackPlayer, unfinished } from './playback.js?v=zapping-1';
-import { spotlight, dossiers, relatedArticles, deskTitles, collections, originals, ranking } from './features.js?v=zapping-1';
+import { mountZapping } from './zapping.js?v=ecran-1';
+import { catalogue, httpsUrl, normalized, refresh, fetchArticle } from './data.js?v=ecran-1';
+import { detachPlayer, resumeAt, trackPlayer, unfinished } from './playback.js?v=ecran-1';
+import { spotlight, dossiers, relatedArticles, deskTitles, collections, originals, ranking } from './features.js?v=ecran-1';
 
 const main = document.querySelector('#main');
 const dialog = document.querySelector('#player');
@@ -9,6 +9,7 @@ const tabs = { accueil:'Accueil', videos:'Vidéos', explorer:'Explorer', agenda:
 const formats = ['Interviews','Story Time','Reportages','Micro-trottoir','Chrono','Business','Resto','Humour','Pranks'];
 const seriesById=new Map(originals.map(episode=>[episode.id,episode]));
 const icons = {
+  expand:'<path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/>', shrink:'<path d="M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5"/>',
   pause:'<path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/>',
   muted:'<path d="M3 9h4l5-4v14l-5-4H3zM16 9l5 6m0-6-5 6"/>', sound:'<path d="M3 9h4l5-4v14l-5-4H3zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
   up:'<path d="m6 15 6-7 6 7"/>', down:'<path d="m6 9 6 7 6-7"/>',
@@ -163,8 +164,10 @@ function originalsShelf() {
 function collectionEntries(c) {
   return c.keys.map(key=>byKey.get(key)).filter(Boolean);
 }
-function sectionCollections() {
-  return '<section class="shelf collections"><div class="section-head"><h2>Les collections</h2></div><div class="collection-list">'+collections.map(c=>{
+function sectionCollections(view) {
+  const heading=view==='page' ? intro('Les collections') : '<div class="section-head"><h2>Les collections</h2>'+
+    (view==='home'?link(route('collections'),'Tout voir '+icon('next'))+railControls:'')+'</div>';
+  return '<section class="shelf collections">'+heading+'<div class="collection-list">'+collections.map(c=>{
     const items=collectionEntries(c);
     if (!items.length) return '';
     return '<a class="collection-card" data-tone="'+c.tone+'" href="'+route('collection',c.id)+'">'+
@@ -179,7 +182,7 @@ function home() {
   ];
   return '<div class="stream-home">'+featureCover()+resumeShelf()+
     shelf('Ça vient de sortir',latest().filter(v=>v.key!==spotlight[featureIndex].key),route('videos','nouveautes'),{cls:'latest',limit:12})+
-    topShelf()+originalsShelf()+sectionCollections()+
+    topShelf()+originalsShelf()+sectionCollections('home')+
     rows.map(([title,format])=>shelf(title,videos.filter(v=>v.format===format),route('videos',format),{limit:12})).join('')+'</div>';
 }
 function magazineGrid() {
@@ -380,16 +383,17 @@ function render(options={}) {
     openVideo(byKey.get(detail));return;
   }
   closeVideo();
-  const base=tabs[page]?page:page==='dossier'&&detail==='orlinski'?'news':['collection','dossier'].includes(page)?'explorer':['journal','article'].includes(page)?'news':page==='plus'?'plus':'accueil';
+  const base=tabs[page]?page:page==='dossier'&&detail==='orlinski'?'news':['collections','collection','dossier'].includes(page)?'explorer':['journal','article'].includes(page)?'news':page==='plus'?'plus':'accueil';
   const keepScroll=options.keepScroll || false;
   const oldY=window.scrollY;
   const queryFocus=document.activeElement?.id==='query';
   const queryCaret=queryFocus?document.activeElement.selectionStart:null;
   navigation(base);
   if (!keepScroll) shown=displayLimit;
-  if (page==='collection') {
+  if (page==='collections') main.innerHTML=sectionCollections('page');
+  else if (page==='collection') {
     const c=collections.find(c=>c.id===detail);
-    main.innerHTML=c?link('#explorer/rubriques',icon('back')+'Parcourir','return-link')+intro(c.title)+'<p class="collection-intro">'+esc(c.text)+'</p>'+grid(collectionEntries(c)):explore();
+    main.innerHTML=c?link('#collections',icon('back')+'Collections','return-link')+intro(c.title)+'<p class="collection-intro">'+esc(c.text)+'</p>'+grid(collectionEntries(c)):explore();
   } else if (page==='dossier') {
     const d=dossiers.find(item=>item.id===detail);main.innerHTML=d?dossierPage(d):explore();
   } else if (page==='article') main.innerHTML=readPage(detail || '');
@@ -471,7 +475,7 @@ document.addEventListener('click',async e=>{
   if (picked) { selectFeature(Number(picked.dataset.pick),true);return; }
   const railButton=e.target.closest('[data-slide]');
   if (railButton) {
-    const rail=railButton.closest('.shelf').querySelector('.rail');
+    const rail=railButton.closest('.shelf').querySelector('.rail,.collection-list');
     rail.scrollBy({left:Number(railButton.dataset.slide)*rail.clientWidth*.85,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});return;
   }
   const suggestion=e.target.closest('#player a[href^="#video/"]');
@@ -523,7 +527,7 @@ window.addEventListener('hashchange',e=>{
 });
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;});
 async function start() {
-  const res=await fetch('./catalog.json?v=zapping-1');
+  const res=await fetch('./catalog.json?v=ecran-1');
   if (!res.ok) throw new Error('Catalogue indisponible');
   const seed=await res.json();
   setData(seed);render();

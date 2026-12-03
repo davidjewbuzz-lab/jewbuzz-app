@@ -1,5 +1,5 @@
-const CACHE = 'jewbuzz-app-zapping-1';
-const shell = ['/', '/index.html', '/editorial.css?v=zapping-1', '/app.js?v=zapping-1', '/zapping.js?v=zapping-1', '/data.js?v=zapping-1','/features.js?v=zapping-1','/magazine.css?v=zapping-1', '/playback.js?v=zapping-1', '/stream.css?v=zapping-1', '/catalog.json?v=zapping-1', '/manifest.webmanifest', '/assets/wordmark.svg', '/assets/lior-portrait.webp', '/assets/stage-3H74Ao0ShOg.webp','/assets/stage-hYitWhOR3ts.webp','/assets/type/dm-sans.woff2'];
+const CACHE = 'jewbuzz-app-ecran-1';
+const shell = ['/', '/index.html', '/editorial.css?v=ecran-1', '/app.js?v=ecran-1', '/zapping.js?v=ecran-1', '/data.js?v=ecran-1','/features.js?v=ecran-1','/magazine.css?v=ecran-1', '/playback.js?v=ecran-1', '/stream.css?v=ecran-1', '/catalog.json?v=ecran-1', '/manifest.webmanifest', '/assets/wordmark.svg', '/assets/lior-portrait.webp', '/assets/stage-3H74Ao0ShOg.webp','/assets/stage-hYitWhOR3ts.webp','/assets/type/dm-sans.woff2'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(shell)).then(() => self.skipWaiting()));
 });
