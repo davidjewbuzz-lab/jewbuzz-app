@@ -159,21 +159,14 @@
 @media (min-width:960px) {
   .tone-denim .feature-stage .stage-image { width: 58%; object-position: 50% 24%; }
 }
-@font-face {
-  font-family: "Barlow Condensed";
-  src: url("./assets/type/BarlowCondensed-Bold.woff2") format("woff2");
-  font-style: normal; font-weight: 700; font-display: swap;
+.journal-card h2,.reader h1,.reader-body>h2 {
+  font-family: inherit; font-weight: 790; letter-spacing: -.045em; line-height: 1.08;
 }
-.news-heading { margin: 12px 0 20px; }
-.news-heading h1,.journal-card h2,.reader h1,.reader-body>h2 {
-  font-family: "Barlow Condensed","Arial Narrow",sans-serif;
-  font-weight: 700; letter-spacing: -.018em; line-height: 1.02;
-}
-.news-heading h1 { font-size: clamp(44px,7vw,72px); }
-.journal-card h2 { font-size: clamp(24px,3vw,39px); }
-.reader h1 { font-size: clamp(38px,6.8vw,72px); line-height: 1.01; }
-.reader-body>h2 { font-size: clamp(28px,4vw,40px); }
-.reader-body { font-family: "DM Sans",sans-serif; }
+.journal-card h2 { font-size: clamp(20px,2.4vw,32px); }
+.reader h1 { font-size: clamp(34px,6.2vw,66px); }
+.reader-body>h2 { font-size: clamp(24px,3vw,34px); }
+.reader,.dossier-page { max-width: none; }
+.reader header,.reader-body { margin-inline: 0; }
 
 .rail { --portrait-size: calc((100% - 20px) / 2.28 * .77); }
 .top-shelf {
@@ -229,14 +222,13 @@
 .results-grid.wide-grid>.wide-card { grid-column: auto; }
 @media (max-width:659px) {
   .results-grid:not(.wide-grid) {
-    margin-inline: max(calc(2px - var(--gutter)),calc(3px - (100% - 14px) * .05));
     column-gap: 4px;
   }
 }
 .queue-list .wide-entry img,.wide-entry img { width: 72px; height: auto; aspect-ratio: 16/9; object-fit: cover; }
 
 .collections .collection-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
-.collections .collection-card { min-height: 102px; aspect-ratio: 1.65; display: flex; align-items: flex-end; border-radius: 10px; }
+.collections .collection-card { width: 100%; min-width: 0; min-height: 102px; aspect-ratio: 1.65; display: flex; align-items: flex-end; border-radius: 10px; }
 .collection-card[data-tone="cobalt"] { --tone: #1d3651; }
 .collection-card[data-tone="lagoon"] { --tone: #155050; }
 .collection-card[data-tone="terracotta"] { --tone: #5a2926; }

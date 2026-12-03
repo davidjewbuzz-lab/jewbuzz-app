@@ -1,6 +1,6 @@
-import { catalogue, httpsUrl, normalized, refresh, fetchArticle } from './data.js?v=series-1';
-import { detachPlayer, resumeAt, trackPlayer, unfinished } from './playback.js?v=series-1';
-import { spotlight, dossiers, relatedArticles, deskTitles, collections, originals, ranking } from './features.js?v=series-1';
+import { catalogue, httpsUrl, normalized, refresh, fetchArticle } from './data.js?v=layout-2';
+import { detachPlayer, resumeAt, trackPlayer, unfinished } from './playback.js?v=layout-2';
+import { spotlight, dossiers, relatedArticles, deskTitles, collections, originals, ranking } from './features.js?v=layout-2';
 
 const main = document.querySelector('#main');
 const dialog = document.querySelector('#player');
@@ -106,7 +106,6 @@ function editionSignature() {
   return '';
 }
 const timecode = seconds => seconds>0 ? Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0') : '';
-const readMinutes = a => Math.max(1,Math.ceil((a.blocks || []).reduce((n,[,body])=>n+body.split(/\s+/).length,0)/220));
 function sectionLabel(title, href, action) {
   return '<div class="section-head"><h2>'+esc(title)+'</h2>'+link(href,esc(action)+' '+icon('next'))+'</div>';
 }
@@ -179,8 +178,8 @@ function home() {
     rows.map(([title,format])=>shelf(title,videos.filter(v=>v.format===format),route('videos',format),{limit:12})).join('')+'</div>';
 }
 function magazineGrid() {
-  return '<div class="news-heading"><h1>News</h1></div><div class="journal-grid">'+data.articles.map(a=>link(articlePath(a),
-    (a.cover?img(a.cover,''):'')+'<div><span class="byline">'+esc(dateLabel(a.date))+' · '+readMinutes(a)+' min de lecture</span><h2>'+esc(displayTitle(a))+'</h2></div>','journal-card')).join('')+'</div>';
+  return intro('News')+'<div class="journal-grid">'+data.articles.map(a=>link(articlePath(a),
+    (a.cover?img(a.cover,''):'')+'<div><span class="byline">'+esc(dateLabel(a.date))+'</span><h2>'+esc(displayTitle(a))+'</h2></div>','journal-card')).join('')+'</div>';
 }
 function playSuggestion(v, label, note) {
   const film=seriesById.get(v.yt);
@@ -195,7 +194,7 @@ function dossierPage(d) {
       if (v) items.push(playSuggestion(v,entry.label,entry.note));
     } else {
       const a=articleById(entry.article);
-      if (a) items.push(link(articlePath(a),'<time class="entry-date" datetime="'+esc(a.date)+'"><b>'+esc(a.date.slice(8,10))+'</b>'+esc(new Date(a.date+'T12:00:00Z').toLocaleDateString('fr-FR',{month:'short'}))+'</time><span><small>Article · '+readMinutes(a)+' min de lecture</small><strong>'+esc(entry.label)+'</strong><span class="entry-note">'+esc(entry.note || '')+'</span></span>'+icon('next'),'entry-item'));
+      if (a) items.push(link(articlePath(a),'<time class="entry-date" datetime="'+esc(a.date)+'"><b>'+esc(a.date.slice(8,10))+'</b>'+esc(new Date(a.date+'T12:00:00Z').toLocaleDateString('fr-FR',{month:'short'}))+'</time><span><small>Article</small><strong>'+esc(entry.label)+'</strong><span class="entry-note">'+esc(entry.note || '')+'</span></span>'+icon('next'),'entry-item'));
     }
   }
   return link('#news',icon('back')+'News','return-link')+'<article class="dossier-page"><header class="dossier-banner tone-'+d.theme+'">'+img(d.coverKey?artwork(byKey.get(d.coverKey)?.cover):d.photo,d.alt)+'<div><span class="eyeline">'+esc(d.topic)+'</span><h1>'+esc(d.title)+'</h1><p>'+esc(d.deck)+'</p></div></header><h2 class="subhead">'+'Dans ce dossier'+'</h2><div class="entry-list">'+items.join('')+'</div></article>';
@@ -218,7 +217,7 @@ function readPage(id) {
     return link('#news',icon('back')+'News','return-link')+(articleRequests.get(id)==='unavailable'?empty('Cet article est indisponible dans l’app.')+external('https://jewbuzz.com/?p='+id,'Lire sur jewbuzz.com','return-link'):'<p role="status">Chargement de l’article…</p>');
   }
   const related=Object.entries(relatedArticles).filter(([,n])=>n===a.id).map(([k])=>byKey.get(k)).filter(Boolean);
-  return link('#news',icon('back')+'News','return-link')+'<article class="reader"><header><span class="eyeline">News</span><h1>'+esc(a.title)+'</h1><p class="byline">'+esc(dateLabel(a.date))+' · '+readMinutes(a)+' min de lecture</p></header>'+
+  return link('#news',icon('back')+'News','return-link')+'<article class="reader"><header><span class="eyeline">News</span><h1>'+esc(a.title)+'</h1><p class="byline">'+esc(dateLabel(a.date))+'</p></header>'+
     (a.cover?'<figure>'+img(a.cover,'')+'</figure>':'')+'<div class="reader-body">'+(a.blocks||[]).map(([tag,body])=>{
       const el=tag==='h2'||tag==='h3'?'h2':'p';return '<'+el+'>'+esc(body)+'</'+el+'>';
     }).join('')+external(a.url,'Voir la publication originale '+icon('go'),'return-link')+
@@ -515,7 +514,7 @@ window.addEventListener('hashchange',e=>{
 });
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;});
 async function start() {
-  const res=await fetch('./catalog.json?v=series-1');
+  const res=await fetch('./catalog.json?v=layout-2');
   if (!res.ok) throw new Error('Catalogue indisponible');
   const seed=await res.json();
   setData(seed);render();
