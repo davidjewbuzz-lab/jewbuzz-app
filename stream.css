@@ -287,7 +287,7 @@
   .header-tools { gap: 8px; }
   .site-header { margin-bottom: clamp(24px,2.1vw,34px); }
 
-  .feature-stage { aspect-ratio: auto; min-height: clamp(280px,24.5vw,350px); max-height: none; }
+  .feature-stage { aspect-ratio: auto; min-height: clamp(350px,min(33.34vw,58svh),480px); max-height: none; }
   .stage-copy { width: 49%; padding: clamp(30px,3.3vw,48px); }
   .stage-copy h1 { font-size: clamp(48px,4.75vw,68px); line-height: 1.01; margin: 10px 0; }
   .tone-slate .stage-copy h1 { max-width: 15ch; font-size: clamp(42px,4.05vw,58px); }
